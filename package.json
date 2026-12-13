@@ -1,0 +1,29 @@
+{
+  "name": "@marin-ai-tech/reckon-agent",
+  "version": "3.232.2",
+  "private": true,
+  "type": "module",
+  "description": "Delegate coding tasks and code reviews to DeepSeek V4 from Claude Code — completion proven by an objective gate (a passing command + the real diff) and structural scanners, not the model's word.",
+  "author": "marin-ai technologies <dante@marin-ai.tech> (https://github.com/marin-ai-tech)",
+  "homepage": "https://github.com/marin-ai-tech/reckon-agent",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marin-ai-tech/reckon-agent.git"
+  },
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "bump-version": "node core/scripts/bump-version.mjs",
+    "check-version": "node core/scripts/bump-version.mjs --check",
+    "build:ports": "node core/scripts/build-ports.mjs",
+    "test": "node core/scripts/run-suite.mjs",
+    "test:e2e": "node core/scripts/run-e2e.mjs",
+    "test:e2e:workflow": "node core/scripts/run-e2e.mjs workflow",
+    "routine:canary": "node tools/routines/canary.mjs",
+    "routine:docs": "node tools/routines/doc-parity.mjs",
+    "routine:abstractions": "node tools/routines/abstraction-police.mjs",
+    "corpus:briefs": "node core/scripts/analysis/brief-corpus.mjs"
+  }
+}

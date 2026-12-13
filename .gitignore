@@ -1,0 +1,56 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies
+node_modules/
+
+# OS / IDE
+.DS_Store
+**/.DS_Store
+.idea/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local Claude Code settings (may hold secrets like RECKON_API_KEY)
+.claude/settings.local.json
+
+# Reckon plugin runtime state (per workspace)
+.reckon/
+
+# Codegraph local index
+.codegraph/
+
+# Test artifacts
+output/
+
+# Cursor port build artifacts (staged tree + install archive)
+ports/cursor/dist/
+
+# Cline port build artifacts
+ports/cline/dist/
+
+# Codex port build artifacts
+ports/codex/dist/
+
+# CLI port build artifacts
+ports/cli/dist/
+
+# ACP port build artifacts
+ports/acp/dist/
+
+# OpenCode port build artifacts
+ports/opencode/dist/
+
+# IntelliJ port build artifacts (also ignored locally; the root line keeps the invariant checkable in one place)
+ports/idea/build/
+
+# Private strategy / internal notes — NOT for the public repo
+strategy/
+
+# local MCP wiring: absolute machine paths, never part of the distribution
+.mcp.json

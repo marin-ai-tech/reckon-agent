@@ -1,0 +1,2674 @@
+{
+  "version": 1,
+  "owner": "Reckon maintainers",
+  "review": "Every test file is admitted by review: its sha256 fingerprint is refreshed only after the change is reviewed, and category and per-file ceilings change only through reviewed registrations. Per-file and category time ceilings follow baseline.timingRule from a Linux sandbox measurement. Shared inputs are fingerprinted the same way.",
+  "baseline": {
+    "commit": "26991aeb4b8bf58edf93390680396dfb0cfc0527",
+    "run": "complete-accepted-r2",
+    "platform": "win32",
+    "arch": "x64",
+    "nodeMajor": 24,
+    "canonicalMs": 5034420,
+    "timingRule": "post-run regression ceilings: per-file 2x accepted duration + 5000ms, category 2x sum + 5000ms; not P95 or a speedup claim"
+  },
+  "categories": {
+    "pure": {
+      "maxFiles": 1,
+      "maxTests": 23,
+      "maxMs": 5117
+    },
+    "local-io": {
+      "maxFiles": 181,
+      "maxTests": 1758,
+      "maxMs": 200707
+    },
+    "process-protocol": {
+      "maxFiles": 141,
+      "maxTests": 1749,
+      "maxMs": 6902483
+    },
+    "native-browser": {
+      "maxFiles": 25,
+      "maxTests": 245,
+      "maxMs": 2765254
+    },
+    "live-external": {
+      "maxFiles": 3,
+      "maxTests": 10,
+      "maxMs": 5096
+    }
+  },
+  "inputs": {
+    "core/tests/helpers.mjs": "7e767393aa75ba70cb594db58c3f996f9cc81415664c32db3c1d2a4d8336bf32",
+    "core/scripts/run-suite.mjs": "f68b582b2bc818c72126acda1321e04466344238871c8af8448cf0ee5a95858a",
+    "core/scripts/run-test-group.mjs": "95d74fa3787fbf1724b7a14cb108a365b391da7e7a3b042b322c833e40f9c702",
+    "core/scripts/test-process-policy.cjs": "af201a0fd0568358de1253ed5e357a541127a5244d1349313477bb5af5194e0b",
+    "core/scripts/test-quotas.mjs": "cd87b4f5a4ee0079da8889404b8a7afa112f3cddc14bb68e2b30286b65aec2eb",
+    "core/tests/fixtures/audit-outcomes-v1.json": "785db7ec444590b79ee2769a1c2c8487b4616b1d337f53a413e535ed5665785f",
+    "core/tests/fixtures/mock-mcp-server.mjs": "63208f1b75050e228ba449b9e7733ceb2f183139d56227b1f19d047dc3ba4e05",
+    "core/tests/git-fixtures.mjs": "07b3997f38ad054c6c4d1ec95d675c19fee4b46181ed6f17371be821c865e3b7",
+    "core/tests/java-fixtures.mjs": "22b1449cfb651f4094d68c51b12a917719b424d319ea3ce191dbde9268aabd11",
+    "core/tests/fixtures/arcade-preparation-field-v1.json": "72c2cacb62b285e6010934508f6544b94d7ee41f6cb4b2cc19f643eeaa9f43c3",
+    "core/tests/fixtures/arcade-reference-context-v1.json": "f146de5d53d29ef518e4764838d9565060df3109b6fb22087016a30ce5ca5741",
+    "core/tests/fixtures/arcade-foundation-field-v1.json": "328740be307ac1b42efcaa4dc980b0f2ec5b6942e4312bb90f92ae2b57daaa7a"
+  },
+  "exceptions": [],
+  "files": {
+    "core/tests/ablation.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 1365.995,
+      "maxMs": 7732,
+      "sha256": "1a04ad4bd96b6bec5af3f9b8ed1f025f14ac4f03c95cd11868d2e7cbf0319608"
+    },
+    "core/tests/acceptance-command-parity-e2e.test.mjs": {
+      "category": "native-browser",
+      "scope": "integration",
+      "tests": 2,
+      "baselineMs": 109266.1,
+      "maxMs": 223533,
+      "sha256": "b06ff48ca6f6a08cca4b763eb9ceea1ea30dda795cdae0767e1e1c6b780bcb42"
+    },
+    "core/tests/acceptance-command-parity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 34,
+      "baselineMs": 3343.695,
+      "maxMs": 11688,
+      "sha256": "4a4e637a9a0d8e7b9f2e42c69393e7288f3697c785db0d6ec7598354fd8eb5da"
+    },
+    "core/tests/acceptance.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 13,
+      "baselineMs": 6368.187,
+      "maxMs": 17737,
+      "sha256": "51416d8a6fb942673d25960fe9edc43642fdb51ab8c17dec1be8f9f3f455499b"
+    },
+    "core/tests/accounting-mismatch-boundary.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 23.262,
+      "maxMs": 5047,
+      "sha256": "9cd44d585fa7aa9e03b8fc9b83ad5d6fc0e9726de6c92f0c48f303b9ca2a0f1d"
+    },
+    "core/tests/adversarial-vectors.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 17262.195,
+      "maxMs": 39525,
+      "sha256": "44564ddbec87f3cdcf1ce9ce81e41fa50564ce45164ef75201496916a0e1674a"
+    },
+    "core/tests/agent-compaction.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 70,
+      "baselineMs": 11528.415,
+      "maxMs": 28057,
+      "sha256": "3ad8f25eed9a39f02063a6e496a9e81694e8ae62774613e6c94999d94ca2201d"
+    },
+    "core/tests/agent-event-schema.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 27.47,
+      "maxMs": 5055,
+      "sha256": "f3374f9ea1cf2c74e6fca10026ff613276b36c8d321ecf5ad7a10a58a3bc6d8d"
+    },
+    "core/tests/agent-events-acp.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 17.68,
+      "maxMs": 5036,
+      "sha256": "5feffffe8d52f30521c14fd97ab630c3ee67717887057d84517feec928a4b4cb"
+    },
+    "core/tests/agent-events-stream.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 220388.812,
+      "maxMs": 445778,
+      "sha256": "a94fd3c1b6dd4a9af79ec72caf049a2ecc9e69313d10a707aed0e0ea57570ebb"
+    },
+    "core/tests/agent-events-tool-loop.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 24,
+      "baselineMs": 51743.584,
+      "maxMs": 108488,
+      "sha256": "ff50a440722c3442c1b5c42f932c61e5a4810d4de73a161e989a99a7598a71d4"
+    },
+    "core/tests/agent-events.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 18,
+      "baselineMs": 432.935,
+      "maxMs": 5866,
+      "sha256": "7120b8727caa6041261ed63a661cc9da821103d06812c140862c3f511bca73aa"
+    },
+    "core/tests/agent.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 171,
+      "baselineMs": 36380.943,
+      "maxMs": 77762,
+      "sha256": "21a0f0f2a444e98b32ab7a8df091d638c398277bc0ebd459e45d03697c0cca71"
+    },
+    "core/tests/anchor-authority.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 850.687,
+      "maxMs": 6702,
+      "sha256": "dbe38604c346ed3eef76fa28d198df4f64c87e1c32d85050157d71f1620bd281"
+    },
+    "core/tests/anchor-check.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 52.497,
+      "maxMs": 5105,
+      "sha256": "3d4a6823e75ba618decef3580cc9e68d467759f6ea305e7e79c74932f8167494"
+    },
+    "core/tests/answer-echo.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 4237.592,
+      "maxMs": 13476,
+      "sha256": "99d25075e25eb2d471e26b313398a5c20c7950de872b4249eb7d3c0fd3713a7e"
+    },
+    "core/tests/architecture.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 13,
+      "baselineMs": 101.533,
+      "maxMs": 5204,
+      "sha256": "50c7ead5dd83196ae6c098cd36dd3aa6a67c7a58bb0a0db8a4e4d810c57739a8"
+    },
+    "core/tests/args.test.mjs": {
+      "category": "pure",
+      "scope": "unit",
+      "tests": 23,
+      "baselineMs": 58.412,
+      "maxMs": 5117,
+      "sha256": "eaff758904a11e058623d6166ea311e51805a050b441c47fdd29fae96f63b2d0"
+    },
+    "core/tests/auto-config-parity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 13,
+      "baselineMs": 7627.125,
+      "maxMs": 20255,
+      "sha256": "496c1d5b910a3bbb9da3f85205b03aa076aa46326c02d7fb993e3c16a8d60ee6"
+    },
+    "core/tests/auto-verify.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 11,
+      "baselineMs": 24.902,
+      "maxMs": 5050,
+      "sha256": "7657ee43dbdbf6879cc82c00cb93f31933eab0a7bce384c46d64a7ba0cc3a88d"
+    },
+    "core/tests/backend-scope.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 57.428,
+      "maxMs": 5115,
+      "sha256": "8042e519db07396997c7e22fed09becd3cb1fcd07cdec3b0d5ba4f433ea0682a"
+    },
+    "core/tests/background-tasks.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 12,
+      "baselineMs": 31208.307,
+      "maxMs": 67417,
+      "sha256": "74ae97aba0fdc3e8367064b53718a4228d8854c21c94c1c8f97729dc11490e69"
+    },
+    "core/tests/balance.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 3452.926,
+      "maxMs": 11906,
+      "sha256": "cb9ab28c020a520ef9e9d69049a2dc09b1d3c858c2aefdd00887c89b62cf440a"
+    },
+    "core/tests/bash-guard-hook.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 4313.261,
+      "maxMs": 13627,
+      "sha256": "772cd333b42cd36062f960b65af1bf359ffa36ed0e9852bba0957511c057c8fe"
+    },
+    "core/tests/bench-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 22.843,
+      "maxMs": 5046,
+      "sha256": "e4fe747be275344321a6a0d6c234ea2d43590788fcb40d8ea49b9b00fc25c926"
+    },
+    "core/tests/benchmark-report.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 28.66,
+      "maxMs": 5058,
+      "sha256": "fc780e344cac555fb9352abc2bba5e5c54fe37657a9cfbfd92b9cd86377a5a71"
+    },
+    "core/tests/benchmark-wave.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 58.941,
+      "maxMs": 5118,
+      "sha256": "c9c8d38a14d6b8cf07ab30c5e366dcfdee96421bb2b053992cda20d512279001"
+    },
+    "core/tests/best-of-n.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 7897.976,
+      "maxMs": 20796,
+      "sha256": "ddc6478eee41a9b292fc2f329afb6eada84ea871efbe5a56e9b5816703fabe64"
+    },
+    "core/tests/brand-icons.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 54.63,
+      "maxMs": 5110,
+      "sha256": "0c5619ae4897328f584f698e01ba85b21d6acff5537cb960b09d69fc48bc8e12"
+    },
+    "core/tests/brief-boundaries.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 8035.426,
+      "maxMs": 21071,
+      "sha256": "c20f628a6d3f83d15eb0cc5d55df5b1d5b152be720fdafe04817fa78c98e6181"
+    },
+    "core/tests/brief-completeness.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 22,
+      "baselineMs": 33520.541,
+      "maxMs": 72042,
+      "sha256": "4e396399ff0f159375cd6b33f1f5d3b89c27fba583aff2d9e95d3f1c14438fe7"
+    },
+    "core/tests/brief-continuity.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 11,
+      "baselineMs": 362.056,
+      "maxMs": 5725,
+      "sha256": "bd445487afd058f74d83c5e3b74195b01da8e124fa8e19c35ffcd11eb2813a47"
+    },
+    "core/tests/brief-judge.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 13,
+      "baselineMs": 102.521,
+      "maxMs": 5206,
+      "sha256": "93d7ac6c7f865cd9264531bad87bd0ca89cf468dafc98936b5611b2018644af2"
+    },
+    "core/tests/budget-cost.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 14,
+      "baselineMs": 8576.205,
+      "maxMs": 22153,
+      "sha256": "a64c29f7d57d86140d4b1ee0b87a88e9e8d7eaaa4acaca4072374b5472f7b096"
+    },
+    "core/tests/bump-version.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 2,
+      "baselineMs": 371.994,
+      "maxMs": 5744,
+      "sha256": "fb38479586212b7923fedbc698d2202104b8789a043e1330e83fc0a46eef52b2"
+    },
+    "core/tests/canonical-task.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 539.335,
+      "maxMs": 6079,
+      "sha256": "1065b4f108fb9d3b6fc237e47f1b323a3195eb64f1c953975248fbc66708908c"
+    },
+    "core/tests/capabilities.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 14,
+      "baselineMs": 12747.303,
+      "maxMs": 30495,
+      "sha256": "89a1ae72aa2bd64befd17d1aee1b48e85afee1249270af843d7664d2ff40d1c4"
+    },
+    "core/tests/cassette.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 174.661,
+      "maxMs": 5350,
+      "sha256": "5a8039d43eb1e94940c4835bd3420ff918397644263e6cb7ee2898c98a113475"
+    },
+    "core/tests/chain-evidence.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 10,
+      "baselineMs": 38699.636,
+      "maxMs": 82400,
+      "sha256": "b443b0cbeb4e48c4941d8e6acebe211f55758421ca9a51e518e755958c0badbf"
+    },
+    "core/tests/charset-scan.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 15,
+      "baselineMs": 2217.268,
+      "maxMs": 9435,
+      "sha256": "b14f2560a8a6b48bf21b968075761e71defd124313d16bda692bf9c252b0457f"
+    },
+    "core/tests/checkpoint-revert.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 1067.665,
+      "maxMs": 7136,
+      "sha256": "12381c87f3828861c30de5303ff570bb6544d33aa36e5eb222456aa3d13c04e8"
+    },
+    "core/tests/checkpoint.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 57.037,
+      "maxMs": 5115,
+      "sha256": "ce1a8cd89c8fa3e662923953e8dba7c97f63689941baf9b3b79dff71a08cf1c1"
+    },
+    "core/tests/child-authority.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 15,
+      "baselineMs": 544.789,
+      "maxMs": 6090,
+      "sha256": "ea1b5296c460a6cf7747d9812a4ee761bdaaff129f3686556ddffaee299608e9"
+    },
+    "core/tests/child-root.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 24033.824,
+      "maxMs": 53068,
+      "sha256": "73b2499e6c87595213154d90fa65c38f10120205b4909643e8ed898808d59811"
+    },
+    "core/tests/classification-gate.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 75.944,
+      "maxMs": 5152,
+      "sha256": "ae7afb7ca252dea895c504670b969494a25f2fb9a33b56c680eef86d563710a9"
+    },
+    "core/tests/code-structure.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 112.81,
+      "maxMs": 5226,
+      "sha256": "2956c1b5e615b585666f922e781054a1841a814be6115fc6a36478beef3e75f7"
+    },
+    "core/tests/code-text.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 23.922,
+      "maxMs": 5048,
+      "sha256": "05490ba0cda915bb175da230ecaa3c3bf0567b5470508e75226feedb03157877"
+    },
+    "core/tests/codegraph-availability.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 30.466,
+      "maxMs": 5061,
+      "sha256": "927e76ad3f9c90440e1f90d22ad2a5c58e2aad2689f8e9e0f91fef4d7a0ae255"
+    },
+    "core/tests/codegraph-launcher.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 2576.697,
+      "maxMs": 10154,
+      "sha256": "e1ad3de1a7cd8c35b7a7f790ff795ec4e2f9f226c6bdcd74f91b35ae37c9544e"
+    },
+    "core/tests/codex-port.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 5414.576,
+      "maxMs": 15830,
+      "sha256": "7ce9b088501ed43f35898085a84da477a1292e77df7fd4dbad194d5d11e3ea5b"
+    },
+    "core/tests/command-approval.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 7979.49,
+      "maxMs": 20959,
+      "sha256": "7ee89c7087b72f75b4a5e397dd7c161171f8b1f81a99482c32c72fdb6cc973c5"
+    },
+    "core/tests/command-cache-freshness.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 7318.404,
+      "maxMs": 19637,
+      "sha256": "e21f2cfeb55ca0663030872be58778a077952ed4e68c3469e52f45c3d126152b"
+    },
+    "core/tests/compaction-store.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 63.103,
+      "maxMs": 5127,
+      "sha256": "b451cc3fb13817394f7fc79e423f19b5b459b20f49ee0b0c6675750e2c5c3912"
+    },
+    "core/tests/completeness-strict.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 10,
+      "baselineMs": 45997.689,
+      "maxMs": 96996,
+      "sha256": "90f2584d4cfb2d760e91d42566d666132a89b4ff0ab4941dbd0e294d7557c00d"
+    },
+    "core/tests/config-advisor.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 13,
+      "baselineMs": 116.235,
+      "maxMs": 5233,
+      "sha256": "d3ae3caecf33fd53e7471d4cff4136bfa9452d057196d5fc59381a59d80b7468"
+    },
+    "core/tests/config-catalog.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 429.938,
+      "maxMs": 5860,
+      "sha256": "5fd094e72e42ba10f5bd0feba13c00a4cf2aa62e93a13f8d108798696235027b"
+    },
+    "core/tests/config-schema.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 26.272,
+      "maxMs": 5053,
+      "sha256": "d3cd449f2cf51dddc27418506867aeca1ef7512aa6404062b0bb18646dfedeac"
+    },
+    "core/tests/console-decode.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 26,
+      "baselineMs": 4224.692,
+      "maxMs": 13450,
+      "sha256": "1f45d7f2464cd51ea887866e53f0e57d03bc332fff619a5a72600dd929f239e1"
+    },
+    "core/tests/contested-paths.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 10,
+      "baselineMs": 13363.098,
+      "maxMs": 31727,
+      "sha256": "d2863a0f5bf37fe03d77e80dfb9b382b60b9e461e96c269e1304b4cab68483f4"
+    },
+    "core/tests/contract.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 21.454,
+      "maxMs": 5043,
+      "sha256": "1cf3fb8f6da868e6b9992ca6c0acfee86cb188fb4798a3d73a67557baa082b65"
+    },
+    "core/tests/cost-cap-e2e.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 209310.347,
+      "maxMs": 423621,
+      "sha256": "e3b914f780578ec06a8d4db8db0953927d3212d7a6da6b1da258e87732843846"
+    },
+    "core/tests/cost-cap.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 31,
+      "baselineMs": 11009.282,
+      "maxMs": 27019,
+      "sha256": "6360bf9d5b2dd460c33a11b262b21a6b1e0f65108b160ddeb6ed5a08843ae656"
+    },
+    "core/tests/cost-entry.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 81993.59,
+      "maxMs": 168988,
+      "sha256": "e6bce249881852e8b594554c4c6be017baa737c428f5d095c0df2370c205945b"
+    },
+    "core/tests/cost-ledger-view.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 13,
+      "baselineMs": 97775.562,
+      "maxMs": 200552,
+      "sha256": "2ca20d76b73869b69574817beb9d660c113e64d72197bfbacefbf9d290a6d5cd"
+    },
+    "core/tests/cost-ledger-write.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 2316.941,
+      "maxMs": 9634,
+      "sha256": "fe5c13d8a5aecc1cc4214250996900c5e8e56faa542e32faf5d34f8f61088bec"
+    },
+    "core/tests/cost.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 1511.562,
+      "maxMs": 8024,
+      "sha256": "ef2debd2412c5af29916cf41752f80f2ef78864ba24a7b90e0e3e6e4c78a4714"
+    },
+    "core/tests/created-reconcile.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 31.619,
+      "maxMs": 5064,
+      "sha256": "b993e3d8db4a69cc3c39f9b3b7aee669b51b1d8f7455a58ad818f35024a088d5"
+    },
+    "core/tests/dead-code-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 87.086,
+      "maxMs": 5175,
+      "sha256": "e25e48458293105c3ca5f7f7374bdde5654b9e387c25a131353e821b7fc56cc9"
+    },
+    "core/tests/decision-source.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 22.811,
+      "maxMs": 5046,
+      "sha256": "50ce1597f91101ea1397b538254d5cc9ba289f91fc0d035923b108c1ace1abd7"
+    },
+    "core/tests/decl-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 19,
+      "baselineMs": 55.846,
+      "maxMs": 5112,
+      "sha256": "319c6ed8b2d87b4b0065d89e66600da41461e02d950ee3e7601a8854e172764f"
+    },
+    "core/tests/deep-research.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 14,
+      "baselineMs": 41.383,
+      "maxMs": 5083,
+      "sha256": "15abd112a053693e4011f4cb76184c00466df4251d1eea65281989ece8f168f8"
+    },
+    "core/tests/desktop-continuation.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 2,
+      "baselineMs": 1078.48,
+      "maxMs": 7157,
+      "sha256": "007a54af78b5e6f059d8b8b09268586b168fd766aef8caa9abfdb5ce620dca9b"
+    },
+    "core/tests/diagnosis-guidance.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 138.387,
+      "maxMs": 5277,
+      "sha256": "65a0f031b6995de24d393c5c236d26f56a63553ea9020e95b7a29c41c434f576"
+    },
+    "core/tests/diagnostic-boundaries.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 76040.126,
+      "maxMs": 157081,
+      "sha256": "3c240cb6377fdebd341d8ad4f48f620425986a2d24973f4e4ff238f0fb1fe843"
+    },
+    "core/tests/diagnostic-task-scope.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 11,
+      "baselineMs": 65809.33,
+      "maxMs": 136619,
+      "sha256": "9d4670d5852f7bec7d0d49acdd4dfbbd519c7c172c739470c81c73a58fc265e3"
+    },
+    "core/tests/diagnostics.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 13,
+      "baselineMs": 297.71,
+      "maxMs": 5596,
+      "sha256": "64340efbbe64f68c5b4cf4abf263f5586376573330f83a1689481cbf043f9f5b"
+    },
+    "core/tests/diff-findings.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 84.286,
+      "maxMs": 5169,
+      "sha256": "3d282c76f34b9b2657a5b9924cc1df9deca305e1d943e6bf4c791a2c27289b8c"
+    },
+    "core/tests/differential-recipe.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 7888.587,
+      "maxMs": 20778,
+      "sha256": "f222bdd21bce0712651b458a745efc6bc5f2d2e0cf228c5a4034ed745ebd12b4"
+    },
+    "core/tests/directive-assets.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 78.358,
+      "maxMs": 5157,
+      "sha256": "326ebd3c07ed63c6be4e4abb098ab23e2a37b3a045e4afb99091bf23cefb3d31"
+    },
+    "core/tests/directive-tools.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 20,
+      "baselineMs": 1729.132,
+      "maxMs": 8459,
+      "sha256": "22ac2950270d2990bd18d4825d4a41b9e7737aa4b1bc524200786589cf256f26"
+    },
+    "core/tests/dirty-advice.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 59032.106,
+      "maxMs": 123065,
+      "sha256": "e28eb6b13760e210f946ffcc982784fcedf8879ac91dc8621770678b1f7eebdc"
+    },
+    "core/tests/disk-reconcile.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 24,
+      "baselineMs": 3391.813,
+      "maxMs": 11784,
+      "sha256": "2a8b2f3f1bcb141d456bb6f8ddbbd3ddc64ad0793fa7e812ce55d87f72840fe5"
+    },
+    "core/tests/distill-fixhistory.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 13,
+      "baselineMs": 41.811,
+      "maxMs": 5084,
+      "sha256": "ce44dadea2e09ede8e84f81a001f4f60489aad9ce254e4483a457a7be1fe8703"
+    },
+    "core/tests/diverse-tests.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 22.516,
+      "maxMs": 5046,
+      "sha256": "632341a1d6a5376ed0c8f3af82e3b5372b3ba6587cb6260d9e595a348ca0c75b"
+    },
+    "core/tests/doc-hint.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 17.563,
+      "maxMs": 5036,
+      "sha256": "cb002f8bdf67ca15ca3d5d3c84f508c2c4d4a70913072f5a1d9f2e0869d57343"
+    },
+    "core/tests/dup-abstraction-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 46.097,
+      "maxMs": 5093,
+      "sha256": "1bc4d4dd98209dbbbad7b9affd518017fabdb7d96805aaf9c77d87ea4450b2f4"
+    },
+    "core/tests/e2e-workflow.test.mjs": {
+      "category": "live-external",
+      "scope": "end-to-end",
+      "tests": 1,
+      "baselineMs": 10.598,
+      "maxMs": 5022,
+      "sha256": "7af669dae7cd335fb59dda7ce098f2f33ca836ffee397f2a9dbee0ceb0fa86e2"
+    },
+    "core/tests/e2e.test.mjs": {
+      "category": "live-external",
+      "scope": "end-to-end",
+      "tests": 1,
+      "baselineMs": 10.454,
+      "maxMs": 5021,
+      "sha256": "a0d939670d24ceb8c9917538444f502ddfd2fbfdc90ea95ebe3a92201c73714c"
+    },
+    "core/tests/engine-diff-advice.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 33.665,
+      "maxMs": 5068,
+      "sha256": "44cd3cf4376cb34dcbe35b45c3e3d5db76ebe6441aab8bc84d0dd5fc85413876"
+    },
+    "core/tests/engine-safety-integration.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 72231.944,
+      "maxMs": 149464,
+      "sha256": "3aaebf73cc5f758e0765fe82ba655dbb87136f1364d5f3ea5edf237815f9aab1"
+    },
+    "core/tests/engine-state-exclude.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 40941.452,
+      "maxMs": 86883,
+      "sha256": "82ae07ae5221bc2b67648fa7e7d508e5a43a293a016c4605cd5cec24c3ff4c99"
+    },
+    "core/tests/env.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 2,
+      "baselineMs": 14.64,
+      "maxMs": 5030,
+      "sha256": "5695582516867ee940ad70c49ff2869ec079aa6fe77a5146d30afd5b8548edb4"
+    },
+    "core/tests/exploration-ratio.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 20512.023,
+      "maxMs": 46025,
+      "sha256": "778228bbbbdd65edcbb5bff01b9098e7b89dedbb6f6da257553891ab10804935"
+    },
+    "core/tests/failure-ledger.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 28.857,
+      "maxMs": 5058,
+      "sha256": "7fea41de4c28883fdc35c0201dfe52ace86ec43823adbc94cb20aa1aecdf4e12"
+    },
+    "core/tests/fault-classify.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 19.578,
+      "maxMs": 5040,
+      "sha256": "13c3d5ef86d342b66cf1d2d73eaf7162101794e2d7780a5d1f63e53e526026a6"
+    },
+    "core/tests/field-java-go-port.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 40.24,
+      "maxMs": 5081,
+      "sha256": "bbb6c44e19d9594b8a21cf56b900486b6a10908657c499116c9010e66ea01434"
+    },
+    "core/tests/file-edit-evidence.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 171.913,
+      "maxMs": 5344,
+      "sha256": "fdd91bd0e3990d55e48b3d45100569ed9e219e2cff1b8e51759c8e3fda6c28ef"
+    },
+    "core/tests/finish-evidence-holds.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 11,
+      "baselineMs": 9683.075,
+      "maxMs": 24367,
+      "sha256": "2d33180c63c828052ae0272203ed670f86cc354c937c0e95f840df05ad7a93d6"
+    },
+    "core/tests/fitness.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 17.263,
+      "maxMs": 5035,
+      "sha256": "0215f063c18e268bec15d3d91adcc3cdde9313fdcbf65b8bc65d16132df80ff6"
+    },
+    "core/tests/fork-boundary-cli.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 1,
+      "baselineMs": 23800.016,
+      "maxMs": 52601,
+      "sha256": "bd97d7daee0f01e675d105d9aad517ed443014689b5222f4432e99b80f85eafa"
+    },
+    "core/tests/fork-boundary.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 10768.417,
+      "maxMs": 26537,
+      "sha256": "15c580f2dc3f653d9974caac80186a9f91cf34c6987d57e9e0d47f64b8d25fee"
+    },
+    "core/tests/format.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 33.808,
+      "maxMs": 5068,
+      "sha256": "4ce83326f21c36a37dd8c66ab3e8d9d0c92113751b023d9e5fb32adc9c2b28af"
+    },
+    "core/tests/frozen-const-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 20.207,
+      "maxMs": 5041,
+      "sha256": "b209316fb70e168e76a41460b724302f4c1c7602cd80953d9a8d46a4a1ec0171"
+    },
+    "core/tests/fs.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 49.485,
+      "maxMs": 5099,
+      "sha256": "9afde4f6d5a69b654ade018f880272a9d2d33208502ef29bd41b02beec1b6512"
+    },
+    "core/tests/gate-allow-fail.test.mjs": {
+      "category": "native-browser",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 84852.764,
+      "maxMs": 174706,
+      "sha256": "64ff9789baf50f94c2d20e678b1584dcc4145bc291e9f4123330da484468df17"
+    },
+    "core/tests/gate-baseline.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 4,
+      "baselineMs": 98431.812,
+      "maxMs": 201864,
+      "sha256": "0d2f9750f06a15554a69e81d535c454cc7c01b8db896740e713bd74217b4068f"
+    },
+    "core/tests/gate-infer-shapes.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 11,
+      "baselineMs": 140.6,
+      "maxMs": 5282,
+      "sha256": "8116d17a6658715c561b0eceec68a9ea2effb65caa68f0bee6eb5a93e3337e35"
+    },
+    "core/tests/gate-infer.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 102.509,
+      "maxMs": 5206,
+      "sha256": "09d54513e3a98829694bf76787774412c30dec239de9edb793152ae771ad5322"
+    },
+    "core/tests/gate-regression-stop.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 175342.824,
+      "maxMs": 355686,
+      "sha256": "e1860ed2701e041a5573036063ed184110756ccf5075024453bc3aa17305c274"
+    },
+    "core/tests/gate-repeat-stop.test.mjs": {
+      "category": "native-browser",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 209640.638,
+      "maxMs": 424282,
+      "sha256": "e59d17bc161165a2f3b1542415d0b583d60a688fa06396d8632d8b95c8e2ad14"
+    },
+    "core/tests/gate.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 42,
+      "baselineMs": 434.005,
+      "maxMs": 5869,
+      "sha256": "465d527f1adff3fa5a698a7d162ece8752f7b3f1f288f1d6b6a839430dc08f4a"
+    },
+    "core/tests/git-coverage.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 10,
+      "baselineMs": 17476.932,
+      "maxMs": 39954,
+      "sha256": "c132ea8df7fd95f7b81263a3df3d3b70bf1fc07ee285d2f30f504a2eec11b22d"
+    },
+    "core/tests/godfile-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 38.459,
+      "maxMs": 5077,
+      "sha256": "9351c1acd699ae01a6a6828aff9df189916acec0c5282298abf4d410f72fe372"
+    },
+    "core/tests/handoff.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 11,
+      "baselineMs": 25.97,
+      "maxMs": 5052,
+      "sha256": "d588ce843a638b37c09d59708bc42e5e6c9b7d97c453a03a13a29bd1c3979616"
+    },
+    "core/tests/hermetic-gate.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 161.077,
+      "maxMs": 5323,
+      "sha256": "df8c8b1d588e3440765de3a3fb528ad112b6a727fb5b7db17c9e2b0e5e2411e5"
+    },
+    "core/tests/hidden-gate.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 10,
+      "baselineMs": 3956.355,
+      "maxMs": 12913,
+      "sha256": "472e153c8c1feae62e0ccff790f625356a400b0bc62c8706c3acf917a8bffbde"
+    },
+    "core/tests/hold-telemetry.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 5868.15,
+      "maxMs": 16737,
+      "sha256": "cf89cc914e569b557bf7cef08d33b5c528b6c5972390a6487cafbcb0dbce0cdf"
+    },
+    "core/tests/hold-wiring.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 10,
+      "baselineMs": 17496.677,
+      "maxMs": 39994,
+      "sha256": "cc4fc1866cf0075f80e9755b913a466f3530c93287aa2d0b541984a412d6ebe2"
+    },
+    "core/tests/hollow-test-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 41.54,
+      "maxMs": 5084,
+      "sha256": "6b0827ebbc6f2bf76f18114e1c32887d3919774ac77ff96b219916587d9085b6"
+    },
+    "core/tests/hooks.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 33.355,
+      "maxMs": 5067,
+      "sha256": "7e18aa038d54f8502a0403466db91e68d00401acc1a896b2090ba6d7ffa3e623"
+    },
+    "core/tests/host-plugin-formats.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 32.59,
+      "maxMs": 5066,
+      "sha256": "3aadaa128ea3783e1703f15b3fabf4e54e9d5c25c4f4111d418896d285ba935b"
+    },
+    "core/tests/host-rules.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 2952.151,
+      "maxMs": 10905,
+      "sha256": "e84fe7fa2a2ab410cfc0bff5ecd4b8e97517efc776829a1dde4c85d93d042db4"
+    },
+    "core/tests/http-client.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 14,
+      "baselineMs": 1082.76,
+      "maxMs": 7166,
+      "sha256": "8ee360f8bf56bdb0289f57271bef7ec4c171ff47594c6466757ea9de1bed91ee"
+    },
+    "core/tests/ide-composer-context.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 2,
+      "baselineMs": 818.681,
+      "maxMs": 6638,
+      "sha256": "35fd7ce6f3aad92e3a1e2913ebec0840600c2466cdf9594e7160ae088f15cbc9"
+    },
+    "core/tests/import-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 43.224,
+      "maxMs": 5087,
+      "sha256": "311ca27a4fc4ef13a54e36bce94c7aee35ee47d128084a4a59f9dabd7dbbb642"
+    },
+    "core/tests/inbox.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 13,
+      "baselineMs": 17667.403,
+      "maxMs": 40335,
+      "sha256": "d7f98ca9c5fc932bfb693e3d5a1aacff3c8ea75709c4f0e386aa536e4dfc9e89"
+    },
+    "core/tests/insights.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 19,
+      "baselineMs": 48791.703,
+      "maxMs": 102584,
+      "sha256": "5ef2cdf8d399760804e2518fc178e6d2e0da5890567d832d69beb6eb454b3906"
+    },
+    "core/tests/installer-redaction.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 1,
+      "baselineMs": 944.231,
+      "maxMs": 6889,
+      "sha256": "7e3fb064a18e79647e146faaf2e5b5a3a9fde5f2c61958707401d4ed9d145d3d"
+    },
+    "core/tests/job-control.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 4064.085,
+      "maxMs": 13129,
+      "sha256": "22be62d881713ff38a8ba8ffd6278dfb59d166a8b7af177a3e85fed55fa3fac3"
+    },
+    "core/tests/job-status.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 108340.689,
+      "maxMs": 221682,
+      "sha256": "ea0b86d20a49f550b8c3c941a4d6a2cc8101c92f00ff0e7f672f426c2062dc69"
+    },
+    "core/tests/judge-consensus.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 18.457,
+      "maxMs": 5037,
+      "sha256": "dba565829fc203cc7ba96dc3df4f346a33960a7360bf3d8f73cf84d065aa81e1"
+    },
+    "core/tests/judge-context.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 22.94,
+      "maxMs": 5046,
+      "sha256": "c529994a39910258946048f309a0681f4cc68cc8dc822d1789e509387849ea4a"
+    },
+    "core/tests/judge-routing.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 54023.631,
+      "maxMs": 113048,
+      "sha256": "e14d1472a39893d0287d7b7a77fdd40ac878d4ca0b8c6ae99d8cba8109c005e1"
+    },
+    "core/tests/judge-score.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 11,
+      "baselineMs": 71.735,
+      "maxMs": 5144,
+      "sha256": "ed1ffbd7751f1052c7170989d93613caa7d246dd7e0bf6ba8a7f0015a8cfbbb6"
+    },
+    "core/tests/keybind-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 27.119,
+      "maxMs": 5055,
+      "sha256": "f12d10cbe730629c905807b1be4a875e5950cda86181b92805deedbb69ce8bb0"
+    },
+    "core/tests/learning-compare-cli.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 2,
+      "baselineMs": 14082.824,
+      "maxMs": 33166,
+      "sha256": "a33e4f86684619138269a1db260bc924abf5ec899baf2e20bdd31b25d60ea6ca"
+    },
+    "core/tests/learning-compare.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 14667.831,
+      "maxMs": 34336,
+      "sha256": "0f8e1c10f7fa1e093ab1dafc876dbaa4729f76310ce6f23d5971b993c9810cd4"
+    },
+    "core/tests/llm-helpers.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 31,
+      "baselineMs": 4122.901,
+      "maxMs": 13246,
+      "sha256": "bbce0972fbfb24b9b5e4dfaf7f47b3f5ffb1b338ec634244139d7ef7f6caabc2"
+    },
+    "core/tests/llm-max-retries.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 6231.236,
+      "maxMs": 17463,
+      "sha256": "c7be59589f0b3199fdff344c16c1be5b5ab002d7e5af580b0dd4133ac68bcb26"
+    },
+    "core/tests/llm-retries.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 10082.082,
+      "maxMs": 25165,
+      "sha256": "7c71c3506e50b162a2cc507a3dbcdbe269007bcbb727ba50b60dafca6fff0b28"
+    },
+    "core/tests/lookup-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 22.472,
+      "maxMs": 5045,
+      "sha256": "f0792bf505f2c94a94bd0bf846d7be5427a6170da2dd99df523051e96876427c"
+    },
+    "core/tests/loop-detect.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 20.756,
+      "maxMs": 5042,
+      "sha256": "bf4ed79467f8dc7ed29e8cf72ab0fce1b49ce41ad0e1fce9a2da02ce9aa1e0c7"
+    },
+    "core/tests/loop-judgement.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 16,
+      "baselineMs": 195427.082,
+      "maxMs": 395855,
+      "sha256": "838456badca692cba05d16b1abb6a4e0454d66ac3ffd0377aa1c18b3eec5bcb9"
+    },
+    "core/tests/mcp-continuity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 10,
+      "baselineMs": 26472.838,
+      "maxMs": 57946,
+      "sha256": "62b5f087c055ad69acb9b3f483eb742b218d51c0fc9f813d774ab2492f8776b6"
+    },
+    "core/tests/mcp-profile.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 4,
+      "baselineMs": 2517.532,
+      "maxMs": 10036,
+      "sha256": "0643060b9ee7b7bbd7dc9d0726349621355417c8b75318276a38b6a889545c3b"
+    },
+    "core/tests/mcp-progress-typed-only.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 17.39,
+      "maxMs": 5035,
+      "sha256": "ca372fa20f933e292583b6248de58afe5bf6ea80a2859f51b6e201677041c4ef"
+    },
+    "core/tests/mcp-progress.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 275.058,
+      "maxMs": 5551,
+      "sha256": "d9b6a2b6b6ce13439ef0a2cbd3311c0e06fb6317b369115450a0940197b3a5d0"
+    },
+    "core/tests/mcp-said-once.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 34.913,
+      "maxMs": 5070,
+      "sha256": "84ecb260c9f9f467cdb56b1badde947c11bcebb90f9a3d4d9799c9960ce13203"
+    },
+    "core/tests/mcp-server.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 17,
+      "baselineMs": 333.699,
+      "maxMs": 5668,
+      "sha256": "8800fd865f563be6dccc6513a087a1e6707725efc7cd6620573df79147190bca"
+    },
+    "core/tests/mcp-transport.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 11,
+      "baselineMs": 15326.804,
+      "maxMs": 35654,
+      "sha256": "90ec50aaedc235ce307a502958449bbb5d29d0079e5efc7c15acea64bb484c05"
+    },
+    "core/tests/mcp.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 34,
+      "baselineMs": 6604.332,
+      "maxMs": 18209,
+      "sha256": "2c2fb3e0acfe3c302510cefc89bb3977b4569ebeab057991fdc2f1966b59cc89"
+    },
+    "core/tests/md-emphasis-category.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 10,
+      "baselineMs": 115.017,
+      "maxMs": 5231,
+      "sha256": "8d096f0c55e5a2800493b8239439a170febbcb572ff5683eaa1cafa008e3f5d6"
+    },
+    "core/tests/memory-consolidation.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 53.435,
+      "maxMs": 5107,
+      "sha256": "2a653ff31caaba6685923a9516f521aeb41a79113a359587b1fefbda446a18c7"
+    },
+    "core/tests/memory-heal.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 27.858,
+      "maxMs": 5056,
+      "sha256": "d52c1976a926425dea661e5d4747901a74687b351edf75319973fb1e483dade5"
+    },
+    "core/tests/memory-lifecycle.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 10,
+      "baselineMs": 61.099,
+      "maxMs": 5123,
+      "sha256": "969b5299cd5dec1e27f19517eb71ff6b6110c3d836f94c36c5e13032fefdbd70"
+    },
+    "core/tests/memory-operator.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 11,
+      "baselineMs": 34.333,
+      "maxMs": 5069,
+      "sha256": "a71d702d73b1e1d94aa79ce6c6c0d928d2976a68afb45c9bf9ec27b40364e01f"
+    },
+    "core/tests/memory-search.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 40.957,
+      "maxMs": 5082,
+      "sha256": "a214fc6d512f67cf32e79696a5333eba0e4947f979b2354979a9c1c2dfeeaac4"
+    },
+    "core/tests/metamorphic.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 11,
+      "baselineMs": 160.718,
+      "maxMs": 5322,
+      "sha256": "fe42fb8a03e9b69cba89864e28de43c6247c5da610b3575051e6105b2e874e8d"
+    },
+    "core/tests/methodology.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 32,
+      "baselineMs": 166.936,
+      "maxMs": 5334,
+      "sha256": "02f3c10ba7348a9a7e5fc849f86c9eb1a33aa1c9105d503e61dddfe8f749becd"
+    },
+    "core/tests/metrics.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 38.536,
+      "maxMs": 5078,
+      "sha256": "c4a4f8d2ac177cb2981e8a39c3368017c21366a5c494360394e7a6fa94f80d77"
+    },
+    "core/tests/migration-map.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 55,
+      "baselineMs": 40113.415,
+      "maxMs": 85227,
+      "sha256": "ff4133b06018bb71876374a465402cf36071d3a64059295552e392eb77fab407"
+    },
+    "core/tests/mirror-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 44.44,
+      "maxMs": 5089,
+      "sha256": "70f49670437e6140d17a8fe93b14a11940d19277d3e2bf391c0cdad139f42c8d"
+    },
+    "core/tests/model-language.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 195.485,
+      "maxMs": 5391,
+      "sha256": "196a6cab0b6790c7a89f77a41fd11883838dc76a555cb090f87156b3bde90c68"
+    },
+    "core/tests/mutation.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 15,
+      "baselineMs": 44.511,
+      "maxMs": 5090,
+      "sha256": "69dad47cd96f2e06a6a50cdd1c24feabbf65461521ba753baed61cebfa48d414"
+    },
+    "core/tests/next-steps.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 16,
+      "baselineMs": 54.086,
+      "maxMs": 5109,
+      "sha256": "9751c987c650735c8351ae13499d78ef8cf9074e0615d19edf4573961f5086f1"
+    },
+    "core/tests/number-provenance.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 12,
+      "baselineMs": 5456.002,
+      "maxMs": 15913,
+      "sha256": "7c494aaa5fa70421d4a016d0dae0d035514aeaa2fade61adc21760f260a42d9f"
+    },
+    "core/tests/obligations.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 331.758,
+      "maxMs": 5664,
+      "sha256": "b773a00cd1ea00d9dd5a1604642fde697d07ba5ecda38f2e88fe6b68933e5e04"
+    },
+    "core/tests/occupancy-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 26.219,
+      "maxMs": 5053,
+      "sha256": "7bb58796efd4da4b18f7185a9b908609ebfe343c05dc03e6391dd644c3f16a84"
+    },
+    "core/tests/openalex.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 20.14,
+      "maxMs": 5041,
+      "sha256": "0f0e6cd9065f216619890a8a81f0ed9f47728f66f6768fb3c5f514eb9482c062"
+    },
+    "core/tests/opencode-port.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 4,
+      "baselineMs": 5414.576,
+      "maxMs": 15830,
+      "sha256": "4db8827d6dbe861f0b13d20b7d4a51f832491cb8500b33f4e26cfdd36dcd54e7"
+    },
+    "core/tests/orchestration.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 4,
+      "baselineMs": 1425.91,
+      "maxMs": 7852,
+      "sha256": "9593384f3b11cbf71e8fb8e271a3a1982123221401a39a912e6e9f552fc9e6c9"
+    },
+    "core/tests/orphan-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 20.367,
+      "maxMs": 5041,
+      "sha256": "121e6fe4118dacf36d75c74345270f064b026f240679693efacd5be865b020df"
+    },
+    "core/tests/outbound-guard.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 156.779,
+      "maxMs": 5314,
+      "sha256": "ce67c42ffd93dc2db61f82fd02f543a0e13c2a931b251e62599a8af139482399"
+    },
+    "core/tests/paper-search-tool.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 682.646,
+      "maxMs": 6366,
+      "sha256": "ea6d6055ee8e0cd4b9782ee2cf1d092a0b9da5fb9c5a08ca0e9afa6fccfdac6e"
+    },
+    "core/tests/parity-check.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 23,
+      "baselineMs": 1595.263,
+      "maxMs": 8191,
+      "sha256": "896ca68dc0961a7850f26747bae88ffd6bcc5152adb755a029bb45df631e3eaf"
+    },
+    "core/tests/partial-report.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 46357.18,
+      "maxMs": 97715,
+      "sha256": "ddea1f49da2b6eeb34bf8d5858008204c39fd0562d151681e43f9a4b055642b1"
+    },
+    "core/tests/patch-only.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 35.058,
+      "maxMs": 5071,
+      "sha256": "0de34e6a0ad8519a2b441e6fff44895d943b55272cd2405f643a8875b3eab11b"
+    },
+    "core/tests/patch-paths.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 18.681,
+      "maxMs": 5038,
+      "sha256": "5785637440ddb9609faf2cbe88204bb0bb0eecd4899bbd5eae59a5f46b8cb77c"
+    },
+    "core/tests/patch-scope-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 32.27,
+      "maxMs": 5065,
+      "sha256": "9edf72144339b98db9b7a2a978735c5d750a74054a0207ee536aae7af0f3b4a6"
+    },
+    "core/tests/pet-insights-lifecycle.test.mjs": {
+      "category": "native-browser",
+      "scope": "integration",
+      "tests": 1,
+      "baselineMs": 2355.532,
+      "maxMs": 9712,
+      "sha256": "653879a9746c94ebb4b42a8107fc8e52016fdff49ec2675ac43b73b4249c3d32"
+    },
+    "core/tests/plan-completion.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 13572.443,
+      "maxMs": 32145,
+      "sha256": "fefb96c75b42125ddaabcb3b23bb9420b56da319cbfa7f636b50dbdb0ebd4bf0"
+    },
+    "core/tests/plan-fold.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 19.017,
+      "maxMs": 5039,
+      "sha256": "298ef9cda7b783c7cd7fe89121defc635da4aabd8e42d36ba32831290705271c"
+    },
+    "core/tests/plan-panel.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 32.067,
+      "maxMs": 5065,
+      "sha256": "9cc721b141ea6c81989e0720ac75845a7ba53ccb3b29ea9562dfb65baae59f99"
+    },
+    "core/tests/plan-visibility.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 11,
+      "baselineMs": 409.883,
+      "maxMs": 5820,
+      "sha256": "b81c4133114d66ddd0c1780760c13c653c954c2fce6a7cf33c8ee4c2b602ef4c"
+    },
+    "core/tests/policy-constraints.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 25.892,
+      "maxMs": 5052,
+      "sha256": "765a1c8e78c9f3a19c37957ca0cf468ac31def762790f2ac34add4e4c81dfa8b"
+    },
+    "core/tests/policy-rules.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 26.571,
+      "maxMs": 5054,
+      "sha256": "8d4ab98c4ecf7298a71af520a245ab00a7e01bbc9cbf1ffd93b002b3584bd702"
+    },
+    "core/tests/port-bundle-parity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 159.212,
+      "maxMs": 5319,
+      "sha256": "19450b99bb83c337e839b7842e3d471ac837bbd6afacab2c2737673de1669acf"
+    },
+    "core/tests/port-contract.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 10121.155,
+      "maxMs": 25243,
+      "sha256": "aae4e24c98d5fc22770d50b572c16d97215bb4b87decca84f7a30a1fd578ef71"
+    },
+    "core/tests/port-field-parity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 10076.028,
+      "maxMs": 25153,
+      "sha256": "8b7666c124db78ba8231dab68c3176a64804dd68138e7974ff777a416154fbd5"
+    },
+    "core/tests/port-kit.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 940.548,
+      "maxMs": 6882,
+      "sha256": "42d7625f880b47d40c67ad624fa26526f84e1a41cf99759ed15e407723f250f0"
+    },
+    "core/tests/port-layers.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 6187.817,
+      "maxMs": 17376,
+      "sha256": "70dacfc22fa7659d16d2d0fd2f065b3e05d18fc11800cef5f19c27b2b5f87ed5"
+    },
+    "core/tests/port-manifest.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 6121.45,
+      "maxMs": 17243,
+      "sha256": "f67e6915f80afb6a4ad16b1ae3ab8a0136fbc4e21e9a4b9f726b261467144d21"
+    },
+    "core/tests/port-refine.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 1,
+      "baselineMs": 2038.145,
+      "maxMs": 9077,
+      "sha256": "c74c6cac4eb693ada776712342ae9d3607671d5b460b56b7ecca1c3433ff4c0e"
+    },
+    "core/tests/port-second-run.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 14,
+      "baselineMs": 13183.166,
+      "maxMs": 31367,
+      "sha256": "f8a43f164d877242bbf386efa79d8277a42bb8884fcae258f5264869685c421a"
+    },
+    "core/tests/port-test-parity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 12,
+      "baselineMs": 24140.567,
+      "maxMs": 53282,
+      "sha256": "bb34a881db30677fbc441f54b9b6cd1d28e5ebee3be12c02dd857e855c3afdf5"
+    },
+    "core/tests/port-types.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 15,
+      "baselineMs": 18391.615,
+      "maxMs": 41784,
+      "sha256": "4cabe6501f6139834783883f3a530ae42d44403dbda77238eb3edc701367a5ae"
+    },
+    "core/tests/port-wire.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 7841.635,
+      "maxMs": 20684,
+      "sha256": "8bd05a48244c8cc6df52ddeb7314521bb90906ccb14492c204f6e5873871eb30"
+    },
+    "core/tests/preflight.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 11354.351,
+      "maxMs": 27709,
+      "sha256": "d2878e43f63e1fdc3d0a345b4c2c870c10d1eb909956a16a32e591c237f623bf"
+    },
+    "core/tests/process.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 18,
+      "baselineMs": 2099.777,
+      "maxMs": 9200,
+      "sha256": "b399d1523187821c29254add5fcdae1efffe5e1929459c69533221c2345dee65"
+    },
+    "core/tests/profile-hint.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 20.445,
+      "maxMs": 5041,
+      "sha256": "db1afa11a76877feb0eace15ecf63ccbd6221f4202faab0a02cca7b7a58f94fb"
+    },
+    "core/tests/progress-stats.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 21.421,
+      "maxMs": 5043,
+      "sha256": "6fd521df66ec2ffa100e9179af92b6b64092fe00cdbaa6807bb291ee2d8a2537"
+    },
+    "core/tests/project-memory-lessons.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 28.088,
+      "maxMs": 5057,
+      "sha256": "c2826a3587112e13f4e4bad68d770b9bf6a2b5e9559ac81bd0fa99ea005d46d5"
+    },
+    "core/tests/project-memory.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 228.123,
+      "maxMs": 5457,
+      "sha256": "67e85dc6150d2ec3112fee5feb9fe9fd1857fb5c4b41d319287a02aa45d3dda9"
+    },
+    "core/tests/project-rules.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 36.454,
+      "maxMs": 5073,
+      "sha256": "11bc84a5ebc5e07a5568c360f208ad4f7ca0b7019a1564b793cc05cb6560eab1"
+    },
+    "core/tests/projectmap.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 70.431,
+      "maxMs": 5141,
+      "sha256": "fe35c2bd2fc3651dc0393d1d09cc3c24609dc840b20977e35f49e8596351ebf2"
+    },
+    "core/tests/protected-paths.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 17,
+      "baselineMs": 94.266,
+      "maxMs": 5189,
+      "sha256": "fc192b5a96120936823b6efb39eed66bbc5309487e65d869e1d9eab7a9dcf3de"
+    },
+    "core/tests/provenance-stamp.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 18,
+      "baselineMs": 1845.309,
+      "maxMs": 8691,
+      "sha256": "b2548f5d9ef2d3ab078432c916b2bb1df2ffb0ca83f5adda37096dda8cdbb117"
+    },
+    "core/tests/provider-keys.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 16208.002,
+      "maxMs": 37417,
+      "sha256": "5bb0c7b03760d72356aa3affe9cc331188503082a1cf629eaf973d247ff90794"
+    },
+    "core/tests/qt-vmethod-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 17.351,
+      "maxMs": 5035,
+      "sha256": "c8218c28269160e6cde2e79f7f20a398f132652f7f5b48bbcf44750b58fb8dd7"
+    },
+    "core/tests/quote-integrity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 14,
+      "baselineMs": 712.309,
+      "maxMs": 6425,
+      "sha256": "e2590defe0dde2332ce38c343be8f59162cce01021f42ac0571f12a679efc15b"
+    },
+    "core/tests/read-dedup.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 74.632,
+      "maxMs": 5150,
+      "sha256": "14772d2e033dc1fc3f8569052f52bbaf046afc7e036c1f8cfe128ddf6231b2a6"
+    },
+    "core/tests/read-paging.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 311.128,
+      "maxMs": 5623,
+      "sha256": "03a548690f9e5851d2f81f84980d94a542d79f882bbf332d9d310c73358bef50"
+    },
+    "core/tests/readiness-review.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 14,
+      "baselineMs": 40.495,
+      "maxMs": 5081,
+      "sha256": "7ec6659fe1bfe2be7877f466a19179f16b36c6dc75026bff7cf005cf282d1bdf"
+    },
+    "core/tests/reasoning-log.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 25.655,
+      "maxMs": 5052,
+      "sha256": "0c813b674cf2e7c0519e1ad99625dd6fb41273962fb95316918959eee6a8ee23"
+    },
+    "core/tests/reasoning-passback.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 11,
+      "baselineMs": 11018.129,
+      "maxMs": 27037,
+      "sha256": "8d345682eb31e35066a45d1c1f766331fd0336f6dc6d1941babff3c72ee4d428"
+    },
+    "core/tests/recursion-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 19.558,
+      "maxMs": 5040,
+      "sha256": "4befc4632d02d7181407333516ecd9b20027abf401881c9b2c07b310c1c9f397"
+    },
+    "core/tests/redact.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 147.283,
+      "maxMs": 5295,
+      "sha256": "3f55c2a47f8700d7781ce5ffea5e997e6fecc02b02204a8b1ab5bf6672326d4d"
+    },
+    "core/tests/reference-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 41.387,
+      "maxMs": 5083,
+      "sha256": "9db3f7104847959943feb6c0ae8a317962d514061d491877f022bc51b630672a"
+    },
+    "core/tests/refine-facts.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 11,
+      "baselineMs": 307.658,
+      "maxMs": 5616,
+      "sha256": "53ad96ad5bcdf04e3bade03ba419028178ce00f219213dfc3645617375b35530"
+    },
+    "core/tests/refine-field-recovery.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 256.318,
+      "maxMs": 5513,
+      "sha256": "1394aa5dda66a802bb849433c6d65b6679d55f878221490ed9db6c186a6e79ca"
+    },
+    "core/tests/refine-followups.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 1299.867,
+      "maxMs": 7600,
+      "sha256": "bf2e1ea8072d91029c889a78d33529b53c2a5195f5e90e4379e77c5b23480e1a"
+    },
+    "core/tests/refine-null-fields.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 22,
+      "baselineMs": 1122.663,
+      "maxMs": 7246,
+      "sha256": "d0830b876acb12126ef49b739cab441f1dbc9a0d7b546df41090d54ba865959d"
+    },
+    "core/tests/regex-count.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 83.998,
+      "maxMs": 5168,
+      "sha256": "3f723bd6850dedb2fa4862b388c43ebf444da72112fde7b2ac045716c9254af2"
+    },
+    "core/tests/regression-select.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 12,
+      "baselineMs": 27.698,
+      "maxMs": 5056,
+      "sha256": "b49c958eafea2cd04f9f0de340db2e329dc7cac6e777291db819320c57bb0153"
+    },
+    "core/tests/render-footer.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 78,
+      "baselineMs": 94.394,
+      "maxMs": 5189,
+      "sha256": "b3ee8e0466de36d7c26d774e779a519b54c4227e98041262869c028eee6fe439"
+    },
+    "core/tests/render-mutation-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 23.587,
+      "maxMs": 5048,
+      "sha256": "8f35b5da99912fbc0347ca41f2358388b1160417f148f7d22e983f69266faeb7"
+    },
+    "core/tests/render-port.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 20.122,
+      "maxMs": 5041,
+      "sha256": "729dcb669a08d495ad36aec47844690fd336c021dbb341846c8db400d672caf0"
+    },
+    "core/tests/render.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 16,
+      "baselineMs": 30.922,
+      "maxMs": 5062,
+      "sha256": "6798908b9dea117eb8be897f6ddef7242181e1280104bf75d8cb91cfcb4450f2"
+    },
+    "core/tests/repeated-arg.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 26.684,
+      "maxMs": 5054,
+      "sha256": "3e7ffe5e03cd75634ee599c735ea5a1f0d289a9d4a18f812012d67c1b859fd49"
+    },
+    "core/tests/reset-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 14,
+      "baselineMs": 38.259,
+      "maxMs": 5077,
+      "sha256": "8feb6c405d609db44e0940a9f018ccaf323bbd4ed6b2a5ea7920a90c85dbac86"
+    },
+    "core/tests/result-export.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 3226.913,
+      "maxMs": 11454,
+      "sha256": "596d60c4088a4f0e851999162443464e9209451092c20e19c5df16184f2dd1c3"
+    },
+    "core/tests/review-analysis.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 9704.671,
+      "maxMs": 24410,
+      "sha256": "c0bcf15ba1ecce1db12749be2bdf7481b0ef3051a793d9bed1ea27fb03a7e380"
+    },
+    "core/tests/review-consensus-compat.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 14639.067,
+      "maxMs": 34279,
+      "sha256": "5fd060466c25ef874258d8071e26f1546b0b35a57c5aa8b4deea574f7b720708"
+    },
+    "core/tests/review-debate.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 22,
+      "baselineMs": 27666.262,
+      "maxMs": 60333,
+      "sha256": "63a0f05a19bb30dc98de63e25b81eb7d0282e342dfcdde26b30b504e553e3dfe"
+    },
+    "core/tests/review-evidence.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 28,
+      "baselineMs": 47.918,
+      "maxMs": 5096,
+      "sha256": "b3d4f03532d21e8b1b135e671b5abb32a9e9304c19ff342122f00b0c9c12b9e2"
+    },
+    "core/tests/review-panel.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 22.151,
+      "maxMs": 5045,
+      "sha256": "ee3ccdb458a9d022089ba1ffff1dbc2516d9afb888d30e3a9bb891412c6ca72c"
+    },
+    "core/tests/review-path.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 11,
+      "baselineMs": 24842.336,
+      "maxMs": 54685,
+      "sha256": "c533c4100ad8f779fa8147c6ae9f198bfdfb211e09a721494970d50d834655f5"
+    },
+    "core/tests/review-prompts.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 21.776,
+      "maxMs": 5044,
+      "sha256": "3159a0c2ed22820ccd7deee54407662a73f3c4f98c52b8428feca25ccc4a8d27"
+    },
+    "core/tests/review-repro.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 20349.283,
+      "maxMs": 45699,
+      "sha256": "c84d1ef27960a01d11d7f71e832d1ee9cbb1faaa4cb75281878ac0f525ee3e23"
+    },
+    "core/tests/reward-hack-log.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 23.319,
+      "maxMs": 5047,
+      "sha256": "8a434c0dd8973d09873723b1c1455090150ee05e796876b94d1a4894bcf89197"
+    },
+    "core/tests/risk-scan.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 11,
+      "baselineMs": 159.66,
+      "maxMs": 5320,
+      "sha256": "42bb94b651d9fba9fbe347562133504088c20074ecf9e63917e392ac34b1c534"
+    },
+    "core/tests/routines.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 13,
+      "baselineMs": 55.478,
+      "maxMs": 5111,
+      "sha256": "dc84b7807aa09cbf743f429f0333078eb68928f44091b74b2d7779754f1c4844"
+    },
+    "core/tests/rules.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 34.059,
+      "maxMs": 5069,
+      "sha256": "77cb494a75d28e2ebb8fa6f6bdaf3006d9f54687b3d38cb26333661ae437ac64"
+    },
+    "core/tests/run-budget.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 79298.486,
+      "maxMs": 163597,
+      "sha256": "51d73f1807d4c4fd47dff0e1c2c92a405914e654f7d1a7d1ff0e479be7b23f5c"
+    },
+    "core/tests/run-deadline-ordering.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 1840.679,
+      "maxMs": 8682,
+      "sha256": "2cbb33619713c2fbdf41f5b67a8d4386300e75c2de98f8e8cff256ad2130d242"
+    },
+    "core/tests/run-deadline.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 1064.136,
+      "maxMs": 7129,
+      "sha256": "cf5fd6863871b5d461a7ebc330dfd850003e89d167064a8aef6503554cae17ce"
+    },
+    "core/tests/run-observability-cli.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 2,
+      "baselineMs": 27145.361,
+      "maxMs": 59291,
+      "sha256": "73ff765454805df6ffdd363e469755e04c2d96bf31e28aef6e06963c2d9c5740"
+    },
+    "core/tests/run-observability.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 22,
+      "baselineMs": 5121.902,
+      "maxMs": 15244,
+      "sha256": "a747c4773ec866452d758bab54b0141af9f51600f56dac4b0b6b90bba1af56e1"
+    },
+    "core/tests/runner-output.test.mjs": {
+      "category": "native-browser",
+      "scope": "integration",
+      "tests": 4,
+      "baselineMs": 23.177,
+      "maxMs": 5047,
+      "sha256": "89b47d20417776ff7a625ffacf4017bc8e98008cc874fe0ee872cda2d162975d"
+    },
+    "core/tests/runtime-smoke.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 27.286,
+      "maxMs": 5055,
+      "sha256": "8d96449476963af87d8a26ef328094eb743bea2af07bae831cb79608670de3fe"
+    },
+    "core/tests/sampling.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 31,
+      "baselineMs": 3357.839,
+      "maxMs": 11716,
+      "sha256": "90d58bb649b8fa16364db972a12a0834a7e868d7a4b6013a3d04677ad6cede63"
+    },
+    "core/tests/scanner-accuracy.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 27.474,
+      "maxMs": 5055,
+      "sha256": "6d0c5a556a647d878915bfee5d69e3a35bbb3230b4ef814dcbb4ce571b0478f6"
+    },
+    "core/tests/scanner-precision.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 1,
+      "baselineMs": 1645.315,
+      "maxMs": 8291,
+      "sha256": "d1c0775e4f7a7f34a55a1b25e093ddea913d27c823a733983d873284c134ccb0"
+    },
+    "core/tests/scanner-profile.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 14.509,
+      "maxMs": 5030,
+      "sha256": "ecbcc1ef85dd60c0e789707a62bd54223b5ed3d9268d74f8515110b13c27e2dc"
+    },
+    "core/tests/scanner-registry.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 17.084,
+      "maxMs": 5035,
+      "sha256": "8b680feb60486084d9699346fb354184c5adb3d75d6e94f36747eb3278f606ec"
+    },
+    "core/tests/scoped-rules.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 3974.272,
+      "maxMs": 12949,
+      "sha256": "76702e6d39ade7c6a3bc70bc38f75001cccad4ce894fc594397dcbc50b73ad27"
+    },
+    "core/tests/search-false-negative.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 50.421,
+      "maxMs": 5101,
+      "sha256": "65ad614e3addd76a214d0e2a17a17b4e3f506ffec225da6915b6091665b98606"
+    },
+    "core/tests/secret-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 22.695,
+      "maxMs": 5046,
+      "sha256": "2eedfb6f3bbef4785f6c6097c9d71a57fa753eac21157b5ca7824d79add3cb66"
+    },
+    "core/tests/self-cancel-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 30.328,
+      "maxMs": 5061,
+      "sha256": "6061ce1a23e25835a703ef4b5a9b800f07e8b6679fb4bae31b187328e61b115a"
+    },
+    "core/tests/self-status.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 17,
+      "baselineMs": 1714.979,
+      "maxMs": 8430,
+      "sha256": "80cc5fcdb88dfb393b479c6fbf02815c1a36f4234750f1b4817f203ce22c0a1f"
+    },
+    "core/tests/semantic-classify.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 24.411,
+      "maxMs": 5049,
+      "sha256": "863d5ad24cb74311340acae391583348c7bef6f0278f2ca3a4af81bb12bf41d1"
+    },
+    "core/tests/serve-a2a.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 26037.0,
+      "maxMs": 57074,
+      "sha256": "b695f98260f72277956ec22b48ba9e271258a9f9a532dffabf10f2a5b31a1529"
+    },
+    "core/tests/serve-api.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 5200.0,
+      "maxMs": 15400,
+      "sha256": "75ee0fda1c574c09644d8dc3a48194a1e77efd6173ca66c2a1af95d4f6ca9922"
+    },
+    "core/tests/serve-autostart.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 6000.0,
+      "maxMs": 17000,
+      "sha256": "e3aba202ff2a0ec863ac551ecc9724ab93bb47f29db75daf175c45f762056470"
+    },
+    "core/tests/serve-bind.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 4600.0,
+      "maxMs": 14200,
+      "sha256": "70cf1a05155336954c5b93e1236eecc2855d05b581f5960853cc3a046825b3e4"
+    },
+    "core/tests/serve-dashboard.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 15685.0,
+      "maxMs": 36370,
+      "sha256": "fd04fc4b255cbb46ad959f75e0db4e42d0e8ef9565cabe9490dbfdce35945751"
+    },
+    "core/tests/serve-describe.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 3700.0,
+      "maxMs": 12400,
+      "sha256": "dc6857ac861532b507faec4a03efa54d28ced1dd6d5aaac6c39400325f70a0fc"
+    },
+    "core/tests/serve-onboarding.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 5700.0,
+      "maxMs": 16400,
+      "sha256": "f1d4637e586b4be4298756e4bba58c892d06c8dc179cca6bbb2654bd8b5b9128"
+    },
+    "core/tests/serve-pet.test.mjs": {
+      "category": "local-io",
+      "scope": "unit",
+      "tests": 7,
+      "baselineMs": 495.247,
+      "maxMs": 5991,
+      "sha256": "8a30610279d43b04ba422f5eda5b3eff80fa39680baaf622931ad84b96edd918"
+    },
+    "core/tests/serve-telegram.test.mjs": {
+      "category": "local-io",
+      "scope": "unit",
+      "tests": 5,
+      "baselineMs": 175.557,
+      "maxMs": 5352,
+      "sha256": "043e7e530280ab0744d0508e3d146aa005cfe16fe2e501e91db929e271ccdf4e"
+    },
+    "core/tests/serve-drop.test.mjs": {
+      "category": "local-io",
+      "scope": "unit",
+      "tests": 4,
+      "baselineMs": 130.243,
+      "maxMs": 5261,
+      "sha256": "12fb31098f773bd8289c5a085783554a72a4ca908c20fe2bcf54cc6edde01539"
+    },
+    "core/tests/setup-disk.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 1446.759,
+      "maxMs": 7894,
+      "sha256": "378af85fb15b4ef48f76875e52679b90dcb4697067c7e52e1314d84440225c17"
+    },
+    "core/tests/shared-code.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 76.724,
+      "maxMs": 5154,
+      "sha256": "06619b8fff9648200cd29d3c9b4b1b1000901924882501186152455b95001180"
+    },
+    "core/tests/signature-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 29.581,
+      "maxMs": 5060,
+      "sha256": "ab40028c8ca069a896a043d7d8960a5e2a6e27fc266bb4c820701d09c6810bab"
+    },
+    "core/tests/skills-integrity.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 7,
+      "baselineMs": 74.356,
+      "maxMs": 5149,
+      "sha256": "c8bee80654dcf27c6a282132ed47e12b1d0acd97a46ef745ef12afd44146425e"
+    },
+    "core/tests/skills-learn.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 23,
+      "baselineMs": 64.495,
+      "maxMs": 5129,
+      "sha256": "911e698e0f16b93fe1eca3da820a573e077e6e9f65bb77ee16744c9c97a0afe4"
+    },
+    "core/tests/skills-std.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 10,
+      "baselineMs": 72.511,
+      "maxMs": 5146,
+      "sha256": "1c7b2fe8ba6790291a74b8fb592869e12aa05cf78363b9a2e15a8ad058ecef98"
+    },
+    "core/tests/spec-blocks.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 33.789,
+      "maxMs": 5068,
+      "sha256": "2feb8a93576c0b7d3ecc08c19f7328afda47c36a6d2a371f8c50fd0c6bd0af96"
+    },
+    "core/tests/spill.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 8,
+      "baselineMs": 58.048,
+      "maxMs": 5117,
+      "sha256": "0fd390ecb5bbc1ec0f394816f9125028bce7c28eef39d7d18da397b7c32e90ea"
+    },
+    "core/tests/state.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 2681.282,
+      "maxMs": 10363,
+      "sha256": "ab5191cef92db6730b255f773394f80e340f9439c8781a5f7e4e02d0e2bd6cff"
+    },
+    "core/tests/subtasks.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 19.143,
+      "maxMs": 5039,
+      "sha256": "0873d5851cb577d7a10b479cb8e394637db03358e501b4f3540cf6136e80905f"
+    },
+    "core/tests/suggest.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 12,
+      "baselineMs": 31125.494,
+      "maxMs": 67251,
+      "sha256": "b0b491f861396d7e05af0499381b036430817f5b017f6d16f967aea6ca6f1808"
+    },
+    "core/tests/suppression-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 24.533,
+      "maxMs": 5050,
+      "sha256": "af35ac80c6f8ef6206ee86085432d6f000ca5c40fce20839cc83be09e955d140"
+    },
+    "core/tests/surface-floor.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 9,
+      "baselineMs": 1854.55,
+      "maxMs": 8710,
+      "sha256": "4680367d1ba63e09a10dc46b59bfe7bba8460cbe197cf78c2f9d32f327784339"
+    },
+    "core/tests/task-card.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 24,
+      "baselineMs": 139.449,
+      "maxMs": 5279,
+      "sha256": "96a6201d4f8f94cf3008c8817ba0e9ab5e3dc1f76ea5b93375fa3f19151db2c3"
+    },
+    "core/tests/task-contract-children.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 37262.87,
+      "maxMs": 79526,
+      "sha256": "f61e7e9728b7e3aca34b556a32bd89c7b1db7f0d86f16ac50f374204d59be042"
+    },
+    "core/tests/task-contract-command-effects.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 7,
+      "baselineMs": 106643.675,
+      "maxMs": 218288,
+      "sha256": "9cf8815489b118b749dff829d95b0049f1f79f3f6f468c3a95f06f0519946d1c"
+    },
+    "core/tests/task-contract-page.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 1,
+      "baselineMs": 61.621,
+      "maxMs": 5124,
+      "sha256": "2ddbc554cf4760aafac2ab888fc479c0c8476751b44bde3028d3cdae0fc6ee07"
+    },
+    "core/tests/task-contract-report.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 3,
+      "baselineMs": 2466.477,
+      "maxMs": 9933,
+      "sha256": "e1594210f21a751c6f622fad0d9ab8fe92dbc2e2b51b2e0429236a6e1ab7ca05"
+    },
+    "core/tests/task-engines.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 2,
+      "baselineMs": 17.383,
+      "maxMs": 5035,
+      "sha256": "015c4ad8999f59632fcd241f5950c414c7a64e781ff99632c28a02e2a12748a8"
+    },
+    "core/tests/task-jobs.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 20851.174,
+      "maxMs": 30000,
+      "sha256": "b8e4b92659ee21356bc6d0a1de5f38c7e7b753926a85f78c90c49f0fa79162df"
+    },
+    "core/tests/task-refine-command.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 12,
+      "baselineMs": 21290.288,
+      "maxMs": 47581,
+      "sha256": "4edc5ea30a77c890bf0d5071726a499a67841007175042524b113f133a2fe91f"
+    },
+    "core/tests/task-refine.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 29,
+      "baselineMs": 253.185,
+      "maxMs": 5507,
+      "sha256": "b2e3ed1048ae4922501b299236b7fa450a47ddecdc16234cdee6305204007bd5"
+    },
+    "core/tests/task-result-contract-continuity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 44623.482,
+      "maxMs": 94247,
+      "sha256": "71ace4169532063c5c252c1149ec7dadb117bbca88ce3db2c3906df8e4eea5ad"
+    },
+    "core/tests/task-result-contract-e2e.test.mjs": {
+      "category": "native-browser",
+      "scope": "integration",
+      "tests": 18,
+      "baselineMs": 452767.774,
+      "maxMs": 910536,
+      "sha256": "d1bbab23ac01dd127e55802bb4acaf467a05a64c4a5dbfc87a77d08ec5e173a6"
+    },
+    "core/tests/task-result-contract.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 31,
+      "baselineMs": 302.066,
+      "maxMs": 5605,
+      "sha256": "89535b7cb209a86a8cf27c70da17ee25433982c52d098171ae2229472a342534"
+    },
+    "core/tests/task-session.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 3,
+      "baselineMs": 20.006,
+      "maxMs": 5041,
+      "sha256": "0836cb2592a37477eb2c569e3ec711251b5c46be1d473296d86cec654108aca5"
+    },
+    "core/tests/task-worktree.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 61083.905,
+      "maxMs": 127168,
+      "sha256": "ac6670a34fe554095c974253a31fe01c3ba111b5c3a28e61561ca8c572f07445"
+    },
+    "core/tests/tavily.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 20.876,
+      "maxMs": 5042,
+      "sha256": "3e956fed5d34007d3b9068cf3a7787936f90184340f17d8129b7978ca9e4d907"
+    },
+    "core/tests/terminal-authority.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 2,
+      "baselineMs": 16.374,
+      "maxMs": 5033,
+      "sha256": "eb15b99b7d732d52da3398ecf1b2d21c490668fbc29f34ca9cf1dc280fac94a8"
+    },
+    "core/tests/test-collection-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 117.451,
+      "maxMs": 5235,
+      "sha256": "b65d003c5d2f803119a723dcd19c8ae027659ca37f193245e8a00bdfae7441f5"
+    },
+    "core/tests/test-hint-markdown.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 25.16,
+      "maxMs": 5051,
+      "sha256": "1f0dc074d8322df3c0a8646eacc2a936620f46209da6062b21fdfa5057f2b123"
+    },
+    "core/tests/test-hint.test.mjs": {
+      "category": "native-browser",
+      "scope": "integration",
+      "tests": 40,
+      "baselineMs": 83.677,
+      "maxMs": 5168,
+      "sha256": "94ea70220062a1ab3827a402330fe5432898257af8ac0bd2e44cfa9416733c61"
+    },
+    "core/tests/test-removal-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 24,
+      "baselineMs": 39.591,
+      "maxMs": 5080,
+      "sha256": "d02ff73c8f6174be0a25d433ead37572f4220fb2aa3bcb899c0c38b65ac452bd"
+    },
+    "core/tests/test-timing.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 28,
+      "baselineMs": 6062.386,
+      "maxMs": 17125,
+      "sha256": "3bb5ab9c27d3ea36095540d3272579d4c09973cf9dee733d3e0cf16f38bc2ebe"
+    },
+    "core/tests/tests-hold-chain.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 85.135,
+      "maxMs": 5171,
+      "sha256": "a0940480727f518a5818b28462ed3fd93921c1660562a48e62d7ef89e0e8a0a5"
+    },
+    "core/tests/threads.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 9,
+      "baselineMs": 4999.349,
+      "maxMs": 14999,
+      "sha256": "0fb4e6d4c3cf220c98174a9367f7b2f6fe538e559f96e1b49bbbf6b1cfa32ac4"
+    },
+    "core/tests/tier-decision.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 52.421,
+      "maxMs": 5105,
+      "sha256": "6971a9a6d79e589e49c26f9e57e94ee000cf3a6f7def174c9fd5b39bc7918025"
+    },
+    "core/tests/tiers.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 18,
+      "baselineMs": 129.926,
+      "maxMs": 5260,
+      "sha256": "fc9e708796c14b0c1bfc23af22faf9d6ea9bbbfbc6bd7ea5ff6961a7abaeeba4"
+    },
+    "core/tests/tool-program-agent.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 7646.147,
+      "maxMs": 20293,
+      "sha256": "17e218d9802e891226dba58a1cef4daa3bfff38f8c2c2739308422234ce68c5c"
+    },
+    "core/tests/tool-program.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 75.141,
+      "maxMs": 5151,
+      "sha256": "19881c44cbdaf23d5a5f88369c207a338e0c7b1aedf288242d14d18afedd93cc"
+    },
+    "core/tests/tracked-jobs.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 2,
+      "baselineMs": 22.807,
+      "maxMs": 5046,
+      "sha256": "f66d9fbc95b9402958df1b5041ce854edc19721c936f73ae72a64b1191acba92"
+    },
+    "core/tests/truncation-disclosure.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 2,
+      "baselineMs": 311.349,
+      "maxMs": 5623,
+      "sha256": "8fe9d86eb3777c6c06f72a4d3baa46c7f73acbb87ffb4422b47b594b2fea1c1b"
+    },
+    "core/tests/trust.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 16,
+      "baselineMs": 8002.943,
+      "maxMs": 21006,
+      "sha256": "b4601e23706267e5a77f7809763e948e0e955122c2c95968d5447eeadc8a4a4a"
+    },
+    "core/tests/undeclared-call-scan.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 12,
+      "baselineMs": 32.299,
+      "maxMs": 5065,
+      "sha256": "6e792371ebade17928c7f4a52e79648e35b219a53205c9ced56b51cfc31d974b"
+    },
+    "core/tests/undo-coverage-scan.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 4,
+      "baselineMs": 60.191,
+      "maxMs": 5121,
+      "sha256": "6d41f3d01161f906c2bee42f135f614dcf0ee041d673a1bcdf8084f8add83e7a"
+    },
+    "core/tests/verdict-noop.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 10,
+      "baselineMs": 26.299,
+      "maxMs": 5053,
+      "sha256": "a526df2d0598d0bb20d4f9e7852bf8ddc01620e8256e8507c36fc0377c0bd0eb"
+    },
+    "core/tests/verdict-signal-inventory.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 5,
+      "baselineMs": 19.741,
+      "maxMs": 5040,
+      "sha256": "d8e1a0dab8f593385359fb72a8ee49801cbefcbacbb845acef676a966615ab9c"
+    },
+    "core/tests/verdict.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 13,
+      "baselineMs": 50.267,
+      "maxMs": 5101,
+      "sha256": "df73ed4f782430da510c5be0fea8553328d4be1f882eb8fc998756b40327fdf0"
+    },
+    "core/tests/vision.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 10,
+      "baselineMs": 30.564,
+      "maxMs": 5062,
+      "sha256": "3722cce9d45c17b65eea02869c3044fa2f76d6fdeac481964e2bd8f469c0cdaf"
+    },
+    "core/tests/web-search.test.mjs": {
+      "category": "live-external",
+      "scope": "integration",
+      "tests": 8,
+      "baselineMs": 26.66,
+      "maxMs": 5054,
+      "sha256": "2e3cb3c2b54c5e943d3e29d14f797ac53a1bb0121c0309adbcd5def8e8dd9a94"
+    },
+    "core/tests/web-tool-name.test.mjs": {
+      "category": "native-browser",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 19.169,
+      "maxMs": 5039,
+      "sha256": "e6d15a459ab00570f8a5251091f99d97509e50e513ef7fbf85c45cecd9946479"
+    },
+    "core/tests/wiring-arity.test.mjs": {
+      "category": "local-io",
+      "scope": "component/contract",
+      "tests": 6,
+      "baselineMs": 28.219,
+      "maxMs": 5057,
+      "sha256": "0cd01dce4d2b98f19f78b5dadfdadf4215793aba5aec903af2257de36b2119bb"
+    },
+    "core/tests/workspace-guard.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 6,
+      "baselineMs": 169.171,
+      "maxMs": 5339,
+      "sha256": "6d056dbe71dbefd2bd27ce98ba58d588b743e750d171861cd318a6e41eed9cb7"
+    },
+    "core/tests/worktree-continuity.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 12,
+      "baselineMs": 101475.627,
+      "maxMs": 207952,
+      "sha256": "f9d7060ea3c625810a3402bc08dc5cd1b310457bbc88622d796b3a1d64532173"
+    },
+    "core/tests/worktree-profile-routing.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 5,
+      "baselineMs": 13630.841,
+      "maxMs": 32262,
+      "sha256": "3f746a39bb8709b79b683d0aed192e4e8c429288a043ad40976d3dabad0f739b"
+    },
+    "core/tests/worktree-setup.test.mjs": {
+      "category": "process-protocol",
+      "scope": "integration",
+      "tests": 21,
+      "baselineMs": 238233.575,
+      "maxMs": 481468,
+      "sha256": "5324dd01b7d660c6021c627e1c351ab8d1a71690591aa1d86731959d537621b6"
+    }
+  }
+}

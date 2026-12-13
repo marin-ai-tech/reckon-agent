@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "codegraph": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts/codegraph-launcher.mjs", "serve", "--mcp"]
+    }
+  }
+}

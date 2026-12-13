@@ -1,0 +1,30 @@
+{
+  "name": "reckon",
+  "version": "3.232.2",
+  "description": "Delegate coding tasks and code reviews to DeepSeek V4 from Claude Code — completion proven by an objective gate (a passing command + the real diff) and structural scanners, not the model's word.",
+  "author": {
+    "name": "marin-ai technologies",
+    "email": "dante@marin-ai.tech",
+    "url": "https://github.com/marin-ai-tech"
+  },
+  "homepage": "https://github.com/marin-ai-tech/reckon-agent",
+  "repository": "https://github.com/marin-ai-tech/reckon-agent",
+  "license": "AGPL-3.0-or-later",
+  "keywords": [
+    "deepseek",
+    "code-review",
+    "agent",
+    "honest-gate",
+    "delegation"
+  ],
+  "commands": [
+    "./ports/claude/commands"
+  ],
+  "agents": [
+    "./ports/claude/agents/reckon-rescue.md"
+  ],
+  "skills": [
+    "./ports/claude/skills"
+  ],
+  "hooks": "./ports/claude/hooks/hooks.json"
+}

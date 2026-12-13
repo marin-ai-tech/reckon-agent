@@ -1,0 +1,13 @@
+# Reckon MCP server — manual registration block for ~/.codex/config.toml.
+# Prefer the installer (`node ports/codex/install.mjs`), which runs `codex mcp add` for you.
+# Fix the absolute path to reckon/mcp-server.mjs (and to node, if not on PATH).
+
+[mcp_servers.reckon]
+command = "node"
+args = ["C:/path/to/reckon-agent/ports/codex/reckon/mcp-server.mjs"]
+
+[mcp_servers.reckon.env]
+RECKON_WORKSPACE = "C:/path/to/your/project"
+# RECKON_API_KEY is inherited from the environment Codex runs in; set it there,
+# or add it here explicitly (understanding it then lives in this file):
+# RECKON_API_KEY = "sk-..."

@@ -1,0 +1,55 @@
+{"id":"c01","lang":"en","brief":"Do the following:\n1. add retry to the client\n2. write tests for it\n3. update the README","arm":true,"targets":["README"],"source":"engine v3.154.0 measurement"}
+{"id":"c02","lang":"en","brief":"Please:\n- add retry\n- add tests\n- update docs","arm":true,"targets":[],"source":"engine v3.154.0 measurement"}
+{"id":"c03","lang":"en","brief":"Add retry, add tests, update the docs, and bump the version.","arm":true,"targets":[],"source":"engine v3.154.0 measurement"}
+{"id":"c04","lang":"en","brief":"Add a retry to the ECM client. It should also have tests. And the README needs to say how it works.","arm":true,"targets":["README"],"source":"engine v3.154.0 measurement"}
+{"id":"c05","lang":"en","brief":"Fix the parser bug and make sure the error message names the file.","arm":true,"targets":[],"source":"engine v3.154.0 measurement"}
+{"id":"c06","lang":"en","brief":"Port the Java client to Go, preserving the HTTP contract and adding httptest coverage.","arm":true,"targets":[],"source":"engine v3.154.0 measurement"}
+{"id":"c07","lang":"ru","brief":"Мигрировать ecm-rest-client с Java на идиоматичный Go, сохранив HTTP-контракт и покрыв тестами.","arm":true,"targets":[],"source":"field, ECM port"}
+{"id":"c08","lang":"en","brief":"Fix the null pointer in EcmClient.getUuid.","arm":false,"targets":[],"source":"engine v3.154.0 measurement"}
+{"id":"c09","lang":"en","brief":"Please fix the null pointer that happens in the ECM client when the uuid is absent from the response.","arm":false,"targets":[],"source":"engine v3.154.0 measurement"}
+{"id":"c10","lang":"en","brief":"Why does the parser fail on empty input?","arm":false,"targets":[],"source":"engine v3.154.0 measurement"}
+{"id":"c11","lang":"en","brief":"Port the timeout handling into src/client.js, and update the README so it documents the new setting.","arm":true,"targets":["src/client.js","README"],"source":"engine test fixture"}
+{"id":"c12","lang":"en","brief":"Port the timeout handling into src/client.js. The README must document the new setting. And add the cases to tests/timeout.test.js.","arm":true,"targets":["src/client.js","README","tests/timeout.test.js"],"source":"engine test fixture"}
+{"id":"c13","lang":"en","brief":"Port the Java client, which is large, to Go.","arm":false,"targets":[],"source":"harness v3.155.1 reply"}
+{"id":"c14","lang":"en","brief":"Port the Java client, which is large and poorly documented, to Go.","arm":false,"targets":[],"source":"harness v3.155.1 reply"}
+{"id":"c15","lang":"en","brief":"Port the Java client, which is large and old, to Go.","arm":false,"targets":[],"source":"harness v3.155.1 reply"}
+{"id":"c16","lang":"en","brief":"Port the Java client, which is large and well tested, to Go.","arm":false,"targets":[],"source":"harness v3.155.1 reply"}
+{"id":"c17","lang":"en","brief":"Port the Java client, which is large and needs a rewrite, to Go.","arm":false,"targets":[],"source":"engine v3.155.1 calibration"}
+{"id":"c18","lang":"en","brief":"Fix the parser that is slow and badly documented.","arm":false,"targets":[],"source":"engine v3.155.1 calibration"}
+{"id":"c19","lang":"ru","brief":"Портируй клиент, который большой и плохо задокументирован, на Go.","arm":false,"targets":[],"source":"engine v3.155.1 calibration"}
+{"id":"c20","lang":"ru","brief":"Перенеси парсер на TypeScript, сохранив публичный API.","arm":true,"targets":[],"source":"harness v3.155.1 reply"}
+{"id":"c21","lang":"ru","brief":"Мигрируй парсер на TypeScript, сохранив публичный API.","arm":true,"targets":[],"source":"harness v3.155.1 reply"}
+{"id":"c22","lang":"en","brief":"Add retry logic to the fetch layer as well as write a unit test that proves it retries.","arm":true,"targets":[],"source":"harness v3.155.1 reply"}
+{"id":"c23","lang":"en","brief":"Port the Java client, which is large, to Go and write the httptest coverage for it.","arm":true,"targets":[],"source":"engine v3.155.1 calibration"}
+{"id":"c24","lang":"en","brief":"Make sure that retries work and write a unit test that proves it.","arm":true,"targets":[],"source":"engine v3.155.1 calibration"}
+{"id":"c25","lang":"en","brief":"Fix the parser and the README needs to be updated for it.","arm":true,"targets":["README"],"source":"engine v3.155.1 calibration"}
+{"id":"c26","lang":"en","brief":"Add the retry helper and the poorly documented server config.","arm":false,"targets":[],"source":"engine v3.155.1 calibration"}
+{"id":"c27","lang":"ru","brief":"Исправь парсер, он медленный и плохо задокументирован.","arm":false,"targets":[],"source":"engine v3.155.1 calibration"}
+{"id":"c28","lang":"ru","brief":"Мигрировать клиент на Go, сохранив контракт и покрыв тестами.","arm":true,"targets":[],"source":"engine v3.155.1 calibration"}
+{"id":"c29","lang":"en","brief":"Refactor the transport layer, preserving the retry envelope for the caller.","arm":true,"targets":[],"source":"engine v3.154.0 stem loop"}
+{"id":"c30","lang":"en","brief":"Rewrite the auth module in Go. Keep the token format and write the parity tests in auth_test.go.","arm":true,"targets":["auth_test.go"],"source":"engine v3.157.0 seed"}
+{"id":"c31","lang":"en","brief":"Make the game prettier","arm":false,"targets":[],"source":"engine hold-wiring fixture (open-ended)"}
+{"id":"c32","lang":"en","brief":"add the distress-call cases to tests/crew.test.js","arm":false,"targets":["tests/crew.test.js"],"source":"engine hold-wiring fixture"}
+{"id":"c33","lang":"ru","brief":"Добавь ретраи в клиент и напиши тесты в client_test.go.","arm":true,"targets":["client_test.go"],"source":"engine v3.157.0 seed"}
+{"id":"c34","lang":"ru","brief":"Почини NPE в EcmClient.getUuid, когда uuid отсутствует в ответе.","arm":false,"targets":[],"source":"engine v3.157.0 seed"}
+{"id":"c35","lang":"en","brief":"Port the client from Java to Go; the HTTP contract must be preserved; document the differences in README.md.","arm":true,"targets":["README.md"],"source":"engine v3.157.0 seed"}
+{"id":"h01","lang":"en","brief":"Port the Java client to Go, preserving the HTTP contract.","arm":true,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h02","lang":"en","brief":"Migrate the parser to TypeScript, keep the public API identical, and add tests for the edge cases.","arm":true,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h03","lang":"en","brief":"Fix the null check in the resolver and also document the change in the README.","arm":true,"targets":["README"],"source":"harness v3.155 corpus"}
+{"id":"h04","lang":"en","brief":"Add retry logic to the fetch layer as well as write a unit test that proves it retries.","arm":true,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h05","lang":"en","brief":"Rename the config loader. Update every caller to the new name.","arm":true,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h06","lang":"en","brief":"Refactor the scheduler while keeping the existing tests green.","arm":true,"targets":[],"source":"harness v3.155 corpus — participle without a comma, noted as not pressed"}
+{"id":"h07","lang":"ru","brief":"Мигрировать ecm-rest-client на Go, сохранив HTTP-контракт и покрыв тестами.","arm":true,"targets":[],"source":"harness v3.155 corpus (the field brief)"}
+{"id":"h08","lang":"ru","brief":"Перенеси парсер на TypeScript, сохранив публичный API.","arm":true,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h09","lang":"ru","brief":"Исправь проверку на null в резолвере, а также задокументируй изменение в README.","arm":true,"targets":["README"],"source":"harness v3.155 corpus"}
+{"id":"h10","lang":"ru","brief":"Переименуй загрузчик конфигурации. Обнови все вызовы под новое имя.","arm":true,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h11","lang":"en","brief":"Fix the off-by-one in the pager.","arm":false,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h12","lang":"en","brief":"Please fix the off-by-one error in the pager that shows up when the result set is exactly one page long.","arm":false,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h13","lang":"en","brief":"Port the Java client, which is large and poorly documented, to Go.","arm":false,"targets":[],"source":"harness v3.155 corpus (CI3)"}
+{"id":"h14","lang":"en","brief":"Why does the pager skip the last row when the page is full?","arm":false,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h15","lang":"ru","brief":"Исправь ошибку на единицу в пагинаторе, которая проявляется, когда результат ровно на одну страницу.","arm":false,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h16","lang":"ru","brief":"Почему пагинатор пропускает последнюю строку?","arm":false,"targets":[],"source":"harness v3.155 corpus"}
+{"id":"h17","lang":"en","brief":"The docs must be updated and the client ported to Go.","arm":true,"targets":[],"source":"harness v3.159 — one modal over two coordinated passives"}
+{"id":"h18","lang":"en","brief":"Get the flaky tests fixed and add a retry to the uploader.","arm":true,"targets":[],"source":"harness v3.159 — causative + -ed"}
+{"id":"h19","lang":"en","brief":"Have the README updated and port the client to Go.","arm":true,"targets":["README"],"source":"harness v3.159 — causative + -ed"}
+{"id":"h20","lang":"en","brief":"Port the parser that is slow and badly documented to Go.","arm":false,"targets":[],"source":"harness v3.159 — their comma-less restrictive form"}

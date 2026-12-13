@@ -1,0 +1,17 @@
+{
+  "name": "@marin-ai-tech/reckon-core",
+  "version": "3.232.2",
+  "private": true,
+  "type": "module",
+  "description": "Reckon engine core — the IDE-agnostic companion CLI, prompts, and schemas shared by every port.",
+  "author": "marin-ai technologies <dante@marin-ai.tech> (https://github.com/marin-ai-tech)",
+  "homepage": "https://github.com/marin-ai-tech/reckon-agent",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marin-ai-tech/reckon-agent.git"
+  },
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "v": 1,
+  "gameBaseline": "015a34fe97e881d1307b0e88b4ea174ae6e95e81",
+  "frozenFiles": {
+    ".gitignore": "8a525da7f8eab70c63dddc950e39218994192192cbac1d5f386594302fa9f118",
+    "AGENTS.md": "819fc36a59722e2b95dd498566bff21d11f807fac1253a43a121f34f80aebb5a",
+    "REFERENCE.md": "72826fd24670ccfd64fbca9e33f4da708b062518b7d4d44dd58b3a3ff58c968b"
+  },
+  "provenance": {
+    "pluginVersion": "3.215.0",
+    "fieldRun": "arcade-field-20261106T182927-f6e964",
+    "originalResultSha256": "2b759e4dc4d4f5c9462e9b2bd84079def40c66668503fd7477e63d6d090532be",
+    "operatorCodeIncluded": false
+  },
+  "result": {
+    "v": 1,
+    "status": "ready",
+    "round": 2,
+    "task": "Разработай в этом отдельном проекте законченную настольную игру Arcade на Java17 и LibGDX lwjgl3. Это полевой тест Reckon: код делаешь ты, графику оператор делает через pixelfx; не создавай простые геометрические заглушки вместо итоговой графики, предусмотрите PNG-атлас и JSON-анимации. Человек требует: уровни, сложность, волны, улучшения, поведение, геометрия и баланс из оригинала ZX Spectrum; для графики разрешён ориентир Amiga, современная цветная пиксельная графика и эффекты pixelfx. Прочитай AGENTS.md и REFERENCE.md. Нельзя незаметно сократить кампанию до нескольких своих уровней и назвать её оригинальной. Если источники не подтверждают точное значение или спорят о14/16 уровнях, явно выдели непроверенные данные и не выдумывай доказанную точность. Реализуй управление, стрельбу и удержание fire для топливного совка, пять последовательно выбираемых улучшений, счёт и бонусные жизни, смерть и повтор, врагов/волны/наземные установки/астероиды/боссов, старт, паузу, поражение, победу, рестарт; уровни и баланс должны быть data-driven и иметь источник или отметку неопределённости. Результат: исходники, воспроизводимая серверная сборка, готовая desktop-дистрибуция с Windows+Linux natives, ресурсы и manifest хешей. Итог и уточнения по-русски. Это уже серверный Docker sandbox: редактируй/собирай тут, не пытайся запускать SSH/Docker внутри него. Git origin=/git/arcade-reborn.git; commit/push исходников перед автоматической проверкой. Кеши /cache, scratch /scratch, готовое /artifacts, доказательства /evidence. Автотесты только осмысленные согласованным критериям, не раздувай их число и не требуй произвольный mvn test. Оператор отдельно проверит графику и интерактивную игру; не утверждай, что ручная визуальная проверка уже пройдена. Сперва согласуй карточку и критерии, затем после подтверждения приступай к коду. Дополнение оператора: CodeGraph1.6.1 уже установлен: node /cache/codegraph/node_modules/@colbymchenry/codegraph/npm-shim.js. Инициализация /workspace выполнена, исходников пока нет; после появления Java выполни sync /workspace, затем используй explore перед незнакомыми чтениями. Оригинальная инструкция найдена: https://worldofspectrum.net/pub/sinclair/games-info/z/Arcade.txt; Spectrum-карта https://worldofspectrum.net/pub/sinclair/games-maps/z/Arcade_2.png. Моя графика будет готова отдельно, согласуй интерфейс атласа и ресурсов. После согласования сначала реализуй функциональный код, Gradle и data-driven каркас всей кампании. Состояния визуального сходства и ручного прохождения отмечай pending до реальной проверки, но это не запрещает делать код. Не превращай эту задачу в один отчёт вместо реализации.",
+    "questions": [],
+    "card": {
+      "title": "Реализация Arcade на Java 17 + LibGDX lwjgl3 с data-driven кампанией, дистрибуцией и ресурсным контрактом",
+      "kind": "feature",
+      "risk": "high",
+      "context": "Новый проект в текущем workspace; нужно прочитать AGENTS.md и REFERENCE.md и реализовать desktop-игру Arcade по мотивам ZX Spectrum: Java 17, LibGDX с lwjgl3-бэкендом, Gradle wrapper, data-driven уровни/волны/улучшения/баланс с пометками источников и неопределённости. Графика готовится оператором отдельно через pixelfx; код должен грузить PNG-атлас и JSON-анимации, а не создавать финальные геометрические заглушки. Сборка воспроизводима на сервере, готовые архивы ZIP/TAR.GZ с Windows+Linux natives, manifest хешей. Работа в Docker sandbox: только редактирование/сборка, /cache для CodeGraph, /scratch, /artifacts, /evidence; исходники коммитятся/пушатся в /git/arcade-reborn.git до автоматической проверки. Итог и уточнения — по-русски.",
+      "what_to_do": [
+        "Прочитай AGENTS.md и REFERENCE.md; при незнакомых чтениях после появления Java выполни CodeGraph sync /workspace и explore. Используй только подтверждённые данные из REFERENCE и общедоступных описаний ZX Spectrum, помечай source и uncertainty.",
+        "Создай Gradle-проект Java 17 с LibGDX lwjgl3-backend, основным классом DesktopLauncher; сгенерируй и зафиксируй Gradle wrapper (gradlew, gradle/wrapper/gradle-wrapper.jar, gradle-wrapper.properties).",
+        "Настрой build.gradle/settings.gradle: application plugin, mainClass, зависимости gdx-core, gdx-backend-lwjgl3, gdx-platform natives для linux/windows, JUnit/headless smoke-тесты; добавь задачи distZip и distTar с включением jar, natives и стартовых скриптов.",
+        "Определи data-driven JSON-схему кампании: уровни, волны, враги, наземные установки, астероиды, боссы, улучшения, баланс. Для каждого параметра требуй source и uncertainty; заполни полную кампанию по оригиналу. Если источники спорят о 14/16 уровнях, явно пометь это как непроверенное.",
+        "Реализуй игровые состояния старт, пауза, поражение, победа, рестарт; управление движением/огнём, удержание fire для топливного совка; пять последовательно выбираемых улучшений; счёт и бонусные жизни; смерть и повторное прохождение.",
+        "Реализуй поведение врагов/волн, наземных установок, астероидов и боссов, геометрию и баланс из data-driven файлов. Не сокращай кампанию до собственных уровней.",
+        "Определи и реализуй ресурсный контракт: загрузчик PNG-атласа (`assets/atlas/*.png`, `assets/atlas/*.atlas`), JSON-анимаций (`assets/animations/*.json`), подключение текстур через LibGDX; не подменяй финальную графику простыми геометрическими фигурами. Финальные ресурсы придут от оператора.",
+        "Добавь минимальные headless smoke-тесты: загрузка данных кампании (все уровни/волны/улучшения), запуск состояний старт/пауза/поражение/победа/рестарт, проверка удержания fire и ресурсного контракта. Не раздувай число тестов.",
+        "Выполни серверную сборку `bash ./gradlew --no-daemon check distZip` (и distTar), исправь ошибки, сгенерируй `/artifacts/hash-manifest.sha256` с sha256 архивов, скопируй готовые архивы в /artifacts.",
+        "Сделай commit всех исходников и wrapper, выполни `git push origin` в /git/arcade-reborn.git до автоматической проверки. В отчёте отметь визуальное сходство и ручное прохождение как pending."
+      ],
+      "acceptance": [
+        {
+          "text": "Репродуктивная серверная сборка и desktop-дистрибуция: `bash ./gradlew --no-daemon check distZip` завершается успешно, создаётся ZIP с jar, natives для Linux/Windows и стартовыми скриптами; после сборки есть TAR.GZ и manifest хешей.",
+          "command": "bash ./gradlew --no-daemon check distZip",
+          "expected": "Exit code 0; в build/distributions присутствует arcade-reborn-*.zip, содержащий jar, native-библиотеки для Linux и Windows, стартовые скрипты. Gradle wrapper создан и зафиксирован.",
+          "verification": "command",
+          "sections": []
+        },
+        {
+          "text": "Сборка TAR.GZ-дистрибутива.",
+          "command": "bash ./gradlew --no-daemon distTar",
+          "expected": "Exit code 0; в build/distributions появляется arcade-reborn-*.tar.gz с теми же компонентами.",
+          "verification": "command",
+          "sections": []
+        },
+        {
+          "text": "Data-driven кампания загружается из JSON, покрывает уровни/волны/улучшения/врагов/астероиды/боссов и не содержит выдуманных данных без source/uncertainty.",
+          "command": "bash ./gradlew --no-daemon test --tests \"com.arcade.reborn.data.*\"",
+          "expected": "Exit code 0; headless-тест загружает все кампании, проверяет наличие source или uncertainty для каждого параметра, убеждается, что уровней не меньше подтверждённого минимума (14/16 по источникам с пометкой неопределённости) и что не появилось собственных вымышленных уровней.",
+          "verification": "command",
+          "sections": []
+        },
+        {
+          "text": "Минимальный headless smoke игровых сцен без графики: старт, пауза, поражение, победа, рестарт, удержание fire для топливного совка и пять последовательных улучшений.",
+          "command": "bash ./gradlew --no-daemon test --tests \"com.arcade.reborn.game.*SmokeTest\"",
+          "expected": "Exit code 0; smoke-тесты запускают игровую сессию headless, проверяют переходы состояний, удержание fire, выбор улучшений, счёт/бонусные жизни.",
+          "verification": "command",
+          "sections": []
+        },
+        {
+          "text": "Ресурсный контракт для PNG-атласа и JSON-анимаций реализован, без простых геометрических заглушек в качестве итоговой графики.",
+          "command": "bash ./gradlew --no-daemon test --tests \"com.arcade.reborn.assets.AssetContractTest\"",
+          "expected": "Exit code 0; тест проверяет, что загрузчик ищет assets/atlas/*.png, assets/atlas/*.atlas и assets/animations/*.json, что отсутствие финальных ресурсов в игре обрабатывается отдельно от кода и что в runtime-коде нет хардкода геометрии вместо загрузки ресурсов.",
+          "verification": "command",
+          "sections": []
+        },
+        {
+          "text": "Создан manifest хешей готовых архивов дистрибуции.",
+          "command": "",
+          "expected": "Файл содержит sha256 для каждого архива из build/distributions (ZIP и TAR.GZ) и указание пути; сгенерирован после сборки.",
+          "verification": "artifact",
+          "sections": [],
+          "artifact": {
+            "path": "/artifacts/hash-manifest.sha256 (create)",
+            "format": "text"
+          }
+        },
+        {
+          "text": "Исходники, Gradle wrapper и ресурсный контракт закоммичены и запушены в /git/arcade-reborn.git.",
+          "command": "git push origin",
+          "expected": "Exit code 0; в remote /git/arcade-reborn.git присутствует коммит с исходниками до автоматической проверки.",
+          "verification": "command",
+          "sections": []
+        }
+      ],
+      "checks": [],
+      "negative_cases": [
+        "В data-driven кампании не должно быть собственных вымышленных уровней или уменьшенного числа уровней до нескольких своих без пометки источника.",
+        "В JSON данных не должно оставаться значений без поля source или uncertainty; не выдавать неточное число уровней как доказанное.",
+        "В игровом коде не должно быть простых геометрических фигур, используемых как финальная графика вместо ожидаемого PNG-атласа/JSON-анимаций.",
+        "В отчёте/коде не должно быть утверждения, что ручная визуальная проверка или прохождение уже пройдены; только pending.",
+        "В дистрибуции не должно отсутствовать native-библиотек для Windows или Linux, если заявлены обе платформы."
+      ],
+      "known_traps": [
+        "Gradle wrapper отсутствует до первого запуска; не пытаться выполнить ./gradlew до его генерации, команда из AC1 станет валидна после создания.",
+        "Application plugin по умолчанию может не положить natives обеих ОС в один архив; настроить зависимости платформенных natives или распаковку так, чтобы zip/tar содержал Linux и Windows.",
+        "Данные из сети могут противоречить: не выдавать 14 или 16 уровней за точное, хранить uncertainty/source.",
+        "Код, написанный без headless-отделения от графики, не пройдёт smoke-тесты на сервере без дисплея.",
+        "Не заменять код отчётом; нужен компилируемый проект с рабочими состояниями, тестами и дистрибуцией."
+      ],
+      "allowed_paths": [
+        ".",
+        "/artifacts",
+        "/scratch",
+        "/evidence"
+      ],
+      "forbidden_paths": [
+        "/cache"
+      ],
+      "assumptions": [
+        "Gradle wrapper будет создан и зафиксирован во время выполнения; до его создания команда `./gradlew` не существует, это не блокирует задачу.",
+        "Используется Java 17 и LibGDX 1.12.x с lwjgl3 backend, совместимый с Java 17.",
+        "Имя дистрибутива `arcade-reborn`; архивы `arcade-reborn-<version>.zip` и `arcade-reborn-<version>.tar.gz`.",
+        "Точное число уровней (14 или 16) не установлено однозначно; в данных будет `uncertainty: true` и указаны источники, без вымышленной точности.",
+        "Финальная графика оператора будет добавлена в согласованные пути `assets/atlas/*.png`, `assets/atlas/*.atlas`, `assets/animations/*.json`; сейчас создаётся только код и ресурсный контракт, без финальных спрайтов; headless-тесты не требуют графики.",
+        "Gradle-задачи `check`, `distZip`, `distTar` и кастомная генерация `/artifacts/hash-manifest.sha256` будут добавлены в проект.",
+        "Git remote настроен на /git/arcade-reborn.git, push работает без интерактивной авторизации.",
+        "CodeGraph-команда может стать доступна позже; если путь отсутствует, разработка не блокируется, но перед незнакомыми чтениями стараться использовать explore.",
+        "Интерактивная и визуальная проверка остаётся за оператором; в отчёте это будет pending.",
+        "Unresolved: `/scratch` does not exist and is not marked (create)",
+        "Unresolved: `/evidence` does not exist and is not marked (create)",
+        "Unresolved: the card forbids what the rendered text does not: /cache"
+      ],
+      "result_type": "change",
+      "output_language": "ru"
+    },
+    "text": "TASK Rb98c · high · Реализация Arcade на Java 17 + LibGDX lwjgl3 с data-driven кампанией, дистрибуцией и ресурсным контрактом\n\nCONTEXT\nНовый проект в текущем workspace; нужно прочитать AGENTS.md и REFERENCE.md и реализовать desktop-игру Arcade по мотивам ZX Spectrum: Java 17, LibGDX с lwjgl3-бэкендом, Gradle wrapper, data-driven уровни/волны/улучшения/баланс с пометками источников и неопределённости. Графика готовится оператором отдельно через pixelfx; код должен грузить PNG-атлас и JSON-анимации, а не создавать финальные геометрические заглушки. Сборка воспроизводима на сервере, готовые архивы ZIP/TAR.GZ с Windows+Linux natives, manifest хешей. Работа в Docker sandbox: только редактирование/сборка, /cache для CodeGraph, /scratch, /artifacts, /evidence; исходники коммитятся/пушатся в /git/arcade-reborn.git до автоматической проверки. Итог и уточнения — по-русски.\n\nWHAT TO DO\n- Прочитай AGENTS.md и REFERENCE.md; при незнакомых чтениях после появления Java выполни CodeGraph sync /workspace и explore. Используй только подтверждённые данные из REFERENCE и общедоступных описаний ZX Spectrum, помечай source и uncertainty.\n- Создай Gradle-проект Java 17 с LibGDX lwjgl3-backend, основным классом DesktopLauncher; сгенерируй и зафиксируй Gradle wrapper (gradlew, gradle/wrapper/gradle-wrapper.jar, gradle-wrapper.properties).\n- Настрой build.gradle/settings.gradle: application plugin, mainClass, зависимости gdx-core, gdx-backend-lwjgl3, gdx-platform natives для linux/windows, JUnit/headless smoke-тесты; добавь задачи distZip и distTar с включением jar, natives и стартовых скриптов.\n- Определи data-driven JSON-схему кампании: уровни, волны, враги, наземные установки, астероиды, боссы, улучшения, баланс. Для каждого параметра требуй source и uncertainty; заполни полную кампанию по оригиналу. Если источники спорят о 14/16 уровнях, явно пометь это как непроверенное.\n- Реализуй игровые состояния старт, пауза, поражение, победа, рестарт; управление движением/огнём, удержание fire для топливного совка; пять последовательно выбираемых улучшений; счёт и бонусные жизни; смерть и повторное прохождение.\n- Реализуй поведение врагов/волн, наземных установок, астероидов и боссов, геометрию и баланс из data-driven файлов. Не сокращай кампанию до собственных уровней.\n- Определи и реализуй ресурсный контракт: загрузчик PNG-атласа (`assets/atlas/*.png`, `assets/atlas/*.atlas`), JSON-анимаций (`assets/animations/*.json`), подключение текстур через LibGDX; не подменяй финальную графику простыми геометрическими фигурами. Финальные ресурсы придут от оператора.\n- Добавь минимальные headless smoke-тесты: загрузка данных кампании (все уровни/волны/улучшения), запуск состояний старт/пауза/поражение/победа/рестарт, проверка удержания fire и ресурсного контракта. Не раздувай число тестов.\n- Выполни серверную сборку `bash ./gradlew --no-daemon check distZip` (и distTar), исправь ошибки, сгенерируй `/artifacts/hash-manifest.sha256` с sha256 архивов, скопируй готовые архивы в /artifacts.\n- Сделай commit всех исходников и wrapper, выполни `git push origin` в /git/arcade-reborn.git до автоматической проверки. В отчёте отметь визуальное сходство и ручное прохождение как pending.\n\nACCEPTANCE CRITERIA\nAC1 Репродуктивная серверная сборка и desktop-дистрибуция: `bash ./gradlew --no-daemon check distZip` завершается успешно, создаётся ZIP с jar, natives для Linux/Windows и стартовыми скриптами; после сборки есть TAR.GZ и manifest хешей. — run: bash ./gradlew --no-daemon check distZip — expect: Exit code 0; в build/distributions присутствует arcade-reborn-*.zip, содержащий jar, native-библиотеки для Linux и Windows, стартовые скрипты. Gradle wrapper создан и зафиксирован.\nAC2 Сборка TAR.GZ-дистрибутива. — run: bash ./gradlew --no-daemon distTar — expect: Exit code 0; в build/distributions появляется arcade-reborn-*.tar.gz с теми же компонентами.\nAC3 Data-driven кампания загружается из JSON, покрывает уровни/волны/улучшения/врагов/астероиды/боссов и не содержит выдуманных данных без source/uncertainty. — run: bash ./gradlew --no-daemon test --tests \"com.arcade.reborn.data.*\" — expect: Exit code 0; headless-тест загружает все кампании, проверяет наличие source или uncertainty для каждого параметра, убеждается, что уровней не меньше подтверждённого минимума (14/16 по источникам с пометкой неопределённости) и что не появилось собственных вымышленных уровней.\nAC4 Минимальный headless smoke игровых сцен без графики: старт, пауза, поражение, победа, рестарт, удержание fire для топливного совка и пять последовательных улучшений. — run: bash ./gradlew --no-daemon test --tests \"com.arcade.reborn.game.*SmokeTest\" — expect: Exit code 0; smoke-тесты запускают игровую сессию headless, проверяют переходы состояний, удержание fire, выбор улучшений, счёт/бонусные жизни.\nAC5 Ресурсный контракт для PNG-атласа и JSON-анимаций реализован, без простых геометрических заглушек в качестве итоговой графики. — run: bash ./gradlew --no-daemon test --tests \"com.arcade.reborn.assets.AssetContractTest\" — expect: Exit code 0; тест проверяет, что загрузчик ищет assets/atlas/*.png, assets/atlas/*.atlas и assets/animations/*.json, что отсутствие финальных ресурсов в игре обрабатывается отдельно от кода и что в runtime-коде нет хардкода геометрии вместо загрузки ресурсов.\nAC6 Создан manifest хешей готовых архивов дистрибуции. — check: artifact /artifacts/hash-manifest.sha256 (create) (text) — expect: Файл содержит sha256 для каждого архива из build/distributions (ZIP и TAR.GZ) и указание пути; сгенерирован после сборки.\nAC7 Исходники, Gradle wrapper и ресурсный контракт закоммичены и запушены в /git/arcade-reborn.git. — run: git push origin — expect: Exit code 0; в remote /git/arcade-reborn.git присутствует коммит с исходниками до автоматической проверки.\n\nCHECKS\n(none)\n\nNEGATIVE CASES\n- В data-driven кампании не должно быть собственных вымышленных уровней или уменьшенного числа уровней до нескольких своих без пометки источника.\n- В JSON данных не должно оставаться значений без поля source или uncertainty; не выдавать неточное число уровней как доказанное.\n- В игровом коде не должно быть простых геометрических фигур, используемых как финальная графика вместо ожидаемого PNG-атласа/JSON-анимаций.\n- В отчёте/коде не должно быть утверждения, что ручная визуальная проверка или прохождение уже пройдены; только pending.\n- В дистрибуции не должно отсутствовать native-библиотек для Windows или Linux, если заявлены обе платформы.\n\nKNOWN TRAPS\n- Gradle wrapper отсутствует до первого запуска; не пытаться выполнить ./gradlew до его генерации, команда из AC1 станет валидна после создания.\n- Application plugin по умолчанию может не положить natives обеих ОС в один архив; настроить зависимости платформенных natives или распаковку так, чтобы zip/tar содержал Linux и Windows.\n- Данные из сети могут противоречить: не выдавать 14 или 16 уровней за точное, хранить uncertainty/source.\n- Код, написанный без headless-отделения от графики, не пройдёт smoke-тесты на сервере без дисплея.\n- Не заменять код отчётом; нужен компилируемый проект с рабочими состояниями, тестами и дистрибуцией.\n\nALLOWED PATHS\nALLOWED PATHS (write): `.`, `/artifacts`, `/scratch`, `/evidence`.\n\nFORBIDDEN\n- /cache\n\nASSUMPTIONS\n- Gradle wrapper будет создан и зафиксирован во время выполнения; до его создания команда `./gradlew` не существует, это не блокирует задачу.\n- Используется Java 17 и LibGDX 1.12.x с lwjgl3 backend, совместимый с Java 17.\n- Имя дистрибутива `arcade-reborn`; архивы `arcade-reborn-<version>.zip` и `arcade-reborn-<version>.tar.gz`.\n- Точное число уровней (14 или 16) не установлено однозначно; в данных будет `uncertainty: true` и указаны источники, без вымышленной точности.\n- Финальная графика оператора будет добавлена в согласованные пути `assets/atlas/*.png`, `assets/atlas/*.atlas`, `assets/animations/*.json`; сейчас создаётся только код и ресурсный контракт, без финальных спрайтов; headless-тесты не требуют графики.\n- Gradle-задачи `check`, `distZip`, `distTar` и кастомная генерация `/artifacts/hash-manifest.sha256` будут добавлены в проект.\n- Git remote настроен на /git/arcade-reborn.git, push работает без интерактивной авторизации.\n- CodeGraph-команда может стать доступна позже; если путь отсутствует, разработка не блокируется, но перед незнакомыми чтениями стараться использовать explore.\n- Интерактивная и визуальная проверка остаётся за оператором; в отчёте это будет pending.\n- Unresolved: `/scratch` does not exist and is not marked (create)\n- Unresolved: `/evidence` does not exist and is not marked (create)\n- Unresolved: the card forbids what the rendered text does not: /cache\n",
+    "flags": {
+      "until": "bash ./gradlew --no-daemon check distZip",
+      "forbidden": [
+        "/cache"
+      ],
+      "method": null,
+      "write": true
+    },
+    "facts": {
+      "gate": null,
+      "scripts": {},
+      "tree": [
+        ".gitignore",
+        "AGENTS.md",
+        "REFERENCE.md"
+      ],
+      "paths": [
+        {
+          "path": "AGENTS.md",
+          "exists": true
+        },
+        {
+          "path": "REFERENCE.md",
+          "exists": true
+        },
+        {
+          "path": "/cache/codegraph/node_modules/@colbymchenry/codegraph/npm-shim.js",
+          "exists": false
+        }
+      ],
+      "directives": {
+        "forbidden": [],
+        "allowed": [],
+        "targeted": [
+          "врагов/волны/наземные",
+          "установки/астероиды/боссов",
+          "CodeGraph1.6.1"
+        ],
+        "contested": []
+      }
+    },
+    "findings": [
+      {
+        "code": "start-file-missing",
+        "severity": "blocking",
+        "subject": "/artifacts",
+        "detail": "`/artifacts` does not exist and is not marked (create)"
+      },
+      {
+        "code": "start-file-missing",
+        "severity": "blocking",
+        "subject": "/scratch",
+        "detail": "`/scratch` does not exist and is not marked (create)"
+      },
+      {
+        "code": "start-file-missing",
+        "severity": "blocking",
+        "subject": "/evidence",
+        "detail": "`/evidence` does not exist and is not marked (create)"
+      },
+      {
+        "code": "render-mismatch",
+        "severity": "blocking",
+        "subject": "/cache",
+        "detail": "the card forbids what the rendered text does not: /cache"
+      },
+      {
+        "code": "task-contract-conflict",
+        "severity": "blocking",
+        "subject": "result contract",
+        "detail": "criteria[5].artifact.path must be a workspace-relative path"
+      }
+    ],
+    "assumptions": [
+      "Gradle wrapper будет создан и зафиксирован во время выполнения; до его создания команда `./gradlew` не существует, это не блокирует задачу.",
+      "Используется Java 17 и LibGDX 1.12.x с lwjgl3 backend, совместимый с Java 17.",
+      "Имя дистрибутива `arcade-reborn`; архивы `arcade-reborn-<version>.zip` и `arcade-reborn-<version>.tar.gz`.",
+      "Точное число уровней (14 или 16) не установлено однозначно; в данных будет `uncertainty: true` и указаны источники, без вымышленной точности.",
+      "Финальная графика оператора будет добавлена в согласованные пути `assets/atlas/*.png`, `assets/atlas/*.atlas`, `assets/animations/*.json`; сейчас создаётся только код и ресурсный контракт, без финальных спрайтов; headless-тесты не требуют графики.",
+      "Gradle-задачи `check`, `distZip`, `distTar` и кастомная генерация `/artifacts/hash-manifest.sha256` будут добавлены в проект.",
+      "Git remote настроен на /git/arcade-reborn.git, push работает без интерактивной авторизации.",
+      "CodeGraph-команда может стать доступна позже; если путь отсутствует, разработка не блокируется, но перед незнакомыми чтениями стараться использовать explore.",
+      "Интерактивная и визуальная проверка остаётся за оператором; в отчёте это будет pending.",
+      "Unresolved: `/scratch` does not exist and is not marked (create)",
+      "Unresolved: `/evidence` does not exist and is not marked (create)",
+      "Unresolved: the card forbids what the rendered text does not: /cache"
+    ],
+    "stats": {
+      "recovery_attempts": 0,
+      "questions_asked": 0,
+      "questions_dropped_by_facts": 0,
+      "findings_by_code": {
+        "start-file-missing": 3,
+        "render-mismatch": 1
+      },
+      "assumptions": 12,
+      "lint_passed": false,
+      "suggestions_offered": 0,
+      "cost_budget": {
+        "scope": "refine",
+        "currency": "USD",
+        "capUsd": 5,
+        "status": "known",
+        "runSpentUsd": 0.01681097,
+        "chainSpentUsd": 0.01681097,
+        "priorSpentUsd": 0,
+        "priorProvenance": null,
+        "historyUnknown": false,
+        "chainStatus": "known",
+        "calls": 1,
+        "pricedCalls": 1,
+        "unknownCalls": 0,
+        "chainUnknownCalls": 0,
+        "unknownReasons": [],
+        "models": [
+          {
+            "model": "deepseek-v4-pro",
+            "provider": "api.deepseek.com",
+            "provenance": "engine table (published DeepSeek rates, est.)",
+            "calls": 1,
+            "unpriced_calls": 0,
+            "cost_usd": 0.01681097
+          }
+        ],
+        "stopped": null
+      }
+    },
+    "usage": {
+      "prompt_tokens": 3311,
+      "completion_tokens": 14470,
+      "total_tokens": 17781,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 11575
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 3311
+    },
+    "source": {
+      "task": "Разработай в этом отдельном проекте законченную настольную игру Arcade на Java17 и LibGDX lwjgl3. Это полевой тест Reckon: код делаешь ты, графику оператор делает через pixelfx; не создавай простые геометрические заглушки вместо итоговой графики, предусмотрите PNG-атлас и JSON-анимации. Человек требует: уровни, сложность, волны, улучшения, поведение, геометрия и баланс из оригинала ZX Spectrum; для графики разрешён ориентир Amiga, современная цветная пиксельная графика и эффекты pixelfx. Прочитай AGENTS.md и REFERENCE.md. Нельзя незаметно сократить кампанию до нескольких своих уровней и назвать её оригинальной. Если источники не подтверждают точное значение или спорят о14/16 уровнях, явно выдели непроверенные данные и не выдумывай доказанную точность. Реализуй управление, стрельбу и удержание fire для топливного совка, пять последовательно выбираемых улучшений, счёт и бонусные жизни, смерть и повтор, врагов/волны/наземные установки/астероиды/боссов, старт, паузу, поражение, победу, рестарт; уровни и баланс должны быть data-driven и иметь источник или отметку неопределённости. Результат: исходники, воспроизводимая серверная сборка, готовая desktop-дистрибуция с Windows+Linux natives, ресурсы и manifest хешей. Итог и уточнения по-русски. Это уже серверный Docker sandbox: редактируй/собирай тут, не пытайся запускать SSH/Docker внутри него. Git origin=/git/arcade-reborn.git; commit/push исходников перед автоматической проверкой. Кеши /cache, scratch /scratch, готовое /artifacts, доказательства /evidence. Автотесты только осмысленные согласованным критериям, не раздувай их число и не требуй произвольный mvn test. Оператор отдельно проверит графику и интерактивную игру; не утверждай, что ручная визуальная проверка уже пройдена. Сперва согласуй карточку и критерии, затем после подтверждения приступай к коду. Дополнение оператора: CodeGraph1.6.1 уже установлен: node /cache/codegraph/node_modules/@colbymchenry/codegraph/npm-shim.js. Инициализация /workspace выполнена, исходников пока нет; после появления Java выполни sync /workspace, затем используй explore перед незнакомыми чтениями. Оригинальная инструкция найдена: https://worldofspectrum.net/pub/sinclair/games-info/z/Arcade.txt; Spectrum-карта https://worldofspectrum.net/pub/sinclair/games-maps/z/Arcade_2.png. Моя графика будет готова отдельно, согласуй интерфейс атласа и ресурсов. После согласования сначала реализуй функциональный код, Gradle и data-driven каркас всей кампании. Состояния визуального сходства и ручного прохождения отмечай pending до реальной проверки, но это не запрещает делать код. Не превращай эту задачу в один отчёт вместо реализации.",
+      "answers": [
+        {
+          "question": "Какую систему сборки использовать для Java 17/LibGDX lwjgl3?",
+          "answer": "Gradle с wrapper",
+          "id": "q1"
+        },
+        {
+          "question": "Какой формат desktop-дистрибуции нужен для Windows и Linux?",
+          "answer": "ZIP/TAR.GZ архивы с jar, natives и стартовыми скриптами",
+          "id": "q2"
+        },
+        {
+          "question": "Где взять точные data-driven данные оригинала (уровни, волны, враги, боссы, баланс)?",
+          "answer": "Использовать REFERENCE.md + общедоступные описания ZX Spectrum, все внешние данные помечать источником/неопределённостью",
+          "id": "q3"
+        },
+        {
+          "question": "Какой объём автоматической проверки включить в критерии?",
+          "answer": "Сборка + минимальные headless smoke-тесты игровых сцен/данных",
+          "id": "q4"
+        },
+        {
+          "question": "Как проверить AC1 в этом окружении? `./gradlew clean build --no-daemon`: программа \"./gradlew\" не найдена среди встроенных команд, доступных файлов или в PATH",
+          "answer": "Wrapper ещё не существует, потому что это новый проект. Создай и зафиксируй Gradle wrapper в ходе выполнения, затем проверь bash ./gradlew --no-daemon check distZip на сервере. Отсутствие будущего файла до выполнения не требует повторного вопроса и не является запретом на разработку.",
+          "id": "q5"
+        }
+      ]
+    },
+    "contract": null
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "reckon",
+  "owner": {
+    "name": "marin-ai technologies",
+    "email": "dante@marin-ai.tech",
+    "url": "https://github.com/marin-ai-tech"
+  },
+  "metadata": {
+    "description": "Reckon for Claude Code — delegate coding tasks and reviews to DeepSeek V4 with an honest completion gate (a passing command + the real diff, not the model's word).",
+    "version": "3.232.2"
+  },
+  "plugins": [
+    {
+      "name": "reckon",
+      "description": "Delegate coding tasks and code reviews to DeepSeek V4 from Claude Code — completion proven by an objective gate (a passing command + the real diff) and structural scanners, not the model's word.",
+      "version": "3.232.2",
+      "author": {
+        "name": "marin-ai technologies",
+        "email": "dante@marin-ai.tech",
+        "url": "https://github.com/marin-ai-tech"
+      },
+      "homepage": "https://github.com/marin-ai-tech/reckon-agent",
+      "source": "./"
+    }
+  ]
+}

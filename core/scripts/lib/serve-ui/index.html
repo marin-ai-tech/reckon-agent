@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Reckon dashboard</title>
+  <link rel="icon" href="pets/pet-cat-idle.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/"><img id="brand-pet" src="pets/pet-cat-idle.png" alt="" width="32" height="32"><span>Reckon</span></a>
+    <nav>
+      <a href="#/" data-route="overview" data-i18n="nav.overview" id="nav-overview">Overview</a>
+      <a href="#/jobs" data-route="jobs" data-i18n="nav.jobs" id="nav-jobs">Jobs</a>
+      <a href="#/sessions" data-route="sessions" data-i18n="nav.sessions" id="nav-sessions">Sessions</a>
+      <a href="#/metrics" data-route="metrics" data-i18n="nav.metrics" id="nav-metrics">Metrics</a>
+      <a href="#/setup" data-route="setup" data-i18n="nav.setup" id="nav-setup">Setup</a>
+      <a href="#/health" data-route="health" data-i18n="nav.health" id="nav-health">Health</a>
+      <a href="#/agents" data-route="agents" data-i18n="nav.agents" id="nav-agents">Agents</a>
+      <a href="#/help" data-route="help" data-i18n="nav.help" id="nav-help">Help</a>
+    </nav>
+    <div class="header-tools">
+      <span class="lang-switch" role="group">
+        <button type="button" id="lang-en" data-action="header-lang-en">EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" id="lang-ru" data-action="header-lang-ru">RU</button>
+      </span>
+      <button type="button" class="help-link" id="header-help" data-action="header-help">?</button>
+    </div>
+    <span id="service-state" class="pill">…</span>
+  </header>
+  <main id="view" tabindex="-1"></main>
+  <aside id="help-panel" class="help-panel" hidden></aside>
+  <p id="notice" class="notice" hidden></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# EditorConfig — https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Markdown keeps trailing whitespace (it can be a hard line break).
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+# Don't impose our style on the verbatim third-party license texts.
+[{LICENSE,LICENSE-APACHE-2.0,NOTICE}]
+insert_final_newline = false
+trim_trailing_whitespace = false

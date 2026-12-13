@@ -1,0 +1,20 @@
+# Normalize line endings: store text as LF in the repo and check out LF on every
+# platform, so Windows checkouts stop warning about CRLF conversion.
+* text=auto eol=lf
+
+# Be explicit for the file types this repo actually uses.
+*.mjs   text eol=lf
+*.js    text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.txt   text eol=lf
+*.svg   text eol=lf
+*.png   binary
+*.ico   binary
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+.editorconfig  text eol=lf
+LICENSE             text eol=lf
+LICENSE-APACHE-2.0  text eol=lf
+NOTICE              text eol=lf

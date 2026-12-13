@@ -1,0 +1,57 @@
+name: Pull Request CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    # Measured: the complete local npm test run took 2089246 ms (over 34 minutes),
+    # so the former 15-minute budget cannot finish it; 90 minutes keeps a finite margin.
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: 22
+
+      - name: Verify version metadata
+        run: npm run check-version
+
+      # The release environment is JDK 17; the runner's default Java differs between
+      # Ubuntu images, so select the preinstalled JDK 17 explicitly and fail if it is missing.
+      - name: Select preinstalled JDK 17
+        shell: bash
+        run: |
+          set -euo pipefail
+          jdk="${JAVA_HOME_17_X64:-}"
+          if [ -z "$jdk" ]; then
+            echo "::error::JAVA_HOME_17_X64 is not set on this runner"
+            exit 1
+          fi
+          test -x "$jdk/bin/java"
+          test -x "$jdk/bin/javac"
+          java_major="$("$jdk/bin/java" -version 2>&1 | awk -F '"' '/version/ { split($2, v, "."); print v[1]; exit }')"
+          javac_major="$("$jdk/bin/javac" -version 2>&1 | awk '/^javac/ { split($2, v, "."); print v[1]; exit }')"
+          if [ "$java_major" != "17" ] || [ "$javac_major" != "17" ]; then
+            echo "::error::expected JDK 17, got java=${java_major:-none} javac=${javac_major:-none}"
+            exit 1
+          fi
+          echo "JAVA_HOME=$jdk" >> "$GITHUB_ENV"
+          echo "$jdk/bin" >> "$GITHUB_PATH"
+
+      # Fetch-mock tests refuse before dispatch without a nonempty key: use a fixture-only
+      # dummy value (no secret) and keep live E2E requests off.
+      - name: Run test suite
+        env:
+          RECKON_API_KEY: test-key-not-real
+          RECKON_E2E: "0"
+        run: npm test

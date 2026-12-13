@@ -1,0 +1,1135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reckon.dev/schemas/agent-event.schema.json",
+  "title": "Reckon agent event (v1)",
+  "description": "One NDJSON line in <job>.events.ndjson. v3.178.0 (agent-event-stream).",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "title",
+        "kind",
+        "write",
+        "model"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "run.started"
+        },
+        "title": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "write": {
+          "type": "boolean"
+        },
+        "model": {
+          "type": "string"
+        },
+        "effort": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "gate": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "budget": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "phase"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "phase"
+        },
+        "phase": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "steps"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "plan.updated"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "text",
+              "status"
+            ],
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "pending",
+                  "in_progress",
+                  "completed"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "call_id",
+        "name",
+        "kind",
+        "title",
+        "args",
+        "locations",
+        "status"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "tool.call"
+        },
+        "call_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "execute",
+            "edit",
+            "read",
+            "search",
+            "skill",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "args": {
+          "oneOf": [
+            {
+              "type": "object"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "in_progress"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "call_id",
+        "status"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "tool.update"
+        },
+        "call_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "in_progress",
+            "completed",
+            "failed",
+            "rejected"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "call_id",
+        "name",
+        "status",
+        "summary",
+        "tail",
+        "lines"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "tool.result"
+        },
+        "call_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "failed",
+            "rejected"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "tail": {
+          "type": "string"
+        },
+        "lines": {
+          "type": "integer"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "duration_ms": {
+          "type": "integer"
+        },
+        "rejected_reason": {
+          "type": "string",
+          "enum": [
+            "blocked-command",
+            "protected-path",
+            "contested-path",
+            "engine-state",
+            "protected-test",
+            "patch-only",
+            "outbound",
+            "read-only"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "path",
+        "op"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "file.edit"
+        },
+        "path": {
+          "type": "string"
+        },
+        "op": {
+          "type": "string",
+          "enum": [
+            "edit",
+            "create",
+            "delete"
+          ]
+        },
+        "call_id": {
+          "type": "string"
+        },
+        "old_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 65536
+        },
+        "new_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 65536
+        },
+        "text_truncated": {
+          "type": "boolean"
+        },
+        "text_redacted": {
+          "type": "boolean"
+        },
+        "text_omitted": {
+          "type": "string",
+          "enum": [
+            "not-snapshotted",
+            "outside-workspace",
+            "not-regular-file",
+            "snapshot-budget",
+            "secret-bound",
+            "file-changed",
+            "binary",
+            "non-utf8",
+            "unreadable"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "kind",
+        "text"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "message"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "thought",
+            "answer"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "step",
+        "status",
+        "loop"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "gate.step"
+        },
+        "step": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "running",
+            "passed",
+            "failed",
+            "allowed"
+          ]
+        },
+        "loop": {
+          "type": "integer"
+        },
+        "duration_ms": {
+          "type": "integer"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "question",
+        "options"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "question"
+        },
+        "question": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "suggested": {
+          "type": "string"
+        },
+        "question_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "approval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "command",
+            "workspace",
+            "deadline"
+          ],
+          "properties": {
+            "command": {
+              "type": "string",
+              "maxLength": 8192
+            },
+            "workspace": {
+              "type": "string",
+              "maxLength": 8192
+            },
+            "deadline": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "question"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "question.answered"
+        },
+        "question": {
+          "type": "string"
+        },
+        "question_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "answer": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "text"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "steer"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "level",
+        "code",
+        "text"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "notice"
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "info",
+            "warn",
+            "question"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "path-conflict",
+            "shared-code-edit",
+            "out-of-brief-edits",
+            "destructive-migration",
+            "partial",
+            "worktree",
+            "agent-guidance",
+            "background-task",
+            "cache-telemetry",
+            "completeness-progress",
+            "desktop-checklist",
+            "diff-advisory",
+            "edit-diagnostics",
+            "finish-hold",
+            "finish-progress",
+            "global-test-stub",
+            "iteration-progress",
+            "mcp-discovery",
+            "memory-guidance",
+            "operator-control",
+            "oracle-diagnostic",
+            "paint-path-check",
+            "plan-milestone",
+            "policy-refusal",
+            "port-coverage",
+            "project-rules",
+            "provider-failure",
+            "provider-recovery",
+            "provider-request",
+            "provider-stream",
+            "removal-oracle-conflict",
+            "reproduction-evidence",
+            "result-verification",
+            "review-progress",
+            "run-budget",
+            "run-cost",
+            "scratch-cleanup",
+            "serializer-key-without-test",
+            "skill-guidance",
+            "task-lifecycle",
+            "task-preparation",
+            "task-progress",
+            "task-result",
+            "test-location",
+            "tool-dispatch",
+            "tool-result",
+            "unwired-export",
+            "verification-progress",
+            "run-continuity"
+          ]
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "counters"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "counters"
+        },
+        "counters": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "status",
+        "exit_status",
+        "summary",
+        "coverage",
+        "report"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "run.finished"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "failed",
+            "cancelled"
+          ]
+        },
+        "exit_status": {
+          "type": "integer"
+        },
+        "stop_reason": {
+          "type": "string"
+        },
+        "verdict": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "done",
+            "reasons"
+          ],
+          "properties": {
+            "done": {
+              "type": "boolean"
+            },
+            "reasons": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "string"
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "events",
+            "log_events"
+          ],
+          "properties": {
+            "events": {
+              "type": "integer"
+            },
+            "log_events": {
+              "type": "integer"
+            }
+          }
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "outcome",
+              "method",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "checked",
+                  "assessed",
+                  "failed",
+                  "not-verified"
+                ]
+              },
+              "method": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "terminal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["v", "cause", "done", "exitCode", "helpTopic", "truncated"],
+          "properties": {
+            "v": { "const": 1 },
+            "cause": {
+              "enum": ["completed", "process-completed", "acceptance-failed", "engine-incomplete", "limit", "cancelled", "runtime-unavailable", "provider-failed", "engine-failed"]
+            },
+            "done": { "type": "boolean" },
+            "exitCode": { "type": ["integer", "null"] },
+            "stopReason": { "type": ["string", "null"] },
+            "helpTopic": { "enum": ["runtime", "acceptance", "troubleshooting"] },
+            "configuration": { "type": ["object", "null"] },
+            "verdict": { "type": ["object", "null"] },
+            "criteria": { "type": ["array", "null"] },
+            "gate": { "type": ["object", "null"] },
+            "providerFailure": { "type": ["object", "null"] },
+            "changes": { "type": ["object", "null"] },
+            "error": { "type": ["object", "null"] },
+            "evidence": { "type": "null" },
+            "truncated": { "type": "boolean" }
+          }
+        },
+        "report": {
+          "type": "string"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "message"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "log"
+        },
+        "message": {
+          "type": "string"
+        },
+        "phase": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "analysis"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "review.analysis"
+        },
+        "analysis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "v",
+            "vectors",
+            "debate",
+            "truncated"
+          ],
+          "properties": {
+            "v": {
+              "const": 1
+            },
+            "vectors": {
+              "oneOf": [
+                {
+                  "type": "array",
+                  "maxItems": 20,
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "debate": {
+              "oneOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "truncated": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "v",
+        "seq",
+        "at",
+        "job",
+        "type",
+        "eligible",
+        "source_job"
+      ],
+      "properties": {
+        "v": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "at": {
+          "type": "string"
+        },
+        "job": {
+          "type": "string"
+        },
+        "type": {
+          "const": "run.boundary"
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "source_job": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "boundary": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "receipt": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "message_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120
+        }
+      }
+    }
+  ]
+}

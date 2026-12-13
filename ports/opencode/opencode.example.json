@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "reckon": {
+        "type": "local",
+        "command": ["node", "/absolute/path/to/reckon-opencode/reckon/mcp-server.mjs"],
+        "environment": {
+          "RECKON_WORKSPACE": "/absolute/path/to/your/project",
+          "RECKON_API_KEY": "{env:RECKON_API_KEY}"
+        }
+      }
+    }
+  }
+}

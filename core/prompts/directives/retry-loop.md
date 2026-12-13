@@ -1,0 +1,1 @@
+⚠ RETRY LOOP: `{{NAME}}` has failed with the SAME error {{LIMIT}} times in a row. STOP retrying the identical call — it will not start working. Change approach: re-read the file / inspect the ACTUAL current state, use a different tool, fix the root cause the error points at, or (if you are blocked) say what is blocking you and finish.
