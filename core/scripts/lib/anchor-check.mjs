@@ -15,17 +15,67 @@ const PATHY_EXT =
 // index.js, runner.js}` names three paths, and the scanner below read each member as a bare name — six of the
 // eleven "not on disk" flags that run printed. Every `prefix{a, b}suffix` group is expanded into its members
 // before anything looks for paths; protected-paths.mjs reads its FORBIDDEN block through this too.
-const BRACE_GROUP_RE = /(\S*?)\{([^{}\n]+)\}(\S*)/;
-export function expandBraceLists(text) {
-  let s = String(text ?? "");
-  for (let guard = 0; guard < 64; guard += 1) {
-    const m = s.match(BRACE_GROUP_RE);
-    if (!m) break;
-    const members = m[2].split(",").map((x) => x.trim()).filter(Boolean);
-    const expanded = members.map((x) => `${m[1]}${x}${m[3]}`).join(" ");
-    s = s.slice(0, m.index) + expanded + s.slice(m.index + m[0].length);
+//
+// Only a list of path members is a group: names of at most 400 characters split by commas, one level of nesting.
+// A brief also carries JSON, and `{"line":1,"text":"x"}` was read as such a list with the neighbouring objects as
+// its prefix and suffix, so every pass multiplied the text until the run died with `Invalid string length`. A
+// quote, a colon or a space inside a member means it is not a list. A comma outside a group and a double quote end
+// the word a group belongs to, so a neighbour is never copied into the members.
+const groupOf = (member) => String.raw`\{[^\S\n]*(?:${member}{1,400}[^\S\n]*)?(?:,[^\S\n]*(?:${member}{1,400}[^\S\n]*)?)*\}`;
+const MEMBER_CHAR = "[^\\s{},:\"'`<>|]";
+const FLAT_GROUP = groupOf(MEMBER_CHAR);
+const GROUP = groupOf(`(?:${MEMBER_CHAR}|${FLAT_GROUP})`);
+const GROUP_RE = new RegExp(GROUP, "g");
+const WORD_RE = new RegExp(String.raw`(?:[^\s{},"]+|${GROUP})+`, "g");
+const MEMBER_RE = new RegExp(`(?:${MEMBER_CHAR}|${FLAT_GROUP})+`, "g");
+// `{a,b}{a,b}…` is a legitimate product that doubles with every group. All expansions of one text together may add
+// this many characters; a word that does not fit stays as the brief wrote it.
+export const BRACE_EXPANSION_LIMIT = 64 * 1024;
+
+/** Every path one word stands for, or null when they need more than `room` characters. */
+function expandWord(word, room) {
+  let rows = [""];
+  let last = 0;
+  const total = (list) => list.reduce((n, x) => n + x.length + 1, 0);
+  const append = (tails) => {
+    if (rows.length * total(tails) + tails.length * total(rows) > room) return false;
+    rows = rows.flatMap((row) => tails.map((tail) => row + tail));
+    return true;
+  };
+  for (const g of word.matchAll(GROUP_RE)) {
+    const members = [];
+    for (const [member] of g[0].slice(1, -1).matchAll(MEMBER_RE)) {
+      const paths = member.includes("{") ? expandWord(member, room) : [member];
+      if (!paths) return null;
+      for (const path of paths) members.push(path);
+    }
+    if (!append([word.slice(last, g.index)]) || !append(members.length > 0 ? members : [g[0]])) return null;
+    last = g.index + g[0].length;
   }
-  return s;
+  return append([word.slice(last)]) ? rows : null;
+}
+
+/** The text cut at its brace lists: `{ text, mention }`, `mention` being the list as written, null for the rest. */
+function braceSegments(s) {
+  const segments = [];
+  let last = 0;
+  let room = BRACE_EXPANSION_LIMIT;
+  for (const m of s.matchAll(WORD_RE)) {
+    if (!m[0].includes("{")) continue;
+    const text = expandWord(m[0], room + m[0].length)?.join(" ");
+    if (text === undefined || text === m[0]) continue;
+    room -= Math.max(0, text.length - m[0].length);
+    if (m.index > last) segments.push({ text: s.slice(last, m.index), mention: null });
+    segments.push({ text, mention: m[0] });
+    last = m.index + m[0].length;
+  }
+  if (last < s.length) segments.push({ text: s.slice(last), mention: null });
+  return segments;
+}
+
+/** The text with every brace list written out; at most BRACE_EXPANSION_LIMIT characters longer than it came. */
+export function expandBraceLists(text) {
+  return braceSegments(String(text ?? "")).map((seg) => seg.text).join("");
 }
 
 // The path tokens in one stretch of text — the DC5 scanner, unchanged.
@@ -58,19 +108,12 @@ export function extractReferencedPathsDetailed(text) {
   const seen = new Set();
   // Blank out URLs first so a `https://host/x.html` doesn't leave a path-like `//host/x.html` token.
   const s = String(text ?? "").replace(/[a-z][\w+.-]*:\/\/\S+/gi, " ");
-  const segments = [];
-  let last = 0;
-  for (const m of s.matchAll(new RegExp(BRACE_GROUP_RE.source, "g"))) {
-    if (m.index > last) segments.push({ text: s.slice(last, m.index), mention: null });
-    segments.push({ text: expandBraceLists(m[0]), mention: m[0].replace(/^[`'"(<[]+/, "").replace(/[`'")>\].,;:]+$/, "") });
-    last = m.index + m[0].length;
-  }
-  if (last < s.length) segments.push({ text: s.slice(last), mention: null });
-  for (const seg of segments) {
+  for (const seg of braceSegments(s)) {
+    const mention = seg.mention?.replace(/^[`'"(<[]+/, "").replace(/[`'")>\].,;:]+$/, "");
     for (const t of scanPathTokens(seg.text)) {
       if (seen.has(t)) continue;
       seen.add(t);
-      out.push({ path: t, mention: seg.mention ?? t });
+      out.push({ path: t, mention: mention ?? t });
     }
   }
   return out;

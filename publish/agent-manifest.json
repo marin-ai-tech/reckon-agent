@@ -19,7 +19,7 @@
   "homepage": "https://github.com/marin-ai-tech/reckon-agent",
   "repository": "https://github.com/marin-ai-tech/reckon-agent",
   "install_command": "/plugin marketplace add marin-ai-tech/reckon-agent",
-  "version": "3.232.2",
+  "version": "3.232.3",
   "license": "AGPL-3.0-or-later OR Commercial",
   "pricing": {
     "type": "free"

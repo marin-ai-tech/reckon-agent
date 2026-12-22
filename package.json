@@ -1,6 +1,6 @@
 {
   "name": "@marin-ai-tech/reckon-agent",
-  "version": "3.232.2",
+  "version": "3.232.3",
   "private": true,
   "type": "module",
   "description": "Delegate coding tasks and code reviews to DeepSeek V4 from Claude Code — completion proven by an objective gate (a passing command + the real diff) and structural scanners, not the model's word.",

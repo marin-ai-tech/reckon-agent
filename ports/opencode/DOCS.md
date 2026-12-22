@@ -1,5 +1,6 @@
 # Reckon for OpenCode: release notes
 
+- (v3.232.3) A brief that carries compact JSON no longer crashes a run before its first step (`Invalid string length`), and a run whose turn made several tool calls no longer sends DeepSeek a history it refuses as a tool_call error. OpenCode's MCP tools are unchanged.
 - (v3.232.2) The service's in-page help matches the dashboard: when a task card cannot be prepared you write it yourself (there is no start without a card), and the command-line topic names the A2A and serve guide.
 - (v3.232.1) A task started from the service's pet that asks for an analysis, a summary, a report or a similar written result saves it as a new Markdown file in the project; a short answer or an explicit "no file" stays in the chat. OpenCode's MCP tools are unchanged.
 - (v3.232.0) Qwen models on Alibaba Cloud Model Studio (set `RECKON_AUX_MODEL` for the engine's helper calls), fewer false refusals of correct results, no stray `nul` file or unrequested test file left behind, an `edit_file` miss that returns the file's current text, and an experimental `RECKON_PROFILE=lean`. OpenCode's MCP tools are unchanged.

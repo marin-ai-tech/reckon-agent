@@ -1,6 +1,6 @@
 {
   "name": "@marin-ai-tech/reckon-core",
-  "version": "3.232.2",
+  "version": "3.232.3",
   "private": true,
   "type": "module",
   "description": "Reckon engine core — the IDE-agnostic companion CLI, prompts, and schemas shared by every port.",

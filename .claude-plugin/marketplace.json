@@ -7,13 +7,13 @@
   },
   "metadata": {
     "description": "Reckon for Claude Code — delegate coding tasks and reviews to DeepSeek V4 with an honest completion gate (a passing command + the real diff, not the model's word).",
-    "version": "3.232.2"
+    "version": "3.232.3"
   },
   "plugins": [
     {
       "name": "reckon",
       "description": "Delegate coding tasks and code reviews to DeepSeek V4 from Claude Code — completion proven by an objective gate (a passing command + the real diff) and structural scanners, not the model's word.",
-      "version": "3.232.2",
+      "version": "3.232.3",
       "author": {
         "name": "marin-ai technologies",
         "email": "dante@marin-ai.tech",

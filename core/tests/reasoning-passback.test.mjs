@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
-import { runAgent, wireMessages, summarizeAndCompactHistory } from "../scripts/lib/agent.mjs";
+import { runAgent, wireMessages, pairToolMessages, summarizeAndCompactHistory } from "../scripts/lib/agent.mjs";
 import { thinkingFromEffort } from "../scripts/lib/llm.mjs";
 import { CONFIG_SCHEMA } from "../scripts/lib/config-catalog.mjs";
 import { installFetchMock, buildSseResponse, buildJsonResponse, withTempWorkspace } from "./helpers.mjs";
@@ -214,6 +214,77 @@ test("(e3) wireMessages is pure: the input is not mutated, untouched messages ar
     for (const i of [2, 5, 6]) assert.notEqual(out[i], input[i], `message ${i} is copied, not edited`);
   }
   assert.deepEqual(wireMessages([], { passback: true, thinkingEnabled: true }), []);
+});
+
+// ── tool calls and their results stay paired ────────────────────────────────────────────────────────────────────
+// Field, an epic item's exit check (2026-12-22): one 400 about reasoning_content, then four about tool_call until the
+// budget was gone. A turn of two failing calls tripped the retry-loop note on its first call, the note went between
+// the two results, and DeepSeek refuses such a history on every later request, thinking or not.
+const unpairedReason = (messages) => {
+  for (let i = 0; i < messages.length; i += 1) {
+    const m = messages[i];
+    if (m.role === "tool" && !(messages[i - 1]?.role === "tool" || messages[i - 1]?.tool_calls?.length)) return `tool message ${i} answers no call`;
+    if (m.role !== "assistant" || !m.tool_calls?.length) continue;
+    const ids = messages.slice(i + 1, i + 1 + m.tool_calls.length).map((r) => (r.role === "tool" ? r.tool_call_id : null));
+    if (m.tool_calls.some((c) => !ids.includes(c.id))) return `insufficient tool messages following tool_calls message ${i}`;
+  }
+  return null;
+};
+
+test("pairToolMessages: a note between results moves after them, a call without a result gets one, an orphan result goes", () => {
+  const call = (id) => ({ id, type: "function", function: { name: "read_file", arguments: "{}" } });
+  const paired = [{ role: "user", content: "task" }, { role: "assistant", content: "", tool_calls: [call("a"), call("b")] },
+    { role: "tool", tool_call_id: "a", content: "A" }, { role: "tool", tool_call_id: "b", content: "B" }, { role: "user", content: "note" }];
+  assert.equal(pairToolMessages(paired), paired, "a paired history is the same array");
+  const out = pairToolMessages([paired[0], paired[1], paired[2], paired[4], paired[3], { role: "tool", tool_call_id: "zz", content: "orphan" },
+    { role: "assistant", content: "", tool_calls: [call("c")] }, { role: "user", content: "later" }]);
+  assert.deepEqual(out.map((m) => m.tool_call_id ?? m.content), ["task", "", "a", "b", "note", "", "c", "later"]);
+  assert.match(out[6].content, /no result was recorded/);
+  assert.equal(unpairedReason(out), null);
+});
+
+test("a retry-loop note inside a turn of two calls, then a reasoning_content 400: every request stays paired and the run finishes", async () => {
+  await withTempWorkspace(async (cwd) => {
+    const missing = { name: "read_file", args: { path: "missing.txt" } };
+    const bodies = [];
+    let rejected = 0;
+    const mock = installFetchMock((url, init, index) => {
+      const body = JSON.parse(String(init?.body ?? "{}"));
+      bodies.push(body);
+      const problem = unpairedReason(body.messages ?? []);
+      if (problem) return buildJsonResponse({ error: { message: `An assistant message with 'tool_calls' must be followed by tool messages: ${problem}`, type: "invalid_request_error" } }, { status: 400 });
+      if (index === 2) {
+        rejected += 1;
+        return buildJsonResponse({ error: { message: "The `reasoning_content` in the thinking mode must be passed back to the API.", type: "invalid_request_error" } }, { status: 400 });
+      }
+      const calls = index < 2 ? [missing, missing] : [{ name: "finish", args: { summary: "missing.txt does not exist." } }];
+      const delta = { reasoning_content: `thought ${index}`, tool_calls: calls.map((c, i) => ({ index: i, id: `t${index}-${i}`, type: "function", function: { name: c.name, arguments: JSON.stringify(c.args) } })) };
+      return buildSseResponse([{ choices: [{ delta, finish_reason: "tool_calls" }] }]);
+    });
+    let result;
+    try {
+      result = await runAgent({
+        workspaceRoot: cwd,
+        jobId: "tool-pairing",
+        initialMessages: [{ role: "system", content: "s" }, { role: "user", content: "Read missing.txt, then finish." }],
+        model: "deepseek-v4-flash",
+        thinking: THINKING_ON,
+        write: false,
+        maxIterations: 8,
+        apiKey: "sk-test",
+        env: { ...process.env, RECKON_PROTECT_PATHS: "", RECKON_REASONING_PASSBACK: undefined, RECKON_TOOL_ERROR_LIMIT: "3" },
+        onProgress: () => {}
+      });
+    } finally {
+      mock.restore?.();
+    }
+    assert.equal(rejected, 1, "the scripted reasoning_content 400 was sent once");
+    assert.ok(bodies[2].messages.some((m) => m.role === "user" && /RETRY LOOP/.test(m.content)), "the retry-loop note fired inside the second turn");
+    for (const [i, body] of bodies.entries()) assert.equal(unpairedReason(body.messages), null, `request ${i}`);
+    assert.equal(bodies[3].thinking?.type, "disabled", "the retry after the 400 runs thinking-off");
+    assert.equal(unpairedReason(result.messages), null, "the journal itself is paired, not only the wire");
+    assert.ok(result.messages.some((m) => m.tool_calls?.some((c) => c.function.name === "finish")), "the run reached finish");
+  });
 });
 
 test("compaction: a compacted turn loses its _reasoning and the digest does not resurrect it", async () => {

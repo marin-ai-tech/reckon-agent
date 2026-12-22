@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.232.3 — JSON in a brief, tool results kept with their calls
+
+Suite 3319 / 0 with 5 declared skips across 327 files in one complete run on Linux.
+
+- **A brief with compact JSON no longer crashes the run.** The path reader took each JSON object for a `{a,b}` list of
+  files, with its neighbours as prefix and suffix, and multiplied the text until the run died with `Invalid string
+  length` before its first step. Only a list of path names is expanded now, JSON stays as written, and all lists of one
+  text together may add at most 64 KiB.
+- **Tool results stay with their calls.** When one call of a turn with several tool calls raised an engine note (the
+  same error repeated, a refused finish), the note went between two tool results. DeepSeek refuses such a history, and
+  every later request carried it, so the run spent its budget on refusals. The notes now follow the turn's last result,
+  and every request is checked before it is sent: a call answered by no result gets one that says so.
+- `RECKON_REASONING_PASSBACK` keeps its default (off).
+
 ## 3.232.2 — why Reckon is built this way
 
 Suite 3315 / 0 with 5 declared skips across 327 files in one complete run on Linux.

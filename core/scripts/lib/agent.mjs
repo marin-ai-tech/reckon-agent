@@ -6527,10 +6527,11 @@ function historyReasoning(reasoning, { passback = false, thinkingEnabled = false
 // exactly what the reference template discards. With `passback` on AND this request thinking, an assistant message
 // with `_reasoning` is sent with `reasoning_content`; otherwise no message carries `reasoning_content`. `_reasoning`
 // itself never leaves. Pure: neither the array nor a message is mutated, and a message with neither field is the
-// same object, so a flag-off request is byte-identical to one sent before the flag existed.
+// same object, so a flag-off request is byte-identical to one sent before the flag existed. The result is paired
+// (pairToolMessages), whatever the history it came from.
 export function wireMessages(messages, { passback = false, thinkingEnabled = false } = {}) {
   const attach = passback === true && thinkingEnabled === true;
-  return (messages ?? []).map((message) => {
+  const wired = (messages ?? []).map((message) => {
     if (!message || typeof message !== "object") return message;
     const hasInternal = Object.prototype.hasOwnProperty.call(message, "_reasoning");
     const hasWire = Object.prototype.hasOwnProperty.call(message, "reasoning_content");
@@ -6545,6 +6546,48 @@ export function wireMessages(messages, { passback = false, thinkingEnabled = fal
     }
     return wire;
   });
+  return pairToolMessages(wired);
+}
+
+/**
+ * Every assistant turn's tool_calls answered by tool messages straight after it — what the provider requires of each
+ * request (DeepSeek: "An assistant message with 'tool_calls' must be followed by tool messages responding to each
+ * 'tool_call_id'"). A message between the turn and its results moves after them, a call with no result gets one that
+ * says so, and a tool message that answers no call before it is left out. A history that is already paired comes
+ * back as the same array: the requests the engine always sent are byte-identical.
+ */
+export function pairToolMessages(messages) {
+  const list = Array.isArray(messages) ? messages : [];
+  const out = [];
+  let changed = false;
+  for (let i = 0; i < list.length; i += 1) {
+    const message = list[i];
+    if (message?.role === "tool") { changed = true; continue; } // answers no call before it
+    out.push(message);
+    const calls = message?.role === "assistant" && Array.isArray(message.tool_calls) ? message.tool_calls : [];
+    if (calls.length === 0) continue;
+    const open = new Set(calls.map((call) => call?.id));
+    const after = [];
+    let j = i + 1;
+    for (; j < list.length && list[j]?.role !== "assistant"; j += 1) {
+      const next = list[j];
+      if (next?.role === "tool" && open.has(next.tool_call_id)) {
+        if (after.length > 0) changed = true;
+        open.delete(next.tool_call_id);
+        out.push(next);
+      } else if (next?.role === "tool") changed = true;
+      else after.push(next);
+    }
+    for (const call of calls) {
+      if (!open.has(call?.id)) continue;
+      open.delete(call?.id);
+      changed = true;
+      out.push({ role: "tool", tool_call_id: call?.id, content: JSON.stringify({ error: "no result was recorded for this call" }) });
+    }
+    out.push(...after);
+    i = j - 1;
+  }
+  return changed ? out : list;
 }
 
 /**
@@ -8683,6 +8726,7 @@ async function runAgentLoop(options = {}) {
       if (typeof onProgress === "function") onProgress({ message: "", event: cardToolCall(c, cardCallId(c, i, ctx), ctx, "pending") });
     });
     let recoveryReadDelivered = false;
+    const turnNotes = [];
     for (const call of toolCalls) {
       const fn = call.function ?? {};
       if (fn.name === "finish") {
@@ -8710,7 +8754,7 @@ async function runAgentLoop(options = {}) {
                 "If a planned edit genuinely cannot be applied, say which and why."
             })
           });
-          messages.push({
+          turnNotes.push({
             role: "user",
             content:
               "You called finish with 0 edits applied. " +
@@ -8756,7 +8800,7 @@ async function runAgentLoop(options = {}) {
                 "tests that would turn RED if the implementation's behavior changed. Then finish."
             })
           });
-          messages.push({
+          turnNotes.push({
             role: "user",
             content:
               "Before finishing: you changed source but wrote NO test, and the task asked for tests. Add the " +
@@ -8801,7 +8845,7 @@ async function runAgentLoop(options = {}) {
                 "(3) Run it again on your fix and confirm it PASSES. Red then green, file kept — then finish."
             })
           });
-          messages.push({
+          turnNotes.push({
             role: "user",
             content:
               "Before finishing: prove your fix actually solves the issue — " + reproState + ". The repro must be " +
@@ -8840,7 +8884,7 @@ async function runAgentLoop(options = {}) {
                   "edge-cases). Then finish."
               })
             });
-            messages.push({
+            turnNotes.push({
               role: "user",
               content:
                 "Before finishing: cite the canonical source (URL/paper/official docs) your implementation " +
@@ -8927,7 +8971,7 @@ async function runAgentLoop(options = {}) {
                 "If everything passes, finish."
             })
           });
-          messages.push({
+          turnNotes.push({
             role: "user",
             content:
               "Before finishing: run the changed module(s)' REAL test suite (not just your own check) and confirm no " +
@@ -9448,7 +9492,7 @@ async function runAgentLoop(options = {}) {
                 "in the summary). Do NOT silently drop a requested part."
             })
           });
-          messages.push({
+          turnNotes.push({
             role: "user",
             content:
               "Before finishing: list each part of the brief and whether you delivered it. Complete any missing part " +
@@ -9529,7 +9573,7 @@ async function runAgentLoop(options = {}) {
                   "re-claim the subjective goal itself ('prettier now') — report the checkable facts."
               })
             });
-            messages.push({
+            turnNotes.push({
               role: "user",
               content:
                 "Before finishing: state the acceptance criteria you worked to (derive them from the brief now if " +
@@ -9559,7 +9603,7 @@ async function runAgentLoop(options = {}) {
                   "becomes empty, then finish."
               })
             });
-            messages.push({
+            turnNotes.push({
               role: "user",
               content:
                 "Fold the new tests into the brief-named test file (extend it) so the project's own suite actually " +
@@ -9585,7 +9629,7 @@ async function runAgentLoop(options = {}) {
                   "it only if the human request asked for it, and quote that request in the summary."
               })
             });
-            messages.push({ role: "user", content: `Remove ${named} unless the request asked for it, then call finish again.` });
+            turnNotes.push({ role: "user", content: `Remove ${named} unless the request asked for it, then call finish again.` });
             continue; // do NOT set finished — the unrequested test file is still on disk
           }
         }
@@ -9627,7 +9671,7 @@ async function runAgentLoop(options = {}) {
                     "(and/or the draw-call fingerprint moved in the expected direction). Then finish."
                 })
               });
-              messages.push({
+              turnNotes.push({
                 role: "user",
                 content:
                   "Before finishing: add a test that stubs a canvas 2D context, runs the real render path you changed, and " +
@@ -9660,7 +9704,7 @@ async function runAgentLoop(options = {}) {
                 "key (e.g. `gravgens`, not `gravGens`). Correct any claim the code does not support, then finish."
             })
           });
-          messages.push({
+          turnNotes.push({
             role: "user",
             content:
               "Before finishing this documentation: verify every claim against the real code — each symbol/env/command " +
@@ -9689,7 +9733,7 @@ async function runAgentLoop(options = {}) {
                 "If the profile shows your edit didn't touch the hotspot, redirect it. Then finish."
             })
           });
-          messages.push({
+          turnNotes.push({
             role: "user",
             content:
               "Before finishing: run a profiler and confirm the code you changed is the measured hotspot, then " +
@@ -9721,7 +9765,7 @@ async function runAgentLoop(options = {}) {
                   "typo — then finish. (If it is genuinely a global/builtin the scanner missed, say so and finish.)"
               })
             });
-            messages.push({
+            turnNotes.push({
               role: "user",
               content:
                 `Before finishing: \`${hit.name}\` in ${hit.file} is referenced but not imported/defined there — a ` +
@@ -9754,7 +9798,7 @@ async function runAgentLoop(options = {}) {
                   "had an equivalent of this feature (verdict: none_found / reused / different)."
               })
             });
-            messages.push({
+            turnNotes.push({
               role: "user",
               content:
                 "Before finishing, call report_existing_check with your verdict on whether an equivalent " +
@@ -9790,7 +9834,7 @@ async function runAgentLoop(options = {}) {
                   "sees ONLY the final message, so an un-written report is lost."
               })
             });
-            messages.push({
+            turnNotes.push({
               role: "user",
               content:
                 "Write the COMPLETE report as your message now — every section the brief requested, in full (not a summary, " +
@@ -9908,8 +9952,12 @@ async function runAgentLoop(options = {}) {
       const deliveredToolResult=truncate(JSON.stringify(toolResult),12_000);
       recordReadDelivery(ctx.readDeliveries,fn.name,deliveredToolResult,toolResult?.[READ_EVIDENCE],ctx.workspaceRoot);
       messages.push(requestHistory.observe({role:"tool",tool_call_id:call.id,content:deliveredToolResult},fn.name,toolResult,toolResult?.[READ_EVIDENCE]));
-      if (retryLoopNote) messages.push({ role: "user", content: retryLoopNote });
+      if (retryLoopNote) turnNotes.push({ role: "user", content: retryLoopNote });
     }
+    // The notes the calls above raised go after the LAST tool result: an assistant turn's tool_calls must be answered
+    // by tool messages straight after it, and a note between two results was a history every later request carried
+    // and the provider refused (DeepSeek: "insufficient tool messages following tool_calls message").
+    messages.push(...turnNotes);
 
     // FEEDBACK (arxiv PRMs — course-correct an off-track agent): if the last `loopLimit` tool calls are IDENTICAL
     // (same tool + same args), the agent is stuck in a no-progress loop — nudge it ONCE per loop signature to break

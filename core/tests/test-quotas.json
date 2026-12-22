@@ -169,10 +169,10 @@
     "core/tests/anchor-check.test.mjs": {
       "category": "local-io",
       "scope": "component/contract",
-      "tests": 6,
+      "tests": 8,
       "baselineMs": 52.497,
       "maxMs": 5105,
-      "sha256": "3d4a6823e75ba618decef3580cc9e68d467759f6ea305e7e79c74932f8167494"
+      "sha256": "2842145592f3cc86d426fe65f5477e2b8cf95c10191752333bcd1a2a2939cfee"
     },
     "core/tests/answer-echo.test.mjs": {
       "category": "process-protocol",
@@ -1769,10 +1769,10 @@
     "core/tests/reasoning-passback.test.mjs": {
       "category": "process-protocol",
       "scope": "integration",
-      "tests": 11,
+      "tests": 13,
       "baselineMs": 11018.129,
       "maxMs": 27037,
-      "sha256": "8d345682eb31e35066a45d1c1f766331fd0336f6dc6d1941babff3c72ee4d428"
+      "sha256": "e8d70b01ea412dfaf10c9914b30ef01d2d630d8198ba83022dfef1c11f37aebd"
     },
     "core/tests/recursion-scan.test.mjs": {
       "category": "local-io",
