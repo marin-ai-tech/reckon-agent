@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.232.4 — nothing of a compacted history goes out of reach
+
+Suite 3321 / 0 with 5 declared skips across 327 files in one complete run on Linux.
+
+- **A large compaction is archived whole.** When a long run compacts its history, the dropped turns are saved verbatim
+  under `.reckon/compaction/` so the model can read them back. A compaction larger than one 512 KB segment was cut at
+  the cap and its newest turns were saved nowhere; this happened readily with Russian or other two-byte text, or a few
+  large tool outputs. It is now split across consecutive segments, and the summary names them all.
+- **Every archive stays named.** From the third compaction on, the summary named only the latest archives; the older
+  ones stayed on disk but out of the model's sight. A summary now carries every earlier archive's name, one line each.
+- Found by a new recall test: facts planted across five compactions must stay on disk verbatim, and every archive must
+  stay named in the live history. Summaries are still built by the engine, not retold by the model.
+
 ## 3.232.3 — JSON in a brief, tool results kept with their calls
 
 Suite 3319 / 0 with 5 declared skips across 327 files in one complete run on Linux.

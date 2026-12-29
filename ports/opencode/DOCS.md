@@ -1,5 +1,6 @@
 # Reckon for OpenCode: release notes
 
+- (v3.232.4) A long run's compacted history is archived whole (a compaction larger than one segment is split, no longer cut) and every archive stays named in the summary the model sees. OpenCode's MCP tools are unchanged.
 - (v3.232.3) A brief that carries compact JSON no longer crashes a run before its first step (`Invalid string length`), and a run whose turn made several tool calls no longer sends DeepSeek a history it refuses as a tool_call error. OpenCode's MCP tools are unchanged.
 - (v3.232.2) The service's in-page help matches the dashboard: when a task card cannot be prepared you write it yourself (there is no start without a card), and the command-line topic names the A2A and serve guide.
 - (v3.232.1) A task started from the service's pet that asks for an analysis, a summary, a report or a similar written result saves it as a new Markdown file in the project; a short answer or an explicit "no file" stays in the chat. OpenCode's MCP tools are unchanged.

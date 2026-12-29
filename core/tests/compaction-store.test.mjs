@@ -18,6 +18,7 @@ import {
   COMPACTION_DIR,
   SEGMENT_CAP_BYTES
 } from "../scripts/lib/compaction-store.mjs";
+import { _internals as agentInternals } from "../scripts/lib/agent.mjs";
 
 test("segmentFileName / parseSegmentIndex: zero-padded round-trip", () => {
   assert.equal(segmentFileName(0), "segment_000.md");
@@ -154,4 +155,72 @@ test("compactionRecoverEnabled: default ON; only 0/false/off/no disable", () => 
 
 test("SEGMENT_CAP_BYTES matches grok-build's 512KB per-segment cap", () => {
   assert.equal(SEGMENT_CAP_BYTES, 512 * 1024);
+});
+
+// Recall across repeated compactions (2026-12-29, after a field note on summary-of-summary drift in long sessions).
+// Reckon's digests are built by code, not by the model, so nothing is ever retold; what can still be lost is the
+// PATH back to a fact. These pin two properties over a run that compacts again and again: every planted fact stays
+// on disk verbatim, and every archived segment stays named in the live history, however many compactions ago.
+
+const { summarizeAndCompactHistory } = agentInternals;
+
+function plantRound(messages, round, { perRound, padChar, padLength }) {
+  const facts = [];
+  for (let k = 0; k < perRound; k += 1) {
+    const id = `call-${round}-${k}`;
+    const fact = `FACT-${round}-${k}=${(round * 7919 + k * 104729).toString(36)}`;
+    facts.push(fact);
+    messages.push({ role: "assistant", content: `note ${round}.${k}`,
+      tool_calls: [{ id, type: "function", function: { name: "read_file", arguments: JSON.stringify({ path: `src/m${round}_${k}.js` }) } }] });
+    messages.push({ role: "tool", tool_call_id: id, content: `${padChar.repeat(padLength)}\n${fact}\n` });
+  }
+  return facts;
+}
+
+function archiveText(dir) {
+  const folder = path.join(dir, COMPACTION_DIR);
+  const names = fs.readdirSync(folder).filter((n) => parseSegmentIndex(n) !== null).sort();
+  return { names, text: names.map((n) => fs.readFileSync(path.join(folder, n), "utf8")).join("\n") };
+}
+
+test("compaction recall: across five compactions every fact stays on disk and every segment stays named in the live history", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reckon-recall-"));
+  try {
+    const messages = [{ role: "system", content: "prefix" }, { role: "user", content: "the task" }];
+    const facts = [];
+    let compactions = 0;
+    for (let round = 0; round < 5; round += 1) {
+      facts.push(...plantRound(messages, round, { perRound: 10, padChar: "x", padLength: 2000 }));
+      const r = summarizeAndCompactHistory(messages, { prefixBoundary: 1, triggerBytes: 20_000, keepRecentMsgs: 12,
+        recover: { workspaceRoot: dir, at: `t${round}` } });
+      if (r.compacted) compactions += 1;
+    }
+    assert.equal(compactions, 5, "each round compacts once");
+    const live = messages.map((m) => m.content ?? "").join("\n");
+    const { names, text } = archiveText(dir);
+    assert.equal(names.length, 5);
+    for (const fact of facts) assert.ok(live.includes(fact) || text.includes(fact), `${fact} is live or archived verbatim`);
+    for (const name of names) assert.ok(live.includes(`${COMPACTION_DIR}/${name}`), `${name} is still named in the live history`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("compaction recall: a compaction larger than one segment keeps every turn on disk (two-byte text)", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reckon-recall-"));
+  try {
+    const messages = [{ role: "system", content: "prefix" }, { role: "user", content: "задача" }];
+    // 24 results of 16,000 Cyrillic characters: about 384,000 characters (over the 300,000 trigger) and about
+    // 768 KB on disk, more than one 512 KB segment.
+    const facts = plantRound(messages, 0, { perRound: 24, padChar: "ж", padLength: 16_000 });
+    const r = summarizeAndCompactHistory(messages, { prefixBoundary: 1, keepRecentMsgs: 2, recover: { workspaceRoot: dir, at: "t" } });
+    assert.equal(r.compacted, true);
+    const live = messages.map((m) => m.content ?? "").join("\n");
+    const { names, text } = archiveText(dir);
+    assert.doesNotMatch(text, /TRUNCATED at/, "no turn of a compaction is dropped from the archive");
+    for (const fact of facts) assert.ok(live.includes(fact) || text.includes(fact), `${fact} is live or archived verbatim`);
+    for (const name of names) assert.ok(live.includes(`${COMPACTION_DIR}/${name}`), `${name} is named in the live history`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

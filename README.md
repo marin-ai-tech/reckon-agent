@@ -286,9 +286,9 @@ The [documentation index](docs/en/README.md) lists every page.
 
 ## ✅ Verification
 
-Verified at v3.232.3 in one complete run of the suite on Linux.
+Verified at v3.232.4 in one complete run of the suite on Linux.
 
-- **Test suite:** 3319 pass, 0 fail and 5 explicit skips out of 3324.
+- **Test suite:** 3321 pass, 0 fail and 5 explicit skips out of 3326.
 - **Finish holds:** a run cannot end DONE while one of its holds is open. All 31 are exercised through a real run,
   not only through the predicate that decides them.
 - Windows behaviour and real host sessions (Claude Code, Codex CLI, OpenCode) are checked by hand, not by this run.

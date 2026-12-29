@@ -302,9 +302,34 @@ export function updateCompactionIndex(dir, fsImpl = fs) {
   }
 }
 
-// Persist one compacted segment under `<workspaceRoot>/.reckon/compaction/`. Returns { rel, index, file } for the
-// recovery pointer, or null if nothing was written (no workspace, no turns, or a write error). Never throws.
-export function writeCompactionSegment({ workspaceRoot, turns, at, summary, toolNameById, fsImpl = fs, capBytes } = {}) {
+// Persist one compaction under `<workspaceRoot>/.reckon/compaction/`. Returns { rel, rels, index, file } for the
+// recovery pointer (`rel`/`index`/`file` name the first segment), or null if nothing was written (no workspace, no
+// turns, or a write error). Never throws.
+// 2026-12-29 (compaction recall test): a compaction larger than one segment is split across consecutive segments
+// instead of being cut at the cap. The trigger counts characters and the cap counts bytes, and the store keeps the
+// original (unstubbed) turns, so a two-byte language or a few big tool outputs overflowed one segment and the newest
+// turns of the compaction were never written anywhere. A single turn over the cap still gets a segment of its own.
+const SEGMENT_HEADER_RESERVE = 64 * 1024;
+function splitTurns(turns, toolNameById, capBytes) {
+  const budget = Math.max(1, capBytes - SEGMENT_HEADER_RESERVE);
+  const chunks = [];
+  let current = [];
+  let used = 0;
+  for (let i = 0; i < turns.length; i += 1) {
+    const bytes = byteLen(renderTurn(turns[i], i + 1, toolNameById)) + 2;
+    if (current.length > 0 && used + bytes > budget) {
+      chunks.push(current);
+      current = [];
+      used = 0;
+    }
+    current.push(turns[i]);
+    used += bytes;
+  }
+  if (current.length > 0) chunks.push(current);
+  return chunks;
+}
+
+export function writeCompactionSegment({ workspaceRoot, turns, at, summary, toolNameById, fsImpl = fs, capBytes = SEGMENT_CAP_BYTES } = {}) {
   if (!workspaceRoot || !Array.isArray(turns) || turns.length === 0) return null;
   const dir = path.join(workspaceRoot, COMPACTION_DIR);
   try {
@@ -319,21 +344,30 @@ export function writeCompactionSegment({ workspaceRoot, turns, at, summary, tool
     } catch {
       /* empty dir */
     }
-    const file = segmentFileName(next);
-    const md = renderSegment({ index: next, turns, at, summary, toolNameById, capBytes });
-    fsImpl.writeFileSync(path.join(dir, file), md, "utf8");
+    const first = next;
+    const files = [];
+    for (const chunk of splitTurns(turns, toolNameById, capBytes)) {
+      const file = segmentFileName(next);
+      // A chunk is sized to fit; the cap stays as the bound for a single turn larger than a whole segment.
+      const md = renderSegment({ index: next, turns: chunk, at, summary, toolNameById, capBytes: Math.max(capBytes, byteLen(renderTurn(chunk[0], 1, toolNameById)) + SEGMENT_HEADER_RESERVE) });
+      fsImpl.writeFileSync(path.join(dir, file), md, "utf8");
+      files.push(file);
+      next += 1;
+    }
     updateCompactionIndex(dir, fsImpl);
-    return { rel: `${COMPACTION_DIR}/${file}`, index: next, file };
+    const rels = files.map((file) => `${COMPACTION_DIR}/${file}`);
+    return { rel: rels[0], rels, index: first, file: files[0] };
   } catch {
     return null; // a compaction must never fail because the recovery store couldn't be written
   }
 }
 
-// The digest line pointing the model at the saved segment.
+// The digest line pointing the model at the saved segment(s).
 export function recoveryPointer(rel, turnCount) {
+  const rels = (Array.isArray(rel) ? rel : [rel]).map((r) => `\`${r}\``).join(", ");
   return (
     `Full pre-compaction detail (exact tool outputs and the text you generated across these ${turnCount} turns) was ` +
-    `saved to \`${rel}\`. Use read_file or grep on \`${COMPACTION_DIR}/\` to recover a specific output or snippet ` +
+    `saved to ${rels}. Use read_file or grep on \`${COMPACTION_DIR}/\` to recover a specific output or snippet ` +
     `VERBATIM if you need it — do not reconstruct it from memory.`
   );
 }

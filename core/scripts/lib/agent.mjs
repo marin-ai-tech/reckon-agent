@@ -970,12 +970,24 @@ export function summarizeAndCompactHistory(messages, options = {}) {
   // recovery-segment pointer. Before this, a second compaction silently DROPPED the earlier digests'
   // pointers: the segment files survived on disk but the model lost the only line telling it they
   // exist. k digests fold into k one-liners — the sub-linear "blocks" property, and no pointer is lost.
+  // 2026-12-29 (compaction recall test): a digest's OWN "Prior consolidations" lines are carried too. Only its
+  // "saved to" pointer used to be read, so from the third compaction on the oldest segments dropped out of the live
+  // history (on disk, but named nowhere the model could see). One line per segment, oldest first, no duplicates.
   const priorDigests = [];
+  const carriedSegments = new Set();
+  const carry = (label, segment) => {
+    if (segment && carriedSegments.has(segment)) return;
+    if (segment) carriedSegments.add(segment);
+    priorDigests.push({ label, segment });
+  };
   for (const m of middle) {
     if (m.role === "user" && typeof m.content === "string" && /^\[(?:Earlier turns compacted|Fold —)/.test(m.content)) {
       const label = m.content.match(/^\[Fold — plan step completed: "([^"]+)"/)?.[1] ?? "earlier compaction";
-      const segment = m.content.match(/saved to `([^`]+)`/)?.[1] ?? null;
-      priorDigests.push({ label, segment });
+      for (const line of m.content.matchAll(/^- (.+?) → archived at `([^`]+)`$/gm)) carry(line[1], line[2]);
+      const saved = m.content.match(/saved to ((?:`[^`]+`(?:, )?)+)/)?.[1] ?? "";
+      const own = [...saved.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
+      if (own.length === 0) carry(label, null);
+      for (const segment of own) carry(label, segment);
       continue;
     }
     if (m.role !== "assistant") continue;
@@ -1030,9 +1042,10 @@ export function summarizeAndCompactHistory(messages, options = {}) {
       fsImpl: options.recover.fsImpl
     });
     if (saved) {
-      parts.push(recoveryPointer(saved.rel, middle.length));
+      const rels = saved.rels ?? [saved.rel];
+      parts.push(recoveryPointer(rels, middle.length));
       // Memory provenance: let the caller collect this run's segment paths as drill-down evidence.
-      options.recover.onSaved?.(saved.rel);
+      for (const rel of rels) options.recover.onSaved?.(rel);
     }
   }
 

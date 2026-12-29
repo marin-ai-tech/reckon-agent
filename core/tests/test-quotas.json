@@ -473,10 +473,10 @@
     "core/tests/compaction-store.test.mjs": {
       "category": "local-io",
       "scope": "component/contract",
-      "tests": 12,
+      "tests": 14,
       "baselineMs": 63.103,
       "maxMs": 5127,
-      "sha256": "b451cc3fb13817394f7fc79e423f19b5b459b20f49ee0b0c6675750e2c5c3912"
+      "sha256": "e68e321c98abf74d5135ce860f80b94c70260a803a8e21541d52a43de367ee03"
     },
     "core/tests/completeness-strict.test.mjs": {
       "category": "process-protocol",
