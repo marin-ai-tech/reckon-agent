@@ -1,5 +1,24 @@
 # Changelog
 
+## 3.234.0 — tasks of one epic share what they learn
+
+Suite 3334 / 0 with 5 declared skips across 328 files in one complete run on Linux.
+
+- **Findings in the epic's issue.** When an issue is a sub-issue of an epic, the service posts what a run learned as short
+  comments on the epic: a fact, a decision, a risk or a contract, with the issue and the commit. The next task of the epic
+  gets them as reference data. A finding about a file that has changed since is marked. No setting is needed. See
+  [Share knowledge across an epic](docs/en/19-github-epics.md).
+- **You can write findings too.** A comment that starts with `/note decision` counts when it is from an approver, and can
+  replace an earlier one. A run cannot replace what a person wrote. Comments of other people are ignored.
+- **Large results are commits.** They go to the branch `reckon/data/epic-<n>`, and the finding names the commit and the
+  path. They do not enter the pull request.
+- **People accept decisions.** A run may propose files in `docs/decisions`, `docs/contracts` and `docs/diagrams`.
+  Accepted ones are given to every later run. A run that accepts one itself, or changes an
+  accepted one, is not delivered.
+- **The rule waits for blockers.** An issue that another open issue blocks is not taken by the rule.
+- **A wrong API key says so.** Text that cannot be a key is refused when the service starts and before a request. It used
+  to end a run with "the cost is unknown". `board take` now says when the service is not running.
+
 ## 3.233.0 — work from a GitHub board
 
 Suite 3331 / 0 with 5 declared skips across 328 files in one complete run on Linux.

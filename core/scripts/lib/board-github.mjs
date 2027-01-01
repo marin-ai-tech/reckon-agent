@@ -6,6 +6,8 @@ import { redactSecrets } from "./redact.mjs";
 
 const ISSUE_QUERY = `query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){issue(number:$number){
 number title body state url lastEditedAt author{login}
+parent{number title repository{nameWithOwner}}
+blockedBy(first:50){nodes{number state}}
 timelineItems(last:100,itemTypes:[LABELED_EVENT,UNLABELED_EVENT,RENAMED_TITLE_EVENT]){nodes{__typename
 ... on LabeledEvent{id createdAt label{name} actor{__typename login}}
 ... on UnlabeledEvent{createdAt label{name}}
@@ -78,10 +80,18 @@ export class GitHub {
   removeLabel(number, label) { return this.call("DELETE", `${this.base}/issues/${number}/labels/${encodeURIComponent(label)}`, null, { missing: null }); }
   comments(number) { return this.call("GET", `${this.base}/issues/${number}/comments?per_page=100`, null, { paginate: true }); }
 
+  /** The account behind `gh`: what the service wrote is recognised by it, since anybody can copy a hidden marker. */
+  async me() {
+    this.login ??= (await this.call("POST", "graphql", { query: "query{viewer{login}}" }))?.data?.viewer?.login;
+    if (!this.login) throw new BoardError("github-failed", "GitHub did not name the account", { retry: true });
+    return this.login;
+  }
+
   /** Post once: the hidden marker finds the comment again after a lost response. Returns its id. */
   async comment(number, key, text) {
     const marker = `<!-- reckon-board:${key} -->`;
-    const old = (await this.comments(number)).find((c) => String(c.body).includes(marker));
+    const me = await this.me();
+    const old = (await this.comments(number)).find((c) => same(c.user?.login, me) && String(c.body).includes(marker));
     return (old ?? await this.call("POST", `${this.base}/issues/${number}/comments`, { body: `${text}\n\n${marker}` })).id;
   }
 

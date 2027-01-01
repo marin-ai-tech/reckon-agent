@@ -21,7 +21,7 @@ import { TaskStore, isTerminal, newContextId } from "./serve-tasks.mjs";
 import { createBoardRunner } from "./board-runner.mjs";
 import { DROP_LIMITS, DropError, analyzeDrop, classifyDrop, contextSnapshots, fallbackSuggestions, publicDrop, readDrop, stageDrop } from "./serve-drop.mjs";
 import { RefineError, normalizeAnswers, publicRefine, runRefine, taskArgsFromCard } from "./serve-refine.mjs";
-import { DEFAULT_MODEL, getApiKey, getBaseUrl, chatCompletion } from "./llm.mjs";
+import { DEFAULT_MODEL, apiKeyProblem, getApiKey, getBaseUrl, chatCompletion } from "./llm.mjs";
 import { A2A_VERSION, buildAgentCard, handleA2aRequest, rpcError } from "./serve-a2a.mjs";
 import { ApiError, apiAttention, apiCancel, apiJob, apiJobLog, apiJobs, apiMetrics, apiSessions, apiStatus, apiSteer, jobEventLines } from "./serve-api.mjs";
 import { CSRF_HEADER, clearedCookie, createSessionStore, readCookie, safeNext, sameSecret, sessionCookie } from "./serve-session.mjs";
@@ -147,6 +147,8 @@ const LOOPBACK_HOSTS = (port) => new Set([`127.0.0.1:${port}`, `localhost:${port
  * own); `allow` is the resolved workspace allow-list.
  */
 export async function startServe({ port = DEFAULT_SERVE_PORT, allow = [], env = process.env, version = "0.0.0", stateRoot = resolveStateRoot(), spawnImpl, onShutdown = null, bind = [], boardRun } = {}) {
+  const keyProblem = apiKeyProblem(getApiKey(env));
+  if (keyProblem) throw new ServeError("api-key-invalid", keyProblem);
   // serve-bind: the extra addresses are checked before the lock and before anything listens, so a refused start
   // leaves nothing behind. The CLI checked them already; a library caller gets the same refusal.
   let bindList;

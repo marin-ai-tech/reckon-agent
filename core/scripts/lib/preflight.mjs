@@ -19,7 +19,7 @@ import path from "node:path";
 import process from "node:process";
 
 import { validateConfig } from "./config-schema.mjs";
-import { getApiKey, getBaseUrl, listModels, getBalance, formatBalance, resolveRuntime, describeRuntime, normalizeReasoningEffort, readOnlyEffortDefault, ENGINE_MODELS, PRO_MODEL } from "./llm.mjs";
+import { apiKeyProblem, getApiKey, getBaseUrl, listModels, getBalance, formatBalance, resolveRuntime, describeRuntime, normalizeReasoningEffort, readOnlyEffortDefault, ENGINE_MODELS, PRO_MODEL } from "./llm.mjs";
 import { briefParts, taskIsOpenEnded, resolveMethodology, resolveAutoMethodology } from "./methodology.mjs";
 import { detectPortIntent } from "./migration-map.mjs";
 import { taskMentionsTests, resolveAllowMissingTests } from "./test-hint.mjs";
@@ -110,6 +110,8 @@ export async function preflightTaskRun(request, { env = process.env, probeApi = 
   report.runtime = { model: runtime.model, described: describeRuntime(runtime), baseUrl: getBaseUrl(env), models: null };
   if (!getApiKey(env)) {
     note("error", "api", "RECKON_API_KEY is not set — the first model call would fail");
+  } else if (apiKeyProblem(getApiKey(env))) {
+    note("error", "api", apiKeyProblem(getApiKey(env)));
   } else if (probeApi) {
     const listed = await listModels({ apiKey: getApiKey(env), baseUrl: getBaseUrl(env) });
     report.runtime.models = listed.models;

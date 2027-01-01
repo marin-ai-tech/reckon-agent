@@ -15,6 +15,7 @@ approved it. Either way **Reckon never merges**: a person reviews the pull reque
 - [Set up one repository](#-set-up-one-repository)
 - [Take one issue](#-take-one-issue)
 - [Questions and follow-ups](#-questions-and-follow-ups)
+- [Several issues that belong together](#-several-issues-that-belong-together)
 - [Let a rule pick the issues](#-let-a-rule-pick-the-issues)
 - [All settings](#-all-settings)
 - [When an issue is blocked](#-when-an-issue-is-blocked)
@@ -97,6 +98,12 @@ On the open pull request, Reckon starts another run on the same branch when:
 It does this at most twice by default (`--max-revisions`). If somebody else pushes to the branch, Reckon steps back and
 leaves the pull request to people.
 
+## 🧩 Several issues that belong together
+
+Make them sub-issues of one epic. What a task learns is then posted on the epic and given to the next task, you can add
+notes of your own, and decisions stay in your hands. [Share knowledge across an epic](19-github-epics.md) walks through a
+complete example.
+
 ## 🚦 Let a rule pick the issues
 
 A rule starts in **observe**: Reckon notes which labelled issues it *would* take, and writes nothing to GitHub.
@@ -125,6 +132,7 @@ Good to know:
   on again.
 - One label starts one attempt. For another try, put the label on again or use `board take`.
 - Change any setting and the rule goes back to `observe`, with new ratings to collect.
+- An issue that GitHub shows as blocked by another open issue waits until that one is closed.
 - `board mode off --revision <n>` switches the rule off. Pausing the service pauses the board too.
 
 ## 🔩 All settings
@@ -153,7 +161,11 @@ The comment on the issue says why. The common reasons:
 | The branch already exists | Somebody works on it. Delete the branch if it is a leftover, then take the issue again. |
 | The run was interrupted | The computer restarted or the process was killed. Nothing was repeated; take the issue again. |
 | A forbidden path, a link or a credential in the change | Nothing was pushed. Look at what the issue asks for before you try again. |
+| A decision needs a person | The run accepted a decision or changed an accepted one. Nothing was pushed. See [Share knowledge across an epic](19-github-epics.md#-decisions-contracts-and-diagrams). |
 | The git configuration changed during the run | Nothing was pushed. Check `git config --list` and the hooks in that repository. |
+
+If `board status` says `Waiting for the service (it is not running…)`, start the service; the request is kept. If the
+service refuses to start because `RECKON_API_KEY` does not hold an API key, copy the key again: something else was pasted.
 
 If `board status` shows `last error`, GitHub or the network did not answer. Reckon tries again by itself, at most 15
 minutes later.
@@ -175,8 +187,9 @@ minutes later.
 - An issue that `openspec/backlog.md` in your repository already tracks is refused, so that it has one owner.
 - A run without a recorded cost counts with its whole cap in the daily limit.
 - There is no dashboard page for the board yet. `board status` and `GET /api/board` show it.
-- The test suite checks all of this with real git and a stand-in for GitHub, on Linux. Work with a live repository is
-  checked by hand.
+- The test suite checks all of this with real git and a stand-in for GitHub, on Linux. Taking an issue, asking a question
+  and opening a pull request were also tried by hand on a live repository, on Windows. Follow-ups after a review or failed
+  checks were not.
 
-💡 Next: [Reckon as a service](17-a2a-and-serve.md) for the service itself, and the
+💡 Next: [Share knowledge across an epic](19-github-epics.md), [Reckon as a service](17-a2a-and-serve.md) for the service itself, and the
 [Handbook](15-handbook.md) for writing tasks that finish well.

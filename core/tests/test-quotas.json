@@ -281,10 +281,10 @@
     "core/tests/board.test.mjs": {
       "category": "local-io",
       "scope": "integration",
-      "tests": 9,
+      "tests": 12,
       "baselineMs": 5000,
       "maxMs": 15000,
-      "sha256": "dad0d0ae8ac9820739e4aeb98bceb3a27b7511aa31f375896078b8819ad436cf"
+      "sha256": "7ea97971e362f6628f5b6aa9c445a75728340050920429ea7280e4e49359446c"
     },
     "core/tests/brand-icons.test.mjs": {
       "category": "local-io",
@@ -1164,7 +1164,7 @@
       "tests": 31,
       "baselineMs": 4122.901,
       "maxMs": 13246,
-      "sha256": "bbce0972fbfb24b9b5e4dfaf7f47b3f5ffb1b338ec634244139d7ef7f6caabc2"
+      "sha256": "a1591f502bf925a661e8edf0dd13b67ad20ae56a589fd9c58f06bd2605d81887"
     },
     "core/tests/llm-max-retries.test.mjs": {
       "category": "process-protocol",
@@ -2156,7 +2156,7 @@
       "tests": 10,
       "baselineMs": 26037.0,
       "maxMs": 57074,
-      "sha256": "7e57707b82ac5e34cf0f1430450b8c4245bd3c6d97cb462acae6bc1b6b99fd7a"
+      "sha256": "195e0127e9573d8eea0ccf892b8aea84719ac954acf18adaaf1ff56ee3db7f8a"
     },
     "core/tests/serve-api.test.mjs": {
       "category": "process-protocol",

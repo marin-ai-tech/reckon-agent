@@ -56,9 +56,11 @@ function writeThenFinish() {
     if (!isAgentRequest(parsed)) return textEvents("ok");
     agentCalls += 1;
     const write = (file, content) => ({ name: "write_file", arguments: JSON.stringify({ path: file, content }) });
+    // A run of an epic is told in the board's guide how to leave a finding.
+    const finding = body.includes("reckon-board/findings.json") ? [write("reckon-board/findings.json", JSON.stringify([{ type: "fact", text: "Attempts start at one.", path: `feature-${agentCalls}.js` }]))] : [];
     // The issue of the board test asks for a test, and only its text says so.
     const asked = body.includes("Please add it with a test.") ? [write(`feature-${agentCalls}.test.js`, `import test from "node:test";\nimport assert from "node:assert/strict";\nimport { attempt } from "./feature-${agentCalls}.js";\ntest("attempt", () => assert.equal(attempt, ${agentCalls}));\n`)] : [];
-    if (agentCalls % 2 === 1) return toolEvents([write(`feature-${agentCalls}.js`, `export const attempt = ${agentCalls};\n`), ...asked]);
+    if (agentCalls % 2 === 1) return toolEvents([write(`feature-${agentCalls}.js`, `export const attempt = ${agentCalls};\n`), ...asked, ...finding]);
     return toolEvents([{ name: "finish", arguments: JSON.stringify({ summary: "Added the feature." }) }]);
   };
 }
@@ -560,8 +562,9 @@ const fs = require("node:fs"), file = process.env.FAKE_GH_STATE;
 const db = JSON.parse(fs.readFileSync(file, "utf8")), a = process.argv.slice(2), method = a[2], route = a[3].split("?")[0];
 const body = a.includes("--input") ? JSON.parse(fs.readFileSync(0, "utf8")) : null;
 let out = [], m;
-if (route === "graphql") out = { data: { repository: { issue: { number: body.variables.number, title: "Add the feature", body: "Please add it with a test.", state: "OPEN", url: "u", lastEditedAt: null, timelineItems: { nodes: [] } } } } };
-else if ((m = /issues\\/(\\d+)\\/comments$/.exec(route))) { const rows = db.comments[m[1]] ??= []; if (method === "POST") { rows.push({ id: rows.length + 1, body: body.body }); out = rows.at(-1); } else out = rows; }
+if (route === "graphql" && body.query.includes("viewer")) out = { data: { viewer: { login: "owner" } } };
+else if (route === "graphql") out = { data: { repository: { issue: { number: body.variables.number, title: "Add the feature", body: "Please add it with a test.", state: "OPEN", url: "u", lastEditedAt: null, parent: { number: 10, title: "Epic", repository: { nameWithOwner: "acme/app" } }, timelineItems: { nodes: [] } } } } };
+else if ((m = /issues\\/(\\d+)\\/comments$/.exec(route))) { const rows = db.comments[m[1]] ??= []; if (method === "POST") { rows.push({ id: rows.length + 1, body: body.body, user: { type: "User", login: "owner" } }); out = rows.at(-1); } else out = rows; }
 else if (/pulls$/.test(route)) { if (method === "POST") { db.pulls.push({ number: 9, html_url: "https://github.com/acme/app/pull/9", state: "open", ...body }); out = db.pulls[0]; } else out = db.pulls; }
 else if (/pulls\\/9$/.test(route)) out = { state: "closed", merged: true, head: { sha: "x" } };
 fs.writeFileSync(file, JSON.stringify(db));
@@ -626,6 +629,10 @@ test("board: the service finishes an issue as a pull request through a real run,
           assert.equal(git(bare, "rev-parse", "reckon/issue-2^").stdout.trim(), base0, "one commit on the remote's base");
           assert.match(git(bare, "diff", "--name-only", "main", "reckon/issue-2").stdout, /^feature-\d+\.js\nfeature-\d+\.test\.js\n$/);
           assert.match(db().pulls[0].body, /^Fixes #2\n[\s\S]*summary:\n\n```text\nAdded the feature\./, "the pull request holds the run's own answer");
+          const shared = db().comments[10].map((c) => c.body);
+          assert.equal(shared.length, 2, shared.join("\n"));
+          assert.match(shared[0], /\*\*risk\*\* · #1 [\s\S]*did not finish/);
+          assert.match(shared[1], /\*\*fact\*\* · #2 · [a-f0-9]{40} · `feature-\d+\.js`\n\n```text\nAttempts start at one\./);
           const view = await (await fetch(`http://127.0.0.1:${port}/api/board`, { headers: { authorization: `Bearer ${token}` } })).json();
           assert.deepEqual([view.boards.length, view.boards[0].error, view.boards[0].items.length], [1, null, 2]);
         });

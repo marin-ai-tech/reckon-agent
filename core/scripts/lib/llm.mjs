@@ -63,6 +63,11 @@ export function getApiKey(env = process.env) {
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 
+/** Text that cannot be a key, such as something else from the clipboard. The text itself is never repeated. */
+export function apiKeyProblem(key) {
+  return !key || /^[\x21-\x7e]+$/.test(key) ? null : `${API_KEY_ENV} does not hold an API key: it has spaces or letters that no key has. Copy the key again and set it. Nothing was sent to the model.`;
+}
+
 export function strictToolsEnabled(env = process.env) {
   const value = env[STRICT_TOOLS_ENV];
   return value === "1" || value === "true";
@@ -228,6 +233,9 @@ async function readResponseBody(response) {
 }
 
 function buildHeaders(apiKey, extra = {}) {
+  // Refused here, a wrong key is never counted as a request whose cost is unknown.
+  const problem = apiKeyProblem(apiKey);
+  if (problem) throw new ReckonError(problem, { code: "api-key-invalid" });
   return {
     "Content-Type": "application/json",
     "Accept": "application/json",

@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
-import { resolveStateDir } from "./state.mjs";
+import { resolveStateDir, resolveStateRoot } from "./state.mjs";
 import { resolveWorkspaceRoot } from "./workspace.mjs";
 
 const MAX_DECISIONS = 500;
@@ -105,8 +105,9 @@ export class BoardStore {
     const ratings = this.ratings();
     return {
       v: 1, configured: true, workspace: this.workspace, config, measurement: this.measurement(config), usage: this.usage(),
+      serviceRunning: serviceRunning(),
       waiting: this.requests().map(({ kind, issue }) => ({ kind, issue })),
-      items: this.items().map(({ issue, title, state, reason, attempt, revisions, prUrl, taskId, lastError, updatedAt }) => ({ issue, title, state, reason: reason ?? null, attempt, revisions, prUrl: prUrl ?? null, taskId: taskId ?? null, lastError: lastError ?? null, updatedAt })),
+      items: this.items().map(({ issue, title, state, reason, attempt, revisions, prUrl, taskId, lastError, updatedAt, epic, noteIds }) => ({ issue, title, state, reason: reason ?? null, attempt, revisions, prUrl: prUrl ?? null, taskId: taskId ?? null, epic: epic ?? null, findings: noteIds?.length ?? 0, lastError: lastError ?? null, updatedAt })),
       decisions: this.decisions().slice(-50).map((d) => ({ ...d, rating: ratings[d.id] ?? null }))
     };
   }
@@ -197,6 +198,13 @@ export function runBoardCommand(argv, cwd = process.cwd()) {
   return store.configure(given, num("revision"));
 }
 
+function serviceRunning() {
+  try {
+    process.kill(JSON.parse(fs.readFileSync(path.join(resolveStateRoot(), "serve", "serve.json"), "utf8")).pid, 0);
+    return true;
+  } catch (error) { return error.code === "EPERM"; }
+}
+
 export function renderBoard(s) {
   if (!s.configured) return "No board is configured for this workspace. Start with `board configure --repo owner/name --check tests=\"npm test\"`.";
   const c = s.config, m = s.measurement;
@@ -205,8 +213,8 @@ export function renderBoard(s) {
     `Label ${c.label}; approvers: ${c.approvers.join(", ") || "none"}; checks: ${Object.keys(c.checks).join(", ")}`,
     `Today: ${s.usage.tasks} of ${c.dailyTasks} tasks, $${s.usage.usd.toFixed(2)} of $${c.dailyUsd} (at most $${c.maxUsd} a run)`,
     `Observed: ${m.observed}; good ${m.good}, bad ${m.bad}, not rated ${m.unrated}${m.eligible ? "; auto may be approved" : ""}`,
-    ...s.waiting.map((w) => `Waiting for the service: ${w.kind} #${w.issue}`),
-    ...s.items.map((i) => `#${i.issue} ${i.state}${i.reason ? ` (${i.reason})` : ""}: ${i.title}${i.prUrl ? ` ${i.prUrl}` : ""}${i.lastError ? `\n    last error: ${i.lastError}` : ""}`),
+    ...s.waiting.map((w) => `Waiting for the service${s.serviceRunning ? "" : " (it is not running; start it with `serve`)"}: ${w.kind} #${w.issue}`),
+    ...s.items.map((i) => `#${i.issue}${i.epic ? ` (epic #${i.epic})` : ""} ${i.state}${i.reason ? ` (${i.reason})` : ""}: ${i.title}${i.prUrl ? ` ${i.prUrl}` : ""}${i.lastError ? `\n    last error: ${i.lastError}` : ""}`),
     ...s.decisions.filter((d) => d.outcome !== "taken").slice(-10).map((d) => `${d.id} #${d.issue} ${d.outcome}${d.rating ? ` [${d.rating}]` : ""}: ${d.title}`)
   ].join("\n");
 }

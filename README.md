@@ -88,6 +88,8 @@ Good to know: the fix loop is bounded, so a run that can't reach green ends NOT 
 - 📋 **Work from a GitHub board.** Give the service one issue, or a label rule you have watched and approved. It works in
   its own worktree, runs your checks and opens a pull request; a person merges. See
   [Work from a GitHub board](docs/en/18-github-board.md).
+- 🧩 **Shared knowledge in an epic.** What one task learns is posted on the epic's issue and given to the next. You can add
+  and correct notes, and only a person accepts a decision. See [Share knowledge across an epic](docs/en/19-github-epics.md).
 
 Want the whole picture? The [full feature list](docs/en/12-features.md) covers every feature with how to use it,
 the ports and its status. [References](docs/en/13-references.md) names the papers, specifications and projects the
@@ -272,6 +274,7 @@ The [documentation index](docs/en/README.md) lists every page.
 - [Cookbook](docs/en/16-cookbook.md) — copy-paste recipes for everyday jobs.
 - [Reckon as a service](docs/en/17-a2a-and-serve.md) — A2A for other agents, a dashboard, a tray pet and autostart.
 - [Work from a GitHub board](docs/en/18-github-board.md) — from an issue to a pull request, by command or by a rule.
+- [Share knowledge across an epic](docs/en/19-github-epics.md) — how tasks pass on what they learn, step by step.
 
 **🗺️ Guides:**
 
@@ -290,9 +293,9 @@ The [documentation index](docs/en/README.md) lists every page.
 
 ## ✅ Verification
 
-Verified at v3.233.0 in one complete run of the suite on Linux.
+Verified at v3.234.0 in one complete run of the suite on Linux.
 
-- **Test suite:** 3331 pass, 0 fail and 5 explicit skips out of 3336.
+- **Test suite:** 3334 pass, 0 fail and 5 explicit skips out of 3339.
 - **Finish holds:** a run cannot end DONE while one of its holds is open. All 31 are exercised through a real run,
   not only through the predicate that decides them.
 - Windows behaviour and real host sessions (Claude Code, Codex CLI, OpenCode) are checked by hand, not by this run.

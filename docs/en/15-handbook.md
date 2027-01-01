@@ -468,6 +468,7 @@ flowchart TD
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | Setup says the key is missing, or `reckon_setup` reports `ready: false` | The host does not see `RECKON_API_KEY`. | Set it in the shell you start the host from. On Windows, `setx` needs a new terminal. See [Install](02-install.md#-set-the-api-key). |
+| `RECKON_API_KEY does not hold an API key` | Something else was pasted, for example a sentence from the clipboard. | Copy the key again, set it and start Reckon again. Nothing was sent to the model. |
 | `reckon` is missing from `codex mcp list` or `opencode mcp list` | The installer did not register the server, or the OpenCode config is `.jsonc`. | Re-run the installer. For Codex, add the block from `mcp.example.toml`; for `opencode.jsonc`, add the printed block by hand. See [Codex CLI](10-codex.md#-troubleshooting) and [OpenCode](11-opencode.md#-troubleshooting). |
 | The MCP server exits at once (engine not found) | The checkout moved. | Set `RECKON_COMPANION_ROOT` to the repository root or its `core/` folder, or use the self-contained archive. |
 | The agent does not see an MCP server you configured | Servers are not forwarded unless named; a workspace server needs a trust receipt; workspace servers are not loaded while isolation is on. | Name it in `RECKON_MCP_SERVERS`, approve it with `trust add mcp <name>`, and check `trust list`. See [Safety and isolation](08-safety-and-isolation.md#-mcp-servers-and-web-access). |

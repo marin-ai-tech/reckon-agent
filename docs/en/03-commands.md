@@ -180,7 +180,7 @@ commands beyond the ones above:
 | `serve doctor [--quick]` | The self-check: Node, git, the key, the provider, workspaces, start at logon and the tray. |
 | `serve clients add\|list\|revoke` | Tokens for agent clients that may use A2A only. |
 | `serve autostart enable\|status\|disable` | Start at logon on Windows, Linux and macOS. |
-| `board configure\|mode\|take\|drop\|rate\|status` | Takes GitHub issues and finishes them as pull requests: [Work from a GitHub board](18-github-board.md). |
+| `board configure\|mode\|take\|drop\|rate\|status` | Takes GitHub issues and finishes them as pull requests: [Work from a GitHub board](18-github-board.md), [Share knowledge across an epic](19-github-epics.md). |
 
 All flags, the dashboard and the one-click installer: [Reckon as a service](17-a2a-and-serve.md).
 

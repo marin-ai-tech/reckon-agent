@@ -70,6 +70,9 @@ export RECKON_API_KEY=<your-key>
 echo 'export RECKON_API_KEY=<your-key>' >> ~/.zshrc
 ```
 
+If Reckon says that `RECKON_API_KEY` does not hold an API key, the value has spaces or letters that no key has. Copy the
+key again; nothing was sent to the model.
+
 > [!NOTE]
 > If you plan to use OS isolation (`RECKON_ISOLATION`), do not store the key in a persistent system scope such as
 > the Windows user or machine environment (which `setx` writes) or `/etc/environment`. Every process can read it

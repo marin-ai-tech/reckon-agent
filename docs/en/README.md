@@ -27,6 +27,8 @@ whole loop. 🧪
   show how runs are going, and it can start at logon.
 - [Work from a GitHub board](18-github-board.md) — the service takes an issue, runs your checks and opens a pull
   request, by command or by a rule you approved.
+- [Share knowledge across an epic](19-github-epics.md) — tasks of one epic pass on what they learn through GitHub, with a
+  worked example.
 
 ## 🧭 Guides
 

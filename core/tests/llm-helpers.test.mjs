@@ -6,6 +6,8 @@ import {
   DEFAULT_MODEL,
   PRO_MODEL,
   BETA_BASE_URL,
+  apiKeyProblem,
+  chatCompletion,
   getApiKey,
   getBaseUrl,
   resolveModel,
@@ -21,6 +23,8 @@ import {
   getStreamIdleMs,
   iterateSseLines
 } from "../scripts/lib/llm.mjs";
+import { createRunBudget, runWithBudget } from "../scripts/lib/run-cost-budget.mjs";
+import { startServe } from "../scripts/lib/serve-server.mjs";
 import { setEnv } from "./helpers.mjs";
 import { ReadableStream } from "node:stream/web";
 
@@ -80,10 +84,17 @@ test("getApiKey: returns null when unset", () => {
   }
 });
 
-test("getApiKey: trims surrounding whitespace", () => {
+test("getApiKey: trims surrounding whitespace, and text that cannot be a key is refused before any request", async () => {
   const restore = setEnv("RECKON_API_KEY", "  sk-abc  ");
   try {
     assert.equal(getApiKey(), "sk-abc");
+    assert.equal(apiKeyProblem("sk-abc"), null);
+    // Found in a live run: the clipboard held a sentence, and the run ended as a request of unknown cost.
+    const wrong = "\u0412\u043e\u0442 key";
+    const budget = createRunBudget({ capUsd: 1 });
+    await assert.rejects(runWithBudget(budget, () => chatCompletion({ apiKey: wrong, messages: [{ role: "user", content: "x" }] })), (e) => e.code === "api-key-invalid" && !e.message.includes(wrong));
+    assert.deepEqual([budget.calls, budget.stopped], [0, null], "a wrong key is not a request of unknown cost");
+    await assert.rejects(startServe({ env: { RECKON_API_KEY: wrong }, stateRoot: "/nonexistent/reckon" }), { code: "api-key-invalid" });
   } finally {
     restore();
   }

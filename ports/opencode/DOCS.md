@@ -1,5 +1,6 @@
 # Reckon for OpenCode: release notes
 
+- (v3.234.0) Issues of one epic share findings through the epic's issue, and a run may propose decisions as files that a person accepts. Text that is not an API key is refused before a request. OpenCode's MCP tools are unchanged.
 - (v3.233.0) The service can take GitHub issues, by command or by an approved rule, and open pull requests (the `board` command). A background run interrupted by a restart is recognised and never repeated by itself. OpenCode's MCP tools are unchanged.
 - (v3.232.4) A long run's compacted history is archived whole (a compaction larger than one segment is split, no longer cut) and every archive stays named in the summary the model sees. OpenCode's MCP tools are unchanged.
 - (v3.232.3) A brief that carries compact JSON no longer crashes a run before its first step (`Invalid string length`), and a run whose turn made several tool calls no longer sends DeepSeek a history it refuses as a tool_call error. OpenCode's MCP tools are unchanged.

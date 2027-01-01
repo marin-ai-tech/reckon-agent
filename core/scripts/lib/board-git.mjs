@@ -44,7 +44,7 @@ export function runProcess(command, args, { cwd, env = process.env, input = null
 const gitEnv = (env) => ({ ...env, GIT_TERMINAL_PROMPT: "0", GCM_INTERACTIVE: "never", LC_ALL: "C" });
 const lastLine = (text) => String(text).trim().split(/\r?\n/).at(-1) ?? "";
 
-async function git(cwd, args, { env = process.env, ...rest } = {}) {
+export async function git(cwd, args, { env = process.env, ...rest } = {}) {
   const r = await runProcess("git", args, { cwd, env: gitEnv(env), ...rest });
   if (r.status !== 0) throw new BoardError("git-failed", redactSecrets(`git ${args[0]}: ${r.failure ?? lastLine(r.stderr)}`, env), { retry: true });
   return r.stdout;
@@ -142,20 +142,30 @@ export function underPath(file, rule) {
   return f === r || f.startsWith(`${r}/`);
 }
 
+/** Run `fn` with a temporary git index, so the worktree's own index plays no part. */
+export async function withIndex(env, fn) {
+  const index = path.join(os.tmpdir(), `reckon-board-${randomUUID()}.index`);
+  try {
+    return await fn({ ...env, GIT_INDEX_FILE: index });
+  } finally {
+    fs.rmSync(index, { force: true });
+    fs.rmSync(`${index}.lock`, { force: true });
+  }
+}
+
 /**
  * One commit on `parent` with the worktree's files. A temporary index is used, so neither the model's own commits nor
- * its index decide what goes in, and `.reckon/` stays as it was. Returns { sha, files } or { sha: null, files: [] }.
+ * its index decide what goes in; `.reckon/` and the run's findings in `reckon-board/` stay out. `check` may refuse it.
+ * Returns { sha, files } or { sha: null, files: [] }.
  */
-export async function buildCommit({ worktree, parent, message, forbidden = [], env = process.env }) {
+export async function buildCommit({ worktree, parent, message, forbidden = [], check = null, env = process.env }) {
   if (!SHA.test(parent)) throw new BoardError("bad-parent");
   const gitDir = (await git(worktree, ["rev-parse", "--absolute-git-dir"], { env })).trim();
   if (fs.existsSync(path.join(gitDir, "config.worktree"))) throw new BoardError("git-config-changed", "the worktree has a git configuration of its own");
-  const index = path.join(os.tmpdir(), `reckon-board-${randomUUID()}.index`);
-  const e = { ...env, GIT_INDEX_FILE: index };
-  try {
+  return withIndex(env, async (e) => {
     await git(worktree, ["read-tree", parent], { env: e });
     await git(worktree, ["add", "-A"], { env: e });
-    await git(worktree, ["reset", "-q", parent, "--", ".reckon"], { env: e });
+    await git(worktree, ["reset", "-q", parent, "--", ".reckon", "reckon-board"], { env: e });
     const tree = (await git(worktree, ["write-tree"], { env: e })).trim();
     const raw = (await git(worktree, ["diff-tree", "-r", "-z", "--no-renames", "--raw", parent, tree], { env })).split("\0");
     const files = [];
@@ -167,6 +177,7 @@ export async function buildCommit({ worktree, parent, message, forbidden = [], e
       files.push(file);
     }
     if (!files.length) return { sha: null, files };
+    await check?.({ tree, files });
     const diff = await runProcess("git", ["diff", "--no-color", "--no-ext-diff", "--no-textconv", "-U0", parent, tree], { cwd: worktree, env: gitEnv(env) });
     if (diff.failure === "output-too-large") throw new BoardError("change-too-large", "the change is larger than 8 MB");
     if (diff.status !== 0) throw new BoardError("git-failed", `git diff: ${diff.failure ?? lastLine(diff.stderr)}`, { retry: true });
@@ -174,8 +185,5 @@ export async function buildCommit({ worktree, parent, message, forbidden = [], e
     if (redactSecretsCounted(added, env).count > 0) throw new BoardError("secret-in-change", "an added line looks like a credential");
     const sha = (await git(worktree, ["commit-tree", tree, "-p", parent, "-F", "-"], { env, input: message })).trim();
     return { sha, files };
-  } finally {
-    fs.rmSync(index, { force: true });
-    fs.rmSync(`${index}.lock`, { force: true });
-  }
+  });
 }

@@ -296,6 +296,29 @@ node core/scripts/reckon-companion.mjs board take 12 --cwd /path/to/repo
 to review; if it doesn't, the issue says why. Setup, the label rule and the limits:
 [Work from a GitHub board](18-github-board.md).
 
+## 🧩 Split a big job into an epic
+
+**When:** the job needs several pull requests, and later tasks depend on what earlier ones find out.
+
+1. On GitHub, create the epic and add the tasks as its sub-issues. Mark a task as blocked by the one it needs.
+2. Take the first task, review its pull request and merge it:
+
+```bash
+node core/scripts/reckon-companion.mjs board take 2 --cwd /path/to/repo
+```
+
+3. Read the findings on the epic's issue. Correct one with a comment if you know better:
+
+```text
+/note fact #2 replaces 2841
+Amounts are in cents only since 2024.
+```
+
+4. Take the next task. It gets the findings that still hold.
+
+**What happens:** each task starts with what the earlier ones learned. The whole story with an example:
+[Share knowledge across an epic](19-github-epics.md).
+
 ## 📊 Watch your runs on a dashboard
 
 **When:** you'd like to see what the service is doing, read a live log, or answer a question without a terminal.

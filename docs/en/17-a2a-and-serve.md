@@ -505,7 +505,8 @@ node core/scripts/reckon-companion.mjs serve autostart enable --workspace /path/
   the token, not the desktop itself.
 - The pet's suggestions after a drop, a real Telegram bot and the browser's drag and drop are checked by hand.
 
-The service can also take work from GitHub issues: [Work from a GitHub board](18-github-board.md).
+The service can also take work from GitHub issues: [Work from a GitHub board](18-github-board.md). Issues of one epic
+share what they learn: [Share knowledge across an epic](19-github-epics.md).
 
 💡 Next: the [Cookbook](16-cookbook.md#-hand-tasks-to-reckon-from-another-agent) has ready-made recipes for the
 service, and the [Handbook](15-handbook.md#-reckon-as-a-service) has the habits that keep it safe.
