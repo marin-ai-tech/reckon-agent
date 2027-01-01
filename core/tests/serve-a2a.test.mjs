@@ -33,7 +33,7 @@ const ENV = {
   RECKON_MAX_GATE_LOOPS: "3"
 };
 const textEvents = (text) => [{ choices: [{ delta: { content: text }, finish_reason: "stop" }] }, { usage: { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15 } }];
-const toolEvents = (calls) => [{ choices: [{ delta: { tool_calls: calls.map((c, i) => ({ index: i, id: `c${i}`, type: "function", function: c })) }, finish_reason: "tool_calls" }] }];
+const toolEvents = (calls) => [{ choices: [{ delta: { tool_calls: calls.map((c, i) => ({ index: i, id: `c${i}`, type: "function", function: c })) }, finish_reason: "tool_calls" }] }, { usage: { prompt_tokens: 10, completion_tokens: 5, total_tokens: 15 } }];
 const isAgentRequest = (parsed) => Array.isArray(parsed.tools) && parsed.tools.some((t) => t?.function?.name === "finish");
 const TERMINAL = new Set(["TASK_STATE_COMPLETED", "TASK_STATE_FAILED", "TASK_STATE_CANCELED"]);
 
@@ -55,7 +55,10 @@ function writeThenFinish() {
     const parsed = JSON.parse(body);
     if (!isAgentRequest(parsed)) return textEvents("ok");
     agentCalls += 1;
-    if (agentCalls % 2 === 1) return toolEvents([{ name: "write_file", arguments: JSON.stringify({ path: `feature-${agentCalls}.js`, content: `export const attempt = ${agentCalls};\n` }) }]);
+    const write = (file, content) => ({ name: "write_file", arguments: JSON.stringify({ path: file, content }) });
+    // The issue of the board test asks for a test, and only its text says so.
+    const asked = body.includes("Please add it with a test.") ? [write(`feature-${agentCalls}.test.js`, `import test from "node:test";\nimport assert from "node:assert/strict";\nimport { attempt } from "./feature-${agentCalls}.js";\ntest("attempt", () => assert.equal(attempt, ${agentCalls}));\n`)] : [];
+    if (agentCalls % 2 === 1) return toolEvents([write(`feature-${agentCalls}.js`, `export const attempt = ${agentCalls};\n`), ...asked]);
     return toolEvents([{ name: "finish", arguments: JSON.stringify({ summary: "Added the feature." }) }]);
   };
 }
@@ -550,3 +553,92 @@ test("serve: a second instance refuses with the running port, and a restart keep
     });
   });
 });
+
+// A `gh` that keeps its GitHub in one JSON file: enough for two issues, and it records the environment it was given.
+const FAKE_GH = `#!/usr/bin/env node
+const fs = require("node:fs"), file = process.env.FAKE_GH_STATE;
+const db = JSON.parse(fs.readFileSync(file, "utf8")), a = process.argv.slice(2), method = a[2], route = a[3].split("?")[0];
+const body = a.includes("--input") ? JSON.parse(fs.readFileSync(0, "utf8")) : null;
+let out = [], m;
+if (route === "graphql") out = { data: { repository: { issue: { number: body.variables.number, title: "Add the feature", body: "Please add it with a test.", state: "OPEN", url: "u", lastEditedAt: null, timelineItems: { nodes: [] } } } } };
+else if ((m = /issues\\/(\\d+)\\/comments$/.exec(route))) { const rows = db.comments[m[1]] ??= []; if (method === "POST") { rows.push({ id: rows.length + 1, body: body.body }); out = rows.at(-1); } else out = rows; }
+else if (/pulls$/.test(route)) { if (method === "POST") { db.pulls.push({ number: 9, html_url: "https://github.com/acme/app/pull/9", state: "open", ...body }); out = db.pulls[0]; } else out = db.pulls; }
+else if (/pulls\\/9$/.test(route)) out = { state: "closed", merged: true, head: { sha: "x" } };
+fs.writeFileSync(file, JSON.stringify(db));
+process.stdout.write(JSON.stringify(out));
+`;
+
+test("board: the service finishes an issue as a pull request through a real run, and a killed worker is reported and not repeated", { skip: !gitAvailable() || process.platform === "win32" }, async () => {
+  const side = makeTempDir("reckon-board-e2e-");
+  try {
+    await withTempWorkspace(async (ws) => {
+      seedRepo(ws);
+      const bare = path.join(side, "remote.git"), bin = path.join(side, "bin"), state = path.join(side, "gh.json");
+      git(side, "init", "--bare", "--initial-branch=main", bare);
+      git(ws, "remote", "add", "origin", "https://github.com/acme/app.git");
+      git(ws, "config", `url.${bare}.insteadOf`, "https://github.com/acme/app.git");
+      assert.equal(git(ws, "push", "origin", "main").status, 0);
+      const base0 = git(ws, "rev-parse", "HEAD").stdout.trim();
+      // The operator's copy moves on without a push: the run must start from the remote's commit.
+      git(ws, "commit", "--allow-empty", "-m", "local only");
+      fs.mkdirSync(bin);
+      fs.writeFileSync(path.join(bin, "gh"), FAKE_GH, { mode: 0o755 });
+      fs.writeFileSync(state, JSON.stringify({ comments: {}, pulls: [] }));
+      const db = () => JSON.parse(fs.readFileSync(state, "utf8"));
+      await withGateServer(async (base, { held, open }) => {
+        const env = { ...childEnv(ws, base, ENV), RECKON_PRICE_INPUT_HIT: "1", RECKON_PRICE_INPUT_MISS: "1", RECKON_PRICE_OUTPUT: "1", FAKE_GH_STATE: state, GH_TOKEN: "operator-only-value" };
+        env.PATH = `${bin}${path.delimiter}${env.PATH}`;
+        const board = async (...args) => {
+          const r = await runCompanion(["board", ...args, "--cwd", ws, "--json"], { cwd: ws, env, timeout: scaled(60_000) });
+          assert.equal(r.status, 0, r.stderr);
+          return JSON.parse(r.stdout);
+        };
+        // Another end than the expected one fails at once and says what the service wrote on the issue.
+        const item = async (n, wanted) => {
+          const found = await waitFor(async () => (await board("status")).items.find((i) => i.issue === n && ["blocked", "done", "closed"].includes(i.state)), `issue ${n} to end`, scaled(45_000))
+            .catch(async (e) => assert.fail(`${e.message}: ${JSON.stringify((await board("status")).items)}`));
+          assert.equal(found.state, wanted, db().comments[n].at(-1).body);
+          return found;
+        };
+        // The check also proves what the run could see: no token, and gh without a login folder of its own.
+        await board("configure", "--repo", "acme/app", "--max-usd", "5", "--daily-usd", "50", "--check", 'tests=test -z "$GH_TOKEN" && test "$(git config credential.helper)" = "" && ls feature-*.js');
+        await withServe(ws, env, async ({ port, token }) => {
+          await board("take", "1");
+          // A run that ends before the model is asked fails here at once, with what the service told the issue.
+          await waitFor(() => held.length > 0 || db().comments[1]?.length > 1, "the run reached the model", scaled(30_000));
+          assert.ok(held.length > 0, db().comments[1].at(-1).body);
+          const body = (await board("status")).items[0];
+          assert.equal(body.state, "running");
+          const task = await getTask(port, token, body.taskId);
+          const action = JSON.parse(fs.readFileSync(waitForFile(ws, env, task.metadata.reckon.jobId), "utf8"));
+          process.kill(action.owner.pid, "SIGKILL");
+          await item(1, "blocked");
+          assert.match((await getTask(port, token, body.taskId)).status.message.parts[0].text, /^Interrupted: /);
+          assert.match(db().comments[1].at(-1).body, /was interrupted\. It was not repeated/);
+          assert.equal(git(bare, "branch", "--list", "reckon/*").stdout.trim(), "", "the claim is given back");
+          const report = await runCompanion(["recover", "--dispatch", "--json", "--cwd", ws], { cwd: ws, env, timeout: scaled(60_000) });
+          assert.deepEqual(JSON.parse(report.stdout).actions.map((a) => a.status), ["recovery-required"]);
+
+          open();
+          await board("take", "2");
+          const done = await item(2, "done");
+          assert.equal(done.prUrl, "https://github.com/acme/app/pull/9");
+          assert.equal(git(bare, "rev-parse", "reckon/issue-2^").stdout.trim(), base0, "one commit on the remote's base");
+          assert.match(git(bare, "diff", "--name-only", "main", "reckon/issue-2").stdout, /^feature-\d+\.js\nfeature-\d+\.test\.js\n$/);
+          assert.match(db().pulls[0].body, /^Fixes #2\n[\s\S]*summary:\n\n```text\nAdded the feature\./, "the pull request holds the run's own answer");
+          const view = await (await fetch(`http://127.0.0.1:${port}/api/board`, { headers: { authorization: `Bearer ${token}` } })).json();
+          assert.deepEqual([view.boards.length, view.boards[0].error, view.boards[0].items.length], [1, null, 2]);
+        });
+      });
+    });
+  } finally {
+    fs.rmSync(side, { recursive: true, force: true });
+  }
+});
+
+function waitForFile(ws, env, jobId) {
+  const root = path.join(env.CLAUDE_PLUGIN_DATA, "state");
+  const dir = fs.readdirSync(root).map((d) => path.join(root, d, "actions", `${jobId}.json`)).find((f) => fs.existsSync(f));
+  assert.ok(dir, "the action record of the run");
+  return dir;
+}

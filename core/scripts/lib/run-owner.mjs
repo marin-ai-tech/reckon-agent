@@ -81,6 +81,29 @@ if($LASTEXITCODE -ne 0 -or !$p.WaitForExit(1000)){exit 3};exit 0
   return false;
 }
 
+/**
+ * Is the process behind a stored owner gone? `kill(pid, 0)` alone is not enough: after a reboot the PID may belong to
+ * another process, and the action would look alive for ever. A worker born before this boot is gone. With `probe` the
+ * OS birth time of the PID is compared too. Only a clear mismatch counts; an unanswered probe means "still there".
+ */
+export function ownerGone(owner,{probe=false,isAlive,bootAt=Date.now()-os.uptime()*1000,platform=process.platform,run=spawnSync}={}) {
+  if(!isAlive(owner?.pid))return true;
+  if(owner.pid===process.pid)return false;
+  // Two minutes of slack: a clock correction after boot must not make live work look interrupted.
+  if(Number.isFinite(owner.startedAt)&&owner.startedAt<bootAt-120_000)return true;
+  if(!probe||!Number.isFinite(owner.startedAt))return false;
+  let birth=NaN;
+  if(platform==="win32"){
+    const code=`$ErrorActionPreference='Stop';([DateTimeOffset][Diagnostics.Process]::GetProcessById(${Number(owner.pid)}).StartTime.ToUniversalTime()).ToUnixTimeMilliseconds()`;
+    const r=run("powershell.exe",["-NoProfile","-NonInteractive","-EncodedCommand",Buffer.from(code,"utf16le").toString("base64")],{encoding:"utf8",windowsHide:true,shell:false,timeout:5000,maxBuffer:1024,env:probeEnv()});
+    if(r.status===0&&!r.error&&/^\d+$/.test(String(r.stdout).trim()))birth=Number(String(r.stdout).trim());
+  }else{
+    const r=run("ps",["-p",String(owner.pid),"-o","lstart="],{encoding:"utf8",windowsHide:true,shell:false,timeout:3000,maxBuffer:1024,env:{...probeEnv(),LC_ALL:"C"}});
+    if(r.status===0&&!r.error)birth=Date.parse(String(r.stdout).trim());
+  }
+  return Number.isFinite(birth)&&Math.abs(birth-(owner.osStartedAt??owner.startedAt))>10_000;
+}
+
 export function currentRunIdentity({platform=process.platform,run=spawnSync}={}) {
   const script = path.resolve(process.argv[1] ?? "");
   const mode = process.argv[2] ?? "";

@@ -18,6 +18,7 @@ import { checkAddableWorkspace, mergeAllowList, readPersistedWorkspaces, writePe
 import { applyAutostart, autostartPlan } from "./serve-autostart.mjs";
 import { redactSecrets } from "./redact.mjs";
 import { TaskStore, isTerminal, newContextId } from "./serve-tasks.mjs";
+import { createBoardRunner } from "./board-runner.mjs";
 import { DROP_LIMITS, DropError, analyzeDrop, classifyDrop, contextSnapshots, fallbackSuggestions, publicDrop, readDrop, stageDrop } from "./serve-drop.mjs";
 import { RefineError, normalizeAnswers, publicRefine, runRefine, taskArgsFromCard } from "./serve-refine.mjs";
 import { DEFAULT_MODEL, getApiKey, getBaseUrl, chatCompletion } from "./llm.mjs";
@@ -145,7 +146,7 @@ const LOOPBACK_HOSTS = (port) => new Set([`127.0.0.1:${port}`, `localhost:${port
  * Start the service. Returns { port, url, close() }. `env` is the environment the started jobs inherit (the CLI's
  * own); `allow` is the resolved workspace allow-list.
  */
-export async function startServe({ port = DEFAULT_SERVE_PORT, allow = [], env = process.env, version = "0.0.0", stateRoot = resolveStateRoot(), spawnImpl, onShutdown = null, bind = [] } = {}) {
+export async function startServe({ port = DEFAULT_SERVE_PORT, allow = [], env = process.env, version = "0.0.0", stateRoot = resolveStateRoot(), spawnImpl, onShutdown = null, bind = [], boardRun } = {}) {
   // serve-bind: the extra addresses are checked before the lock and before anything listens, so a refused start
   // leaves nothing behind. The CLI checked them already; a library caller gets the same refusal.
   let bindList;
@@ -179,6 +180,8 @@ export async function startServe({ port = DEFAULT_SERVE_PORT, allow = [], env = 
   // while the service runs, so every reader takes `ctx.allow` at the time of the request.
   const merged = mergeAllowList(allow, readPersistedWorkspaces(serveDir));
   const ctx = { store, allow: merged.allow, missing: merged.missing, fixedAllow: allow, env, version, port: 0, startedAt, stateRoot, serveDir, bind: bindList };
+  // board-intake: issues of a configured GitHub board, for the allowed workspaces only.
+  const board = createBoardRunner({ tasks: store, allow: () => ctx.allow, env, run: boardRun });
   const clients = createClientStore(serveDir);
   const refreshAllow = () => {
     const next = mergeAllowList(ctx.fixedAllow, readPersistedWorkspaces(serveDir));
@@ -407,6 +410,7 @@ export async function startServe({ port = DEFAULT_SERVE_PORT, allow = [], env = 
         if (req.method === "GET" && parts.length === 2 && parts[1] === "jobs") { finish(200); return sendJson(res, 200, apiJobs(ctx, url.searchParams)); }
         if (req.method === "GET" && parts.length === 2 && parts[1] === "metrics") { finish(200); return sendJson(res, 200, apiMetrics(ctx, url.searchParams)); }
         if (req.method === "GET" && parts.length === 2 && parts[1] === "attention") { finish(200); return sendJson(res, 200, apiAttention(ctx)); }
+        if (req.method === "GET" && parts.length === 2 && parts[1] === "board") { finish(200); return sendJson(res, 200, { boards: board.view() }); }
         if (req.method === "GET" && parts.length === 2 && parts[1] === "sessions") { finish(200); return sendJson(res, 200, apiSessions(ctx)); }
         // serve-onboarding: self-check, workspaces, start at logon, a trial run, agent clients.
         const readJsonBody = async () => {
@@ -800,6 +804,8 @@ export async function startServe({ port = DEFAULT_SERVE_PORT, allow = [], env = 
     }
   }, 5000);
   watch.unref?.();
+  const boardTick = setInterval(() => { board.tick(); }, 2000);
+  boardTick.unref?.();
   store.pump();
 
   let closed = false;
@@ -808,6 +814,7 @@ export async function startServe({ port = DEFAULT_SERVE_PORT, allow = [], env = 
     closed = true;
     clearInterval(tick);
     clearInterval(watch);
+    clearInterval(boardTick);
     for (const entry of streams) entry.controller.abort();
     await Promise.all([server, ...extraServers].map((s) => new Promise((resolve) => {
       s.close(() => resolve());

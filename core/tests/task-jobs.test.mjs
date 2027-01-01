@@ -7,7 +7,7 @@ import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
 import { pathToFileURL } from "node:url";
-import { cancelRegisteredRun, registerRunOwner } from "../scripts/lib/run-owner.mjs";
+import { cancelRegisteredRun, ownerGone, registerRunOwner } from "../scripts/lib/run-owner.mjs";
 import { terminateProcessTree } from "../scripts/lib/process.mjs";
 import { ActionQueue, terminateOwnedWorker } from "../scripts/lib/action-queue.mjs";
 import { ProactivePolicy, runProactiveCommand, recordProactiveEvent } from "../scripts/lib/proactive.mjs";
@@ -72,6 +72,25 @@ test("durable actions: exclusive ownership, uncertain recovery and terminal/canc
   assert.equal(dead.recover()[0].status, "recovery-required");
   assert.equal(dead.claim("task-safe", request).status, "recovery-required");
   assert.equal(q.settle("task-safe", claim.token, "completed"), false);
+  // ENG-19, a reboot: the PID is alive again but belongs to another process. A worker born before this boot is gone; one
+  // from this boot is compared by its birth time, and an unanswered probe keeps it.
+  const owner = { pid: 424242, startedAt: Date.now() };
+  const ps = (stdout, status = 0) => ({ platform: "linux", probe: true, isAlive: () => true, run: () => ({ status, stdout }) });
+  assert.equal(ownerGone({ ...owner, startedAt: Date.now() - 3_600_000 }, { isAlive: () => true, bootAt: Date.now() - 60_000 }), true, "a worker older than the boot is gone");
+  assert.equal(ownerGone(owner, { isAlive: () => true, bootAt: Date.now() - 3_600_000 }), false);
+  assert.equal(ownerGone(owner, { ...ps("Mon Jan  4 10:00:00 2021"), bootAt: 0 }), true);
+  assert.equal(ownerGone(owner, { ...ps(new Date().toString().slice(0, 24)), bootAt: 0 }), false);
+  assert.equal(ownerGone(owner, { ...ps("", 1), bootAt: 0 }), false);
+  q.enqueue("task-reboot", request);
+  const before = q.claim("task-reboot", request);
+  assert.equal(q.interrupted("task-reboot"), false);
+  const row = q.read("task-reboot");
+  row.owner.startedAt = 1;
+  q.write(row);
+  assert.equal(q.interrupted("task-reboot"), true);
+  assert.equal(q.read("task-reboot").status, "recovery-required");
+  assert.equal(q.settle("task-reboot", before.token, "completed"), false);
+  fs.rmSync(q.file("task-reboot"));
   q.enqueue("task-terminal", request);
   const second = q.claim("task-terminal", request);
   assert.equal(q.settle("task-terminal", second.token, "completed"), true);

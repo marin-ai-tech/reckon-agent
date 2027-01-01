@@ -326,6 +326,7 @@ function printUsage() {
       "  node scripts/reckon-companion.mjs cancel [job-id] [--json]",
       "  node scripts/reckon-companion.mjs recover [--dispatch] [--json]   # inspect actions; retry only never-claimed launches",
       "  node scripts/reckon-companion.mjs proactive status|configure|rate|ack [--cwd <dir>] [--json]   # off/observe/explicitly approved local attention inbox; see docs/PROACTIVE-SUPERVISION.md",
+      "  node scripts/reckon-companion.mjs board status|configure|mode|take|drop|rate [--cwd <dir>] [--json]   # take GitHub issues and finish them as pull requests (the service does the work; never merges)",
       "  node scripts/reckon-companion.mjs steer [job-id] <message>   # queue a mid-run correction for a running job",
       "  node scripts/reckon-companion.mjs serve [--port <n>] [--workspace <dir> ...] [--bind <private-ip> ...]   # loopback A2A 1.0 server + local API on 127.0.0.1 (default port 7710; token in <state>/serve/token); --bind adds A2A and the card only on a private address",
       "  node scripts/reckon-companion.mjs serve open [--print] [--next '#/jobs/<id>']   # sign in to the dashboard with a one-time link (works once, for 60 s)",
@@ -1725,7 +1726,7 @@ async function executeTaskRunBoundBody(request) {
     : null;
   const taskWorktree = resumedWorktree
     ? resumedWorktree.worktree
-    : request.worktree && request.write ? addTaskWorktree(getRepoRoot(callerRoot), request.jobId ?? `task-${Date.now().toString(36)}`) : null;
+    : request.worktree && request.write ? addTaskWorktree(getRepoRoot(callerRoot), request.jobId ?? `task-${Date.now().toString(36)}`, { base: request.worktreeBase ?? null }) : null;
   const workspaceRoot = taskWorktree?.path ?? callerRoot;
   request.taskWorktree = taskWorktree;
   if (taskWorktree) {
@@ -6942,7 +6943,7 @@ async function handleTask(argv) {
 
 async function handleTaskBody(argv) {
   const { options, positionals } = parseCommandInput(argv, {
-    valueOptions: ["model", "effort", "cwd", "prompt-file", "max-iterations", "until", "gate-preset", "method", "contract", "config-answers", "tier", "result-contract"],
+    valueOptions: ["model", "effort", "cwd", "prompt-file", "max-iterations", "until", "gate-preset", "method", "contract", "config-answers", "tier", "result-contract", "worktree-base"],
     listOptions: ["until-all", "image", "context-file", "gate-allow-fail", "forbidden", "setup", "setup-timeout-ms"],
     booleanOptions: ["json", "write", "read-only", "judge-role", "resume-last", "resume", "fresh", "background", "auto", "patch-only", "dry-run", "gate-baseline", "worktree", "events", "carry", "refine"],
     aliasMap: {
@@ -7204,6 +7205,9 @@ async function handleTaskBody(argv) {
   // its own. Refused up front, before a job exists, when it cannot mean anything: a read-only run writes nothing to isolate,
   // a directory that is no repository has no worktree to add, and best-of-N already owns its own trees.
   const useWorktree = Boolean(options.worktree) || /^(?:1|true|yes|on)$/i.test(String(process.env.RECKON_WORKTREE ?? "").trim());
+  // board-intake: a worktree from an exact commit (the remote base) instead of the caller's HEAD.
+  const worktreeBase = options["worktree-base"] ?? null;
+  if (worktreeBase !== null && (!useWorktree || !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(worktreeBase))) throw new Error("--worktree-base takes a full commit SHA and needs --write --worktree.");
   if (useWorktree && !dryRun) {
     if (!write) throw new Error("--worktree only applies to a write run (add --write).");
     try {
@@ -7277,6 +7281,7 @@ async function handleTaskBody(argv) {
       gateAllowFail,
       forbidden: options.forbidden ?? [],
       worktree: useWorktree,
+      worktreeBase,
       carry: worktreeSetup.carry, // ENG-4 (worktree-setup)
       setup: worktreeSetup.setup,
       setupTimeoutMs: worktreeSetup.setupTimeoutMs,
@@ -7320,6 +7325,7 @@ async function handleTaskBody(argv) {
         gateAllowFail,
         forbidden: options.forbidden ?? [],
         worktree: useWorktree,
+        worktreeBase,
         carry: worktreeSetup.carry, // ENG-4 (worktree-setup)
         setup: worktreeSetup.setup,
         setupTimeoutMs: worktreeSetup.setupTimeoutMs,
@@ -8236,6 +8242,13 @@ async function main() {
   }
 
   switch (subcommand) {
+    case "board": {
+      const { runBoardCommand, renderBoard } = await import("./lib/board-store.mjs");
+      const json = argv.includes("--json");
+      const result = runBoardCommand(argv);
+      outputResult(json ? result : renderBoard(result), json);
+      break;
+    }
     case "proactive": {
       const { runProactiveCommand } = await import("./lib/proactive.mjs");
       // Always structured: explicit ids/revisions are needed for safe operator edits.

@@ -226,6 +226,7 @@ See [Commands](03-commands.md#-background-jobs-status-result-cancel).
 | Agent clients (`serve clients`) | Each agent gets a token of its own: shown once, stored as a hash, good for A2A only, named on its tasks and in `serve.log`, revocable at once. The Agents page shows the card URL on every address and copy-ready calls. | `serve clients add <name>`, `serve clients list`, `serve clients revoke <id>`; Agents in the dashboard | Engine CLI | 3.223.0 | Implemented |
 | One-click installer | A zip per system (Windows x64, macOS arm64 and x64) with its own checked Node.js. Double-click to install without administrator rights: optional workspace, the API key typed hidden and kept in the user environment or the Keychain, start at logon, the service and the tray started, a desktop icon on Windows. Upgrades keep data and the key; uninstall asks before removing them. | `Install.cmd`, `Install.command`; see [Reckon as a service](17-a2a-and-serve.md#-install-it-in-one-click) | Windows, macOS | 3.224.0 | Implemented; Windows install checked by hand, macOS not yet |
 | Help centre and assistant | Help topics in sections with search, a `?` panel for the page on screen and a hint on every control; a read-only assistant that answers from the help topics with no tools, on your key, at most 50 questions a day. | Help in the dashboard; `RECKON_SERVE_ASSISTANT`, `RECKON_SERVE_ASSISTANT_DAILY` | Engine CLI | 3.224.0 | Implemented |
+| Work from a GitHub board | The service takes one issue at a time, works in a separate worktree with your checks and limits, and opens a pull request; a person merges. A label rule records what it would take first and runs only after you rate and approve it. Questions, failed checks and reviews are handled on GitHub, within a limit. | `board configure`, `board take <n>`, `board mode observe\|auto`; see [Work from a GitHub board](18-github-board.md) | Engine CLI | 3.233.0 | Implemented; a live repository is checked by hand |
 
 Implemented in: `core/scripts/lib/task-jobs.mjs`, `core/scripts/lib/tracked-jobs.mjs`, `core/scripts/lib/job-control.mjs`,
 `core/scripts/lib/state.mjs`, `core/scripts/lib/run-owner.mjs`, `core/scripts/lib/progress-stats.mjs`,
@@ -234,7 +235,7 @@ Implemented in: `core/scripts/lib/task-jobs.mjs`, `core/scripts/lib/tracked-jobs
 `core/scripts/lib/agent-events.mjs`, `core/schemas/agent-event.schema.json`, `core/scripts/lib/engine-progress.mjs`,
 `core/scripts/lib/self-status.mjs`, `core/scripts/lib/reasoning-log.mjs`, `core/scripts/lib/action-queue.mjs`,
 `core/scripts/lib/result-export.mjs`, `core/scripts/lib/fault-classify.mjs`, `core/scripts/lib/diagnostic-evidence.mjs`,
-`core/scripts/lib/setup-api.mjs`, `core/scripts/lib/serve-*.mjs`, `core/scripts/lib/serve-ui/`, `tray/`.
+`core/scripts/lib/setup-api.mjs`, `core/scripts/lib/serve-*.mjs`, `core/scripts/lib/board-*.mjs`, `core/scripts/lib/serve-ui/`, `tray/`.
 
 ## 💸 Cost, budgets and tokens
 

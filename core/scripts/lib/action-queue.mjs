@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createHash, randomUUID } from "node:crypto";
-import { terminateOwnedWorker, cancelRegisteredRun, currentRunIdentity } from "./run-owner.mjs";
+import { terminateOwnedWorker, cancelRegisteredRun, currentRunIdentity, ownerGone } from "./run-owner.mjs";
 export { terminateOwnedWorker } from "./run-owner.mjs";
 import { resolveStateDir } from "./state.mjs";
 
@@ -86,7 +86,7 @@ export class ActionQueue {
       if (!row) throw new Error("action-missing-authority: resubmit legacy work explicitly");
       this.validate(row, request);
       if (row.status !== "pending") {
-        if (row.status === "running" && !this.isAlive(row.owner?.pid)) {
+        if (row.status === "running" && ownerGone(row.owner, { isAlive: this.isAlive })) {
           row.status = "recovery-required"; this.write(row);
         }
         return { status: row.status === "recovery-required" ? "recovery-required" : "action-already-claimed", row };
@@ -140,13 +140,27 @@ export class ActionQueue {
     });
     throw new Error("action-cancel-unverified: worker termination not verified; reconcile before continuing");
   }
+  /** One action whose worker is gone becomes recovery-required; true when it is (never repeats anything). */
+  interrupted(id, { probe = false } = {}) {
+    const seen = this.read(id);
+    if (!seen || terminal(seen) || seen.status === "pending") return false;
+    if (seen.status === "recovery-required") return true;
+    if (!ownerGone(seen.owner, { isAlive: this.isAlive, probe })) return false;
+    return this.locked(id, () => {
+      const row = this.read(id);
+      // The worker may have settled between the two reads.
+      if (row?.status !== "running" || row.owner?.token !== seen.owner.token) return row?.status === "recovery-required";
+      row.status = "recovery-required"; this.write(row);
+      return true;
+    });
+  }
   recover() {
     return fs.readdirSync(this.dir).filter(f => f.endsWith(".json")).sort().map(f => {
       const id = f.slice(0, -5);
       try {
         return this.locked(id, () => {
           const row = this.read(id); this.validate(row);
-          if (row.status === "running" && !this.isAlive(row.owner?.pid)) { row.status = "recovery-required"; this.write(row); }
+          if (row.status === "running" && ownerGone(row.owner, { isAlive: this.isAlive, probe: true })) { row.status = "recovery-required"; this.write(row); }
           // No request text, credentials, owner tokens or model output in status.
           return { id, status: row.status, outcome: row.outcome ?? null };
         });

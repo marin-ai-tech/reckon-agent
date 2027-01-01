@@ -25,6 +25,8 @@ whole loop. 🧪
 - [Cookbook](16-cookbook.md) — copy-paste recipes for everyday jobs, from a failing test to a review before a PR.
 - [Reckon as a service](17-a2a-and-serve.md) — `serve`: another agent sends tasks over A2A, a dashboard and a tray pet
   show how runs are going, and it can start at logon.
+- [Work from a GitHub board](18-github-board.md) — the service takes an issue, runs your checks and opens a pull
+  request, by command or by a rule you approved.
 
 ## 🧭 Guides
 

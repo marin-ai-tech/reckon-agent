@@ -1,5 +1,27 @@
 # Changelog
 
+## 3.233.0 — work from a GitHub board
+
+Suite 3331 / 0 with 5 declared skips across 328 files in one complete run on Linux.
+
+- **Issues become pull requests.** `board take 12` gives one GitHub issue to the service. It works in a separate
+  worktree from the remote's base branch, with your checks and your cost and time limits. When the checks pass, it
+  pushes one commit and opens a pull request that names the issue. When they do not, it gives the branch back and writes
+  the reasons on the issue. Reckon never merges. See [Work from a GitHub board](docs/en/18-github-board.md).
+- **A rule starts only after you have watched it.** In `observe` the service records which labelled issues it would take
+  and changes nothing on GitHub. `auto` needs at least three of your ratings, 80 % of them good, and your approval of
+  these exact settings. Any changed setting returns it to `observe`.
+- **The issue's text gives no permissions.** Only a label put on by a listed person counts, and an edit after it voids
+  the approval. Checks, forbidden paths and limits come from your settings. A change to the git configuration, a
+  forbidden path, a link or something that looks like a credential is not delivered.
+- **Follow-ups are limited.** Failed checks on GitHub and change requests by a listed person start at most two more runs
+  on the same pull request (`--max-revisions`). A push by somebody else ends the automation.
+- **An interrupted run is recognised after a restart.** A background run whose process number had been taken by another
+  program stayed "running" for ever, and so did a service task whose worker had died. `recover` now reports
+  `recovery-required`, the service reports the task as interrupted, and nothing is repeated by itself.
+- `GET /api/board` shows the boards to the local API. `task --worktree-base <commit>` starts a worktree from an exact
+  commit. `gh api` writes and `gh auth token` are now among the outbound commands that a run is refused by default.
+
 ## 3.232.4 — nothing of a compacted history goes out of reach
 
 Suite 3321 / 0 with 5 declared skips across 327 files in one complete run on Linux.

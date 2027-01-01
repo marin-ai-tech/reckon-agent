@@ -28,6 +28,7 @@ A few things hold for every recipe:
 - [Plan first and cap the spend](#-plan-first-and-cap-the-spend)
 - [Run in the background and steer it](#-run-in-the-background-and-steer-it)
 - [Hand tasks to Reckon from another agent](#-hand-tasks-to-reckon-from-another-agent)
+- [Turn a GitHub issue into a pull request](#-turn-a-github-issue-into-a-pull-request)
 - [Watch your runs on a dashboard](#-watch-your-runs-on-a-dashboard)
 - [Get a nudge from the tray](#-get-a-nudge-from-the-tray)
 - [Start Reckon at logon](#-start-reckon-at-logon)
@@ -281,6 +282,19 @@ answer with another `SendMessage` carrying the same `taskId`. For a review, send
 for a long task, add `"configuration":{"returnImmediately":true}` and poll `GetTask`, or use `SendStreamingMessage`.
 
 💡 **Tip:** with more than one allowed workspace, name it: `"metadata":{"reckon":{"cwd":"/path/to/repo"}}`.
+
+## 📋 Turn a GitHub issue into a pull request
+
+**When:** the issue is small and clear, and you have a check that proves it is solved.
+
+```bash
+node core/scripts/reckon-companion.mjs board configure --cwd /path/to/repo --repo owner/name --check tests="npm test"
+node core/scripts/reckon-companion.mjs board take 12 --cwd /path/to/repo
+```
+
+**What happens:** the running service works on issue 12 in its own worktree. If the check passes, you get a pull request
+to review; if it doesn't, the issue says why. Setup, the label rule and the limits:
+[Work from a GitHub board](18-github-board.md).
 
 ## 📊 Watch your runs on a dashboard
 

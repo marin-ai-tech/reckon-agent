@@ -437,6 +437,7 @@ The same token opens the API the dashboard, the tray and scripts use. Answers ar
 | Endpoint | What it gives |
 |---|---|
 | `GET /api/status` | version, pid, port, allowed workspaces, pause state, queue |
+| `GET /api/board` | the GitHub boards of the allowed workspaces: settings, limits used, issues and decisions ([guide](18-github-board.md)); read-only |
 | `GET /api/jobs?workspace=&limit=` | jobs of every workspace under the state folder, newest first, with `origin`, `allowed`, the task's `brief` and, once it ended, its `outcome` |
 | `GET /api/jobs/<id>` | one job, with its A2A task when there is one, the full `brief` and `outcome` |
 | `GET /api/jobs/<id>/log?from=<byte>` | a redacted slice of the log (up to 256 KiB) and the offset to continue from |
@@ -503,6 +504,8 @@ node core/scripts/reckon-companion.mjs serve autostart enable --workspace /path/
   and Linux; the test suite checks the generated autostart files, the service's routes and that no tray script writes
   the token, not the desktop itself.
 - The pet's suggestions after a drop, a real Telegram bot and the browser's drag and drop are checked by hand.
+
+The service can also take work from GitHub issues: [Work from a GitHub board](18-github-board.md).
 
 💡 Next: the [Cookbook](16-cookbook.md#-hand-tasks-to-reckon-from-another-agent) has ready-made recipes for the
 service, and the [Handbook](15-handbook.md#-reckon-as-a-service) has the habits that keep it safe.

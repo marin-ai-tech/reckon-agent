@@ -276,13 +276,14 @@ export function addWorktree(repoRoot, worktreePath, ref = "HEAD") {
 // v3.176.0 (field, project A phase 3 — feedback §4.3): a TASK worktree. The best-of-N trees above are detached and
 // disposable; a task run's tree is the run's deliverable, so it is a NAMED BRANCH (`reckon/<job-id>`) the operator can merge,
 // under the OS temp directory, and nothing on the run's path removes it. Returns { path, branch, base }.
-export function addTaskWorktree(repoRoot, jobId, { tmpRoot = os.tmpdir() } = {}) {
+export function addTaskWorktree(repoRoot, jobId, { tmpRoot = os.tmpdir(), base: from = null } = {}) {
+  if (from !== null && !/^[a-f0-9]{40}(?:[a-f0-9]{24})?$/.test(from)) throw new Error("--worktree-base takes a full commit SHA.");
   const safe = String(jobId ?? "job").replace(/[^A-Za-z0-9._-]/g, "-");
   const repoName = path.basename(repoRoot).replace(/[^A-Za-z0-9._-]/g, "-") || "repo";
   const dir = path.join(tmpRoot, "reckon-worktrees", `${repoName}-${safe}`);
   const branch = `reckon/${safe}`;
   fs.mkdirSync(path.dirname(dir), { recursive: true });
-  const base = gitChecked(repoRoot, ["rev-parse", "HEAD"]).stdout.trim();
+  const base = from ?? gitChecked(repoRoot, ["rev-parse", "HEAD"]).stdout.trim();
   gitChecked(repoRoot, ["worktree", "add", "-b", branch, dir, base]);
   return { path: dir, branch, base };
 }

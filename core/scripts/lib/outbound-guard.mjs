@@ -38,6 +38,8 @@ export const RULES = [
   { re: /^twine\s+upload\b|^python3?\s+-m\s+twine\s+upload\b/, reason: "uploads a package to PyPI", match: ["twine upload dist/*", "python -m twine upload dist/*"], notMatch: ["python -m build"] },
   { re: /^docker\s+push\b/, reason: "pushes an image to a registry", match: ["docker push reg/app:1"], notMatch: ["docker build -t app ."] },
   { re: /^gh\s+(?:pr|issue|release|repo)\s+(?:create|merge|comment|edit|close|upload|delete)\b/, reason: "acts on GitHub (visible to other people)", match: ["gh pr create --fill", "gh release upload v1 x.zip"], notMatch: ["gh pr view 12", "gh repo clone x/y"] },
+  { re: /^gh\s+api\b[^|;&]*(?:\s-X\s*(?!GET\b)\w+|\s--method[\s=](?!GET\b)\w+|\s-[fF]\b|\s--(?:raw-)?field\b|\s--input\b)/i, reason: "acts on GitHub (visible to other people)", match: ["gh api -X POST repos/a/b/issues", "gh api repos/a/b/issues -f title=x"], notMatch: ["gh api repos/a/b/issues", "gh api --method GET repos/a/b"] },
+  { re: /^gh\s+auth\s+token\b/, reason: "prints a GitHub credential", match: ["gh auth token"], notMatch: ["gh auth status"] },
   { re: /^hub\s+pull-request\b/, reason: "opens a pull request", match: ["hub pull-request -m x"], notMatch: ["git status"] },
   { re: /^(?:vercel|netlify|heroku|firebase|flyctl|fly)\s+(?:deploy\b|--prod\b)|^(?:vercel|netlify)\s*$/, reason: "deploys to a hosting service", match: ["vercel deploy --prod", "fly deploy"], notMatch: ["vercel env ls"] },
   { re: /^kubectl\s+(?:apply|delete|scale|rollout)\b/, reason: "changes a live cluster", match: ["kubectl apply -f x.yaml"], notMatch: ["kubectl get pods"] },

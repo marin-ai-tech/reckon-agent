@@ -1,5 +1,6 @@
 # Reckon for Codex CLI — user guide
 
+- (v3.233.0) The service can take GitHub issues, by command or by an approved rule, and open pull requests (the `board` command). A background run interrupted by a restart is recognised and never repeated by itself. Codex's MCP tools are unchanged.
 - (v3.232.4) A long run's compacted history is archived whole (a compaction larger than one segment is split, no longer cut) and every archive stays named in the summary the model sees. Codex's MCP tools are unchanged.
 - (v3.232.3) A brief that carries compact JSON no longer crashes a run before its first step (`Invalid string length`), and a run whose turn made several tool calls no longer sends DeepSeek a history it refuses as a tool_call error. Codex's MCP tools are unchanged.
 - (v3.232.2) The service's in-page help matches the dashboard: when a task card cannot be prepared you write it yourself (there is no start without a card), and the command-line topic names the A2A and serve guide.

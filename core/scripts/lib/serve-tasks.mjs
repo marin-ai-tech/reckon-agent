@@ -20,6 +20,8 @@ import { redactSecrets } from "./redact.mjs";
 import { verdictLine } from "./verdict.mjs";
 import { resultChanges } from "./serve-describe.mjs";
 import { terminateProcessTree } from "./process.mjs";
+import { ActionQueue } from "./action-queue.mjs";
+import { boardRunEnv } from "./board-git.mjs";
 
 const COMPANION_SCRIPT = fileURLToPath(new URL("../reckon-companion.mjs", import.meta.url));
 
@@ -37,6 +39,7 @@ export const isTerminal = (state) => TERMINAL.has(state);
 const MAX_HISTORY = 200;
 const MAX_REPORT = 1024 * 1024;
 const CLI_TIMEOUT_MS = 5 * 60_000;
+export const INTERRUPTED_TEXT = "Interrupted: the worker stopped without a result (the computer restarted or the process was killed). Nothing was repeated. Check the workspace, then start the task again.";
 
 export class TaskError extends Error {
   constructor(code, message) {
@@ -143,6 +146,7 @@ export class TaskStore {
     this.onChange = onChange;
     this.records = new Map();
     this.launching = new Set();
+    this.ownerChecks = new Map();
     // serve-dashboard-tray: a paused service takes no new work; running jobs carry on.
     this.paused = false;
   }
@@ -284,11 +288,18 @@ export class TaskStore {
     for (const file of Array.isArray(a.contextFiles) ? a.contextFiles : []) if (typeof file === "string" && file) argv.push("--context-file", file);
     for (const p of Array.isArray(a.forbidden) ? a.forbidden : []) if (typeof p === "string" && p && !p.startsWith("-")) argv.push("--forbidden", p);
     if (typeof a.contract === "string" && a.contract) argv.push("--result-contract", a.contract);
+    // board-intake: set only by the board runner. A2A refuses `board` as an unknown argument.
+    let env = this.env;
+    if (a.board) {
+      argv.push("--worktree", "--worktree-base", a.board.base);
+      if (a.board.setup) argv.push("--setup", a.board.setup);
+      env = boardRunEnv(this.env, { dir: path.join(this.dir, "..", "board-no-credentials"), maxUsd: a.board.maxUsd, timeoutMs: a.board.timeoutMs });
+    }
     this.launching.add(rec.taskId);
     let result;
     try {
       // A2A has a first-class INPUT_REQUIRED state, so a service-started rescue may ask its operator.
-      result = await runCompanionCli(argv, { cwd: rec.workspaceRoot, env: { ...this.env, RECKON_ASK_USER: "1" }, spawnImpl: this.spawnImpl });
+      result = await runCompanionCli(argv, { cwd: rec.workspaceRoot, env: { ...env, RECKON_ASK_USER: "1" }, spawnImpl: this.spawnImpl });
     } finally {
       this.launching.delete(rec.taskId);
       try { fs.rmSync(promptFile, { force: true }); } catch { /* best effort */ }
@@ -355,6 +366,21 @@ export class TaskStore {
     }
   }
 
+  /**
+   * ENG-19: a worker that died (a reboot, a kill) leaves its job `running` for ever. Its action says whether it is gone.
+   * The first look after a start also compares the process's birth time; later looks are cheap and 3 s apart.
+   */
+  interrupted(rec) {
+    const last = this.ownerChecks.get(rec.taskId);
+    if (last !== undefined && Date.now() - last < 3_000) return false;
+    this.ownerChecks.set(rec.taskId, Date.now());
+    try {
+      return new ActionQueue(rec.workspaceRoot).interrupted(rec.jobId, { probe: last === undefined });
+    } catch {
+      return false; // busy or unreadable: unknown is not interrupted
+    }
+  }
+
   readJob(rec) {
     if (!rec.jobId) return null;
     try {
@@ -375,6 +401,10 @@ export class TaskStore {
     const job = this.readJob(rec);
     if (!job) return rec;
     const status = job.status;
+    if (status === "running" && this.interrupted(rec)) {
+      this.setState(rec, TASK_STATE.FAILED, INTERRUPTED_TEXT);
+      return rec;
+    }
     if (status === "queued") {
       if (rec.state !== TASK_STATE.SUBMITTED) this.setState(rec, TASK_STATE.SUBMITTED, "Queued");
       return rec;
